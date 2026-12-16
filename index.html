@@ -272,20 +272,21 @@ ls -lh</code></pre><button data-copie="cmd-voix">Copier les lignes</button></div
   <section class="ecran" id="voix-test" data-e="2" data-n="6">
     <h2>Écoutez GLaDOS</h2>
     <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>Ajouter un assistant</li></ol>
-    <ol class="liste"><li>Nom : <strong>GLaDOS</strong>.</li><li>Langue : <strong>Français</strong>.</li><li>Synthèse vocale : <strong>Piper</strong>.</li><li>Voix : <strong>glados</strong>.</li><li>Cliquez sur <strong>Essayer la voix</strong> et patientez : la première phrase peut mettre jusqu'à une minute.</li></ol>
+    <ol class="liste"><li>Nom : <strong>GLaDOS</strong>.</li><li>Langue : <strong>français</strong>.</li><li>Synthèse vocale : <strong>piper</strong>, langue <strong>français</strong>.</li><li>Voix : <strong>fr_FR-glados-medium</strong>.</li><li>Cliquez sur <strong>Essayer la voix</strong> et patientez : la première phrase peut mettre jusqu'à une minute.</li></ol>
+    <p>Laissez l'agent de conversation et la reconnaissance vocale comme ils sont : ce sera pour les étapes suivantes.</p>
+    <div class="captures"><figure><img src="img/assistant-voix.png" alt="La fenêtre Ajouter un assistant remplie, avec une flèche sur le bouton Essayer la voix" width="420" height="735"></figure></div>
     <p><strong>Vous l'entendez ?</strong></p>
     <div class="choix">
-      <button data-vers="voix-fin">Oui<small>Elle parle</small></button>
-      <button data-vers="voix-aide">Non<small>Pas de voix glados, ou pas de son</small></button>
+      <button data-vers="voix-fin">Oui<small>Elle parle : cliquez sur Créer, puis ici</small></button>
+      <button data-vers="voix-aide">Non<small>La voix n'est pas dans la liste, ou pas de son</small></button>
     </div>
-    <p class="afaire">Capture à venir : la fenêtre de création de l'assistant, voix glados choisie.</p>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Moment historique. Pour vous, du moins. »</span></p></div>
   </section>
 
   <section class="ecran" id="voix-aide" data-e="2" data-hors data-n="6">
     <h2>La voix n'apparaît pas, ou ne parle pas</h2>
     <ol class="liste">
-      <li><strong>La voix glados n'est pas dans la liste.</strong> Ouvrez la liste Langue de la synthèse vocale et cherchez une ligne « fr » toute seule : la voix peut y être rangée à part.</li>
+      <li><strong>La voix fr_FR-glados-medium n'est pas dans la liste.</strong> Ouvrez la liste Langue de la synthèse vocale et cherchez une ligne « fr » toute seule : la voix peut y être rangée à part.</li>
       <li><strong>Toujours rien.</strong> Refaites l'écran précédent : redémarrer Piper, puis recharger Wyoming Protocol. Home Assistant garde l'ancienne liste en mémoire tant qu'on ne le fait pas.</li>
       <li><strong>La voix est là mais reste muette.</strong> Attendez une minute entière au premier essai, puis réessayez.</li>
     </ol>
