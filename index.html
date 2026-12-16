@@ -251,7 +251,7 @@ tar -xzf fr_FR-glados-medium.tar.gz &amp;&amp;
 sed -i 's/"dataset": "GlaDOS"/"dataset": "fr_FR-glados-medium"/; s/"quality": "GlaDOS"/"quality": "medium"/' fr_FR-glados-medium.onnx.json &amp;&amp;
 rm fr_FR-glados-medium.tar.gz
 ls -lh /share/piper</code></pre><button data-copie="cmd-voix">Copier les lignes</button></div>
-    <p>Collez-les avec un clic droit, puis appuyez sur Entrée. Elles font trois choses :</p>
+    <p>Cliquez dans le terminal, collez-les avec <strong>Ctrl + Maj + V</strong>, puis appuyez sur Entrée. Elles font trois choses :</p>
     <ol class="liste"><li>Elles téléchargent la voix (58 Mo, environ une minute).</li><li>Elles la décompressent dans le dossier où Piper cherche ses voix.</li><li>Elles corrigent deux mots dans son fichier de réglages, sans quoi Home Assistant ne la voit pas.</li></ol>
     <p>À la fin, le terminal doit afficher deux fichiers dont le nom commence par <strong>fr_FR-glados-medium</strong>, comme ici :</p>
     <div class="captures"><figure><img src="img/terminal-fichiers.png" alt="Le terminal affiche trois lignes : MODEL_CARD, fr_FR-glados-medium.onnx de 60 Mo et fr_FR-glados-medium.onnx.json" width="721" height="126"></figure></div>
