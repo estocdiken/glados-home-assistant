@@ -100,6 +100,9 @@ main{width:100%;max-width:640px}
 .bloc code{font:500 14px/1.6 var(--mono);white-space:pre}
 .bloc button{background:none;border:1px solid var(--encre);border-radius:4px;padding:6px 14px;font-size:15px;font-weight:600}
 .liste{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;max-width:56ch}
+.encart{display:flex;gap:14px;align-items:flex-start;background:var(--fond);border:1px solid var(--trait);border-radius:8px;padding:14px 16px;max-width:60ch}
+.encart svg{flex:none;color:var(--repere);margin-top:2px}
+.encart ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
 .afaire{font-size:14px;color:var(--doux);border:1px dashed var(--trait);border-radius:6px;padding:8px 12px}
 .commande{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .commande code{font:500 15px var(--mono);background:var(--fond);border:1px solid var(--trait);border-radius:4px;padding:8px 12px;overflow-x:auto;max-width:100%}
@@ -316,8 +319,11 @@ ls -lh /share/piper</code></pre><button data-copie="cmd-voix">Copier les lignes<
   <section class="ecran" id="cerveau-intro" data-e="3" data-n="1">
     <h2>Donnez un cerveau à GLaDOS</h2>
     <p>Pour l'instant, GLaDOS lit ce qu'on lui donne. Ici, vous la reliez à Claude, l'IA d'Anthropic, pour qu'elle vous réponde.</p>
-    <p><strong>Ce qu'il vous faut :</strong></p>
-    <ul class="liste"><li>Un compte sur le site d'Anthropic.</li><li>Un peu de crédit sur ce compte : le service est payant à l'usage.</li></ul>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
+      <div><strong>Ce qu'il vous faut</strong>
+        <ul><li>Un compte sur le site d'Anthropic.</li><li>Un peu de crédit sur ce compte : le service est payant à l'usage.</li></ul></div>
+    </div>
     <button class="principal" data-vers="cerveau-integration">C'est compris</button>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Un cerveau. Vous allez enfin découvrir ce que ça fait d'en avoir un dans la maison. »</span></p></div>
   </section>
