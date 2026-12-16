@@ -80,9 +80,11 @@ main{width:100%;max-width:640px}
 .plan li.fini::after{background:var(--repere)}
 
 .choix{display:flex;flex-wrap:wrap;gap:12px}
-.choix button{flex:1 1 150px;min-height:64px;padding:12px 16px;background:var(--panneau);border:2px solid var(--encre);border-radius:6px;font-weight:600;text-align:left}
-.choix button:hover{border-color:var(--action);color:var(--action)}
-.choix button small{display:block;font-weight:400;color:var(--doux);font-size:14px}
+.choix button,.choix a{flex:1 1 150px;min-height:64px;padding:12px 16px;background:var(--panneau);border:2px solid var(--encre);border-radius:6px;font-weight:600;text-align:left}
+.choix button:hover,.choix a:hover{border-color:var(--action);color:var(--action)}
+.choix button small,.choix a small{display:block;font-weight:400;color:var(--doux);font-size:14px}
+.choix a{color:var(--encre);text-decoration:none;box-sizing:border-box}
+.choix.liens a{flex-basis:200px}
 .principal{align-self:flex-start;min-height:56px;padding:12px 26px;background:var(--action);color:var(--action-encre);border:0;border-radius:6px;font-weight:600;font-size:18px}
 .principal:hover{filter:brightness(1.08)}
 .principal:disabled{opacity:.5;cursor:not-allowed;filter:none}
@@ -135,9 +137,17 @@ details p{margin-top:10px}
 
   <section class="ecran" id="stop" data-e="1" data-hors data-n="2">
     <h2>Installez d'abord Home Assistant</h2>
-    <p>Ce guide commence une fois Home Assistant en place. Le site officiel explique l'installation pour chaque type de machine.</p>
-    <p><a href="https://www.home-assistant.io/installation/">Ouvrir le guide d'installation officiel</a></p>
-    <p class="aide">Choisissez la version « Home Assistant OS », puis revenez ici.</p>
+    <p>Ce guide commence une fois Home Assistant en place. <strong>Sur quoi voulez-vous l'installer ?</strong> Chaque bouton ouvre la page officielle (en anglais) qui correspond.</p>
+    <div class="choix liens">
+      <a href="https://www.home-assistant.io/installation/raspberrypi" target="_blank" rel="noopener">Raspberry Pi<small>Le choix le plus courant</small></a>
+      <a href="https://www.home-assistant.io/installation/generic-x86-64" target="_blank" rel="noopener">Mini-PC ou vieux PC<small>Il sera réservé à Home Assistant</small></a>
+      <a href="https://support.nabucasa.com/hc/articles/24737667232413" target="_blank" rel="noopener">Home Assistant Green<small>Le boîtier vendu prêt à l'emploi</small></a>
+      <a href="https://www.home-assistant.io/installation/windows" target="_blank" rel="noopener">PC Windows<small>Dans une machine virtuelle</small></a>
+      <a href="https://www.home-assistant.io/installation/linux" target="_blank" rel="noopener">PC Linux<small>Dans une machine virtuelle</small></a>
+      <a href="https://www.home-assistant.io/installation/macos" target="_blank" rel="noopener">Mac<small>Dans une machine virtuelle</small></a>
+    </div>
+    <p class="aide">Prenez toujours la version « Home Assistant OS » : les autres n'ont pas le magasin d'applications dont ce guide a besoin. Autre matériel : <a href="https://www.home-assistant.io/installation/">la liste complète</a>.</p>
+    <button class="principal" data-vers="memoire-ou">C'est installé, je continue</button>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous vouliez m'installer sans rien à piloter. Ambitieux. Revenez quand vous aurez fait vos devoirs. »</span></p></div>
   </section>
 
