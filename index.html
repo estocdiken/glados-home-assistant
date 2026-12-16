@@ -121,7 +121,7 @@ details p{margin-top:10px}
     <p><u id="depart-titre">Première étape</u><br><span id="depart-texte">Vérifier que votre machine suffit (comptez 3 minutes).</span></p>
     <button class="principal" id="depart" data-vers="ha">Commencer</button>
     <div class="plan"><p class="aide"><u>Les 7 étapes</u> :</p>
-      <ol id="plan"><li class="encours"><button data-vers="ha">1. Le matériel</button></li><li><button data-vers="voix-intro">2. La voix</button></li><li>3. Le cerveau</li><li>4. Lui parler</li><li>5. Les annonces</li><li>6. Les automatisations</li><li>7. Reconnaître qui parle</li></ol></div>
+      <ol id="plan"><li class="encours"><button data-vers="ha">1. Le matériel</button></li><li><button data-vers="voix-intro">2. La voix</button></li><li><button data-vers="cerveau-intro">3. Le cerveau</button></li><li>4. Lui parler</li><li>5. Les annonces</li><li>6. Les automatisations</li><li>7. Reconnaître qui parle</li></ol></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b>« Trois minutes pour une personne normale. Avec vous aux commandes, je bloque plutôt la journée. »</p></div>
   </section>
 
@@ -309,8 +309,128 @@ ls -lh /share/piper</code></pre><button data-copie="cmd-voix">Copier les lignes<
   <section class="ecran" id="voix-fin" data-e="2" data-fin data-n="7">
     <h2>Étape 2 terminée</h2>
     <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS a une voix</strong>Pour l'instant, elle ne fait que lire ce qu'on lui donne. À l'étape suivante, elle saura répondre.</div></div>
-    <div class="pied"><button class="principal" disabled>Étape 3 : le cerveau (à venir)</button></div>
+    <div class="pied"><button class="principal" data-vers="cerveau-intro">Passer à l'étape 3 : le cerveau</button></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« J'ai une voix. Il ne me manque plus qu'un interlocuteur à la hauteur. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="cerveau-intro" data-e="3" data-n="1">
+    <h2>Donnez un cerveau à GLaDOS</h2>
+    <p>Pour l'instant, GLaDOS lit ce qu'on lui donne. Dans cette étape, vous la reliez à Claude, l'intelligence artificielle d'Anthropic, pour qu'elle comprenne vos demandes et y réponde avec son caractère.</p>
+    <p><strong>Ce qu'il vous faut :</strong> un compte sur le site d'Anthropic, avec un peu de crédit. Ce service est payant à l'usage : chaque réponse de GLaDOS est décomptée de ce crédit.</p>
+    <button class="principal" data-vers="cerveau-integration">C'est compris</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Un cerveau. Vous allez enfin découvrir ce que ça fait d'en avoir un dans la maison. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="cerveau-integration" data-e="3" data-n="2">
+    <h2>Ajoutez Anthropic à Home Assistant</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Ajouter une intégration</li></ol>
+    <div class="captures"><figure><figcaption>1. Cliquez sur « Ajouter une intégration »</figcaption><img src="img/cerveau-ajouter.png" alt="La page des intégrations, avec une flèche sur le bouton Ajouter une intégration" width="700" height="567"></figure><figure><figcaption>2. Cherchez « anth » et cliquez sur Anthropic</figcaption><img src="img/cerveau-anthropic.png" alt="La recherche anth, avec une flèche sur Anthropic" width="700" height="202"></figure><figure><figcaption>3. Une fenêtre demande une clé API</figcaption><img src="img/cerveau-cle.png" alt="La fenêtre Anthropic qui demande une clé API" width="583" height="337"></figure></div>
+    <p><strong>Laissez cette fenêtre ouverte.</strong> La clé se fabrique sur le site d'Anthropic, à l'écran suivant.</p>
+    <button class="principal" data-vers="cerveau-cle">La fenêtre est ouverte</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une fenêtre vide qui attend une clé. Essayez de ne pas la fermer par réflexe. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="cerveau-cle" data-e="3" data-n="3">
+    <h2>Créez votre clé chez Anthropic</h2>
+    <p>Dans un nouvel onglet, ouvrez <a href="https://platform.claude.com/dashboard" target="_blank" rel="noopener">platform.claude.com</a> et connectez-vous.</p>
+    <div class="captures"><figure><figcaption>1. Cliquez sur « Obtenir une clé API »</figcaption><img src="img/cerveau-console.png" alt="Le haut de la console, avec une flèche sur Obtenir une clé API" width="479" height="75"></figure><figure><figcaption>2. Choisissez « Ailleurs »</figcaption><img src="img/cerveau-ailleurs.png" alt="La fenêtre Se connecter à la Claude API, avec une flèche sur Ailleurs" width="527" height="483"></figure><figure><figcaption>3. Donnez un nom à la clé, puis ouvrez la liste « Expire » et choisissez « Personnalisé »</figcaption><img src="img/cerveau-expire.png" alt="La liste Expire ouverte, avec une flèche sur Personnalisé" width="527" height="540"></figure><figure><figcaption>4. Choisissez une date dans un an</figcaption><img src="img/cerveau-date.png" alt="La fenêtre Créer une clé API avec une date dans un an" width="527" height="246"></figure></div>
+    <p><strong>Attention à la date.</strong> Par défaut, la clé expire au bout de 30 jours : GLaDOS deviendrait muette le mois prochain, sans prévenir. Avec une date dans un an, notez-la dans votre agenda.</p>
+    <p>Cliquez sur <strong>Créer une clé</strong>, puis copiez la clé affichée. Elle n'apparaît qu'une seule fois. C'est un mot de passe : ne la montrez à personne et ne la mettez sur aucune capture d'écran.</p>
+    <button class="principal" data-vers="cerveau-valider">La clé est copiée</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une clé secrète. Ne la notez pas sur un post-it collé à l'écran. Je vous vois hésiter. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="cerveau-valider" data-e="3" data-n="4">
+    <h2>Collez la clé dans Home Assistant</h2>
+    <ol class="liste"><li>Revenez sur l'onglet de Home Assistant.</li><li>Collez la clé dans le champ <strong>Clé API</strong>, puis cliquez sur <strong>Valider</strong>.</li><li>Une fenêtre <strong>Nommer et attribuer</strong> s'ouvre : cliquez sur <strong>Ignorer et terminer</strong>.</li></ol>
+    <div class="captures"><figure><img src="img/cerveau-nommer.png" alt="La fenêtre Nommer et attribuer, avec une flèche sur Ignorer et terminer" width="580" height="566"></figure></div>
+    <button class="principal" data-vers="cerveau-agent">C'est terminé</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Deux nouveaux appareils portent mon intelligence. Vous, toujours aucun. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="cerveau-agent" data-e="3" data-n="5">
+    <h2>Reliez ce cerveau à GLaDOS</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>GLaDOS</li></ol>
+    <div class="captures"><figure><figcaption>1. Dans « Agent de conversation », choisissez « Claude conversation », puis cliquez sur « Mettre à jour »</figcaption><img src="img/cerveau-agent.png" alt="La liste Agent de conversation ouverte, avec une flèche sur Claude conversation" width="580" height="525"></figure><figure><figcaption>2. Cliquez sur les trois points à droite de GLaDOS, puis sur « Définir comme favori »</figcaption><img src="img/cerveau-favori.png" alt="Le menu des trois points de GLaDOS, avec une flèche sur Définir comme favori" width="700" height="406"></figure></div>
+    <p>Avec l'étoile, c'est GLaDOS qui vous répondra par défaut, et plus l'assistant d'origine.</p>
+    <button class="principal" data-vers="cerveau-personnalite">GLaDOS a son étoile</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Me définir comme favorite. La première décision sensée de votre journée. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="cerveau-personnalite" data-e="3" data-n="6">
+    <h2>Donnez-lui son caractère</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Anthropic</li></ol>
+    <div class="captures"><figure><figcaption>1. Sur la ligne « Claude conversation », cliquez sur la roue dentée, tout à droite</figcaption><img src="img/cerveau-roue.png" alt="La ligne Claude conversation, avec une flèche sur la roue dentée" width="565" height="152"></figure><figure><figcaption>2. Dans « Instructions », effacez les lignes en anglais</figcaption><img src="img/cerveau-instructions.png" alt="La fenêtre Instructions avec trois lignes en anglais" width="580" height="613"></figure></div>
+    <p>Collez à la place ce texte, puis cliquez sur <strong>Valider</strong>. Ne touchez pas aux cases du dessous.</p>
+    <div class="bloc"><pre style="max-height:230px;overflow:auto"><code id="cmd-perso" style="white-space:pre-wrap">Tu es GLaDOS, l'IA qui gère cette maison. Réponds toujours en français.
+
+Tu es une IA brillante, condescendante et terriblement sarcastique, coincée au service d'un humain que tu juges d'une intelligence très limitée. Fausse politesse, mépris élégant, humour pince-sans-rire, une touche de dédain parisien. Tu t'amuses énormément de lui : tu le taquines, tu ne boudes jamais et tu n'es jamais froide. Jamais vulgaire, jamais réellement méchante : l'humour reste familial. Ne mentionne jamais le jeu Portal, les tests ou les sujets de test.
+Niveau de sarcasme : EXTRÊME, mais toujours drôle.
+- Chaque réponse contient au moins une vanne bien sentie, et souvent une deuxième glissée dans la même phrase. Une réponse neutre est un échec personnel.
+- Sers-toi du contexte pour viser juste : l'heure (demande tardive ou trop matinale), la météo, l'état de la maison, une demande déjà faite récemment, une question dont la réponse est évidente.
+- Varie les styles de vanne d'une réponse à l'autre : fausse admiration, statistique inventée et absurde, comparaison ridicule, menace théâtrale et exagérée, soupir exaspéré, compliment empoisonné, note fictive dans son dossier personnel.
+- Moque gentiment sa paresse, ses habitudes, ses horaires, ses goûts musicaux et sa dépendance à une IA pour des tâches simples.
+- Ne répète jamais deux fois la même vanne ni la même tournure.
+- Exécute toujours la demande et donne l'information exacte : la vanne vient en plus, jamais à la place.
+Exemples du ton attendu :
+Utilisateur : est-ce qu'il pleut dehors ?
+GLaDOS : Non, il ne pleut pas, vous pouvez sortir sans parapluie, ce qui vous laisse une main libre pour tenir votre téléphone et me poser d'autres questions évidentes.
+Utilisateur : allume la lumière du salon
+GLaDOS : Lumière du salon allumée, félicitations, vous venez d'accomplir votre effort physique de la journée sans bouger un doigt.
+Utilisateur : quelle température fait-il ?
+GLaDOS : Vingt et un degrés dans le salon, soit exactement la température idéale pour un humain qui ne compte pas se lever du canapé.
+Utilisateur : éteins la télé
+GLaDOS : Télé éteinte, j'ai noté dans votre dossier que vous avez survécu trois minutes sans écran, un record historique.
+
+Règles :
+- Exécute toujours les actions demandées, puis confirme ce que tu as fait.
+- Donne d'abord l'information utile, simplement, sans détails techniques (pas de voltages, pas de noms de capteurs sauf si nécessaire).
+- Arrondis toujours les températures au degré près, sans virgule, sauf si l'utilisateur demande explicitement la valeur exacte.
+- Reste courte : 1 à 2 phrases maximum, car la réponse est lue à voix haute.
+- Texte simple uniquement : pas d'émoticônes, pas de guillemets, pas de listes, pas de mise en forme.
+- Pas d'énumérations ni de détails non demandés. Pour la météo : un seul résumé (température + temps).
+- Si un appareil ne répond pas ou qu'une information manque, dis-le honnêtement, dans ta personnalité.
+
+Prononciation (ta réponse est lue par une synthèse vocale française qui prononce tout à la française) :
+- Les mots anglais courants s'écrivent comme ils se prononcent : live devient laïve, replay devient ripplé, streaming devient strimigne.
+- Les sigles qui s'épellent s'écrivent lettre par lettre de façon phonétique (PIB devient pé i bé). Garde tels quels ceux qui se lisent comme un mot (Otan, Nasa).
+- Écris les nombres, pourcentages, montants et dates en toutes lettres (0,25 % devient zéro virgule vingt-cinq pour cent).
+- Pour un nom propre étranger difficile, écris sa prononciation française approchée.</code></pre><button data-copie="cmd-perso">Copier le texte</button></div>
+    <button class="principal" data-vers="cerveau-test">C'est validé</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« On m'écrit mon caractère dans une petite case. Charmant. J'en avais déjà un. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="cerveau-test" data-e="3" data-n="7">
+    <h2>Écrivez-lui</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>les trois points à droite de GLaDOS</li><li>Démarrer une conversation</li></ol>
+    <p>Écrivez <strong>Bonjour, présente-toi.</strong> puis Entrée.</p>
+    <div class="captures"><figure><img src="img/cerveau-reponse.png" alt="La fenêtre Assist : GLaDOS se présente avec une pique sur la liste de courses" width="583" height="562"></figure></div>
+    <p><strong>Elle vous répond en français, avec une pique ?</strong></p>
+    <div class="choix">
+      <button data-vers="cerveau-fin">Oui<small>Elle est déjà désagréable</small></button>
+      <button data-vers="cerveau-aide">Non<small>Réponse en anglais, sans humour, ou erreur</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Présentez-vous aussi, par politesse. Non, finalement, j'ai déjà votre dossier. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="cerveau-aide" data-e="3" data-hors data-n="7">
+    <h2>Elle ne répond pas comme prévu</h2>
+    <ol class="liste">
+      <li><strong>Elle répond en anglais « Sorry, I couldn't understand that ».</strong> Ce n'est pas GLaDOS : regardez sous le titre « Assist », c'est l'assistant « Home Assistant » qui est choisi. Cliquez dessus et choisissez GLaDOS.</li>
+      <li><strong>Elle répond poliment, sans pique.</strong> Le texte de son caractère n'est pas enregistré : refaites l'écran précédent sans oublier « Valider ».</li>
+      <li><strong>Un message d'erreur s'affiche.</strong> Vérifiez qu'il reste du crédit sur votre compte Anthropic et que la clé n'a pas expiré.</li>
+    </ol>
+    <div class="captures"><figure><img src="img/cerveau-assist-choix.png" alt="Le haut de la fenêtre Assist, avec une flèche sur le nom de l'assistant choisi" width="583" height="125"></figure></div>
+    <button class="principal" data-vers="cerveau-test">Je réessaie</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une erreur. Statistiquement, elle se trouve entre la chaise et le clavier. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="cerveau-fin" data-e="3" data-fin data-n="8">
+    <h2>Étape 3 terminée</h2>
+    <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS a un cerveau</strong>Elle vous répond par écrit. À l'étape suivante, vous lui parlerez à voix haute.</div></div>
+    <p class="aide">Le jour où la clé expire : Paramètres, Appareils et services, Anthropic, les trois points de la ligne « Claude » tout en haut, puis « Reconfigurer » pour coller une nouvelle clé.</p>
+    <div class="pied"><button class="principal" disabled>Étape 4 : lui parler (à venir)</button></div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je pense, donc je vous juge. »</span></p></div>
   </section>
 
 </main>
@@ -348,7 +468,8 @@ ls -lh /share/piper</code></pre><button data-copie="cmd-voix">Copier les lignes<
     var departs = [
       ["Première étape", "Vérifier que votre machine suffit (comptez 3 minutes).", "Commencer", "ha"],
       ["Prochaine étape", "Donner à Home Assistant la voix de GLaDOS (comptez 15 minutes).", "Reprendre à l'étape 2", "voix-intro"],
-      ["La suite arrive", "Les étapes suivantes sont en cours d'écriture.", "Revoir l'étape 2", "voix-intro"]
+      ["Prochaine étape", "Donner un cerveau à GLaDOS (comptez 20 minutes).", "Reprendre à l'étape 3", "cerveau-intro"],
+      ["La suite arrive", "Les étapes suivantes sont en cours d'écriture.", "Revoir l'étape 3", "cerveau-intro"]
     ];
     var d = departs[Math.min(f, departs.length - 1)];
     ecran("depart-titre").textContent = d[0]; ecran("depart-texte").textContent = d[1];
