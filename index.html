@@ -70,6 +70,10 @@ main{width:100%;max-width:640px}
 .plan li::after{content:"";position:absolute;left:8.5px;top:12px;bottom:-6px;width:2px;background:var(--trait)}
 .plan li:last-child::after{display:none}
 .plan li.encours{color:var(--action);font-weight:700}
+.plan button{background:none;border:0;padding:0;color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:3px}
+.plan button:hover{color:var(--action)}
+.plan li:has(button){color:var(--encre)}
+.plan li.encours:has(button){color:var(--action)}
 .plan li.encours::before{background:var(--action);border-color:var(--action)}
 .plan li.fini{color:var(--encre)}
 .plan li.fini::before{background:var(--repere);border-color:var(--repere)}
@@ -112,10 +116,10 @@ details p{margin-top:10px}
 
   <section class="ecran visible" id="accueil" data-e="1" data-n="1">
     <h1>GLaDOS sur Home Assistant : tuto</h1>
-    <p><u>Première étape</u><br>Vérifier que votre machine suffit (comptez 3 minutes).</p>
-    <button class="principal" data-vers="ha">Commencer</button>
+    <p><u id="depart-titre">Première étape</u><br><span id="depart-texte">Vérifier que votre machine suffit (comptez 3 minutes).</span></p>
+    <button class="principal" id="depart" data-vers="ha">Commencer</button>
     <div class="plan"><p class="aide"><u>Les 7 étapes</u> :</p>
-      <ol><li class="encours">1. Le matériel</li><li>2. La voix</li><li>3. Le cerveau</li><li>4. Lui parler</li><li>5. Les annonces</li><li>6. Les automatisations</li><li>7. Reconnaître qui parle</li></ol></div>
+      <ol id="plan"><li class="encours"><button data-vers="ha">1. Le matériel</button></li><li><button data-vers="voix-intro">2. La voix</button></li><li>3. Le cerveau</li><li>4. Lui parler</li><li>5. Les annonces</li><li>6. Les automatisations</li><li>7. Reconnaître qui parle</li></ol></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b>« Trois minutes pour une personne normale. Avec vous aux commandes, je bloque plutôt la journée. »</p></div>
   </section>
 
@@ -324,12 +328,32 @@ ls -lh</code></pre><button data-copie="cmd-voix">Copier les lignes</button></div
     ecran("suite-1").disabled = c[0] === "stop";
   }
 
+  function finies(){ try{ return +localStorage.getItem("glados-etapes-finies") || 0; }catch(err){ return 0; } }
+  function plan(){
+    var f = finies();
+    var departs = [
+      ["Première étape", "Vérifier que votre machine suffit (comptez 3 minutes).", "Commencer", "ha"],
+      ["Prochaine étape", "Donner à Home Assistant la voix de GLaDOS (comptez 15 minutes).", "Reprendre à l'étape 2", "voix-intro"],
+      ["La suite arrive", "Les étapes suivantes sont en cours d'écriture.", "Revoir l'étape 2", "voix-intro"]
+    ];
+    var d = departs[Math.min(f, departs.length - 1)];
+    ecran("depart-titre").textContent = d[0]; ecran("depart-texte").textContent = d[1];
+    ecran("depart").textContent = d[2]; ecran("depart").dataset.vers = d[3];
+    Array.prototype.forEach.call(document.querySelectorAll("#plan li"), function(li, i){
+      li.className = i + 1 <= f ? "fini" : (i + 1 === f + 1 ? "encours" : "");
+    });
+  }
+
   function montrer(id, sansPile){
     var a = actuel();
     if(a && !sansPile) pile.push(a.id);
     if(a) a.classList.remove("visible");
     var s = ecran(id); s.classList.add("visible");
     if(id === "verdict") verdict();
+    if(s.hasAttribute("data-fin") && !(id === "verdict" && rep.ram === "petit") && +s.dataset.e > finies()){
+      try{ localStorage.setItem("glados-etapes-finies", s.dataset.e); }catch(err){}
+    }
+    if(id === "accueil") plan();
     var e = +s.dataset.e, n = +s.dataset.n, ch = chemin(e), fin = s.hasAttribute("data-fin");
     var ol = ecran("etapes"); ol.innerHTML = "";
     ch.forEach(function(cid, i){
