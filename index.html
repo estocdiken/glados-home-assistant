@@ -340,9 +340,14 @@ ls -lh /share/piper</code></pre><button data-copie="cmd-voix">Copier les lignes<
   <section class="ecran" id="cerveau-cle" data-e="3" data-n="3">
     <h2>Créez votre clé chez Anthropic</h2>
     <p>Dans un nouvel onglet, ouvrez <a href="https://platform.claude.com/dashboard" target="_blank" rel="noopener">platform.claude.com</a> et connectez-vous.</p>
-    <div class="captures"><figure><figcaption>1. Cliquez sur « Obtenir une clé API »</figcaption><img src="img/cerveau-console.png" alt="Le haut de la console, avec une flèche sur Obtenir une clé API" width="479" height="75"></figure><figure><figcaption>2. Choisissez « Ailleurs »</figcaption><img src="img/cerveau-ailleurs.png" alt="La fenêtre Se connecter à la Claude API, avec une flèche sur Ailleurs" width="527" height="483"></figure><figure><figcaption>3. Donnez un nom à la clé, puis ouvrez la liste « Expire » et choisissez « Personnalisé »</figcaption><img src="img/cerveau-expire.png" alt="La liste Expire ouverte, avec une flèche sur Personnalisé" width="527" height="540"></figure><figure><figcaption>4. Choisissez une date dans un an</figcaption><img src="img/cerveau-date.png" alt="La fenêtre Créer une clé API avec une date dans un an" width="527" height="246"></figure></div>
-    <p><strong>Attention à la date.</strong> Par défaut, la clé expire au bout de 30 jours : GLaDOS deviendrait muette le mois prochain, sans prévenir. Avec une date dans un an, notez-la dans votre agenda.</p>
-    <p>Cliquez sur <strong>Créer une clé</strong>, puis copiez la clé affichée. Elle n'apparaît qu'une seule fois. C'est un mot de passe : ne la montrez à personne et ne la mettez sur aucune capture d'écran.</p>
+    <div class="captures"><figure><figcaption>1. Cliquez sur « Obtenir une clé API »</figcaption><img src="img/cerveau-console.png" alt="Le haut de la console, avec une flèche sur Obtenir une clé API" width="479" height="75"></figure><figure><figcaption>2. Choisissez « Ailleurs »</figcaption><img src="img/cerveau-ailleurs.png" alt="La fenêtre Se connecter à la Claude API, avec une flèche sur Ailleurs" width="527" height="483"></figure><figure><figcaption>3. Donnez un nom à la clé, puis ouvrez la liste « Expire » et choisissez « Jamais »</figcaption><img src="img/cerveau-expire.png" alt="La liste Expire ouverte, avec une flèche sur Jamais" width="527" height="540"></figure></div>
+    <p><strong>Pourquoi « Jamais ».</strong> Par défaut, la clé expire au bout de 30 jours : GLaDOS deviendrait muette le mois prochain, sans prévenir.</p>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <div><strong>Le risque à connaître</strong>
+        <ul><li>Une clé sans date de fin marche tant que vous ne la supprimez pas, même entre de mauvaises mains.</li><li>C'est un mot de passe : ne la montrez à personne, sur aucune capture d'écran.</li><li>Au moindre doute, supprimez-la sur le site d'Anthropic et créez-en une autre.</li></ul></div>
+    </div>
+    <p>Cliquez sur <strong>Créer une clé</strong>, puis copiez la clé affichée. Elle n'apparaît qu'une seule fois.</p>
     <button class="principal" data-vers="cerveau-valider">La clé est copiée</button>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une clé secrète. Ne la notez pas sur un post-it collé à l'écran. Je vous vois hésiter. »</span></p></div>
   </section>
@@ -425,7 +430,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <ol class="liste">
       <li><strong>Elle répond en anglais « Sorry, I couldn't understand that ».</strong> Ce n'est pas GLaDOS : regardez sous le titre « Assist », c'est l'assistant « Home Assistant » qui est choisi. Cliquez dessus et choisissez GLaDOS.</li>
       <li><strong>Elle répond poliment, sans pique.</strong> Le texte de son caractère n'est pas enregistré : refaites l'écran précédent sans oublier « Valider ».</li>
-      <li><strong>Un message d'erreur s'affiche.</strong> Vérifiez qu'il reste du crédit sur votre compte Anthropic et que la clé n'a pas expiré.</li>
+      <li><strong>Un message d'erreur s'affiche.</strong> Vérifiez qu'il reste du crédit sur votre compte Anthropic et que la clé n'a pas été supprimée.</li>
     </ol>
     <div class="captures"><figure><img src="img/cerveau-assist-choix.png" alt="Le haut de la fenêtre Assist, avec une flèche sur le nom de l'assistant choisi" width="583" height="125"></figure></div>
     <button class="principal" data-vers="cerveau-test">Je réessaie</button>
@@ -435,7 +440,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
   <section class="ecran" id="cerveau-fin" data-e="3" data-fin data-n="8">
     <h2>Étape 3 terminée</h2>
     <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS a un cerveau</strong>Elle vous répond par écrit. À l'étape suivante, vous lui parlerez à voix haute.</div></div>
-    <p class="aide">Le jour où la clé expire : Paramètres, Appareils et services, Anthropic, les trois points de la ligne « Claude » tout en haut, puis « Reconfigurer » pour coller une nouvelle clé.</p>
+    <p class="aide">Pour changer de clé un jour : Paramètres, Appareils et services, Anthropic, les trois points de la ligne « Claude » tout en haut, puis « Reconfigurer » pour coller une nouvelle clé.</p>
     <div class="pied"><button class="principal" disabled>Étape 4 : lui parler (à venir)</button></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je pense, donc je vous juge. »</span></p></div>
   </section>
