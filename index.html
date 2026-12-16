@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide GLaDOS pas à pas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Idée : un panneau de laboratoire clair, un seul écran à la fois, l'orange pour l'action et le bleu pour le repère. */
+:root{
+  --fond:#e9edf0; --panneau:#ffffff; --encre:#1c2530; --doux:#5b6875; --trait:#cfd6dc;
+  --action:#d9600a; --action-encre:#ffffff; --repere:#0b6fae;
+  --glados:#8a6300; --ok:#1f7a45; --moyen:#0b6fae; --stop:#b3261e;
+  --titre:"Saira Condensed","Arial Narrow",sans-serif;
+  --texte:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --fond:#141a20; --panneau:#1e262e; --encre:#e8edf1; --doux:#9fabb6; --trait:#34404b;
+  --action:#f0812d; --action-encre:#1a1208; --repere:#5bb4ea; --glados:#f2b90d; --ok:#5fc98a; --moyen:#5bb4ea; --stop:#f2857d;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --fond:#141a20; --panneau:#1e262e; --encre:#e8edf1; --doux:#9fabb6; --trait:#34404b;
+  --action:#f0812d; --action-encre:#1a1208; --repere:#5bb4ea; --glados:#f2b90d; --ok:#5fc98a; --moyen:#5bb4ea; --stop:#f2857d;}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.5 var(--texte);display:flex;flex-direction:column;align-items:center;padding:20px 16px 32px;gap:18px}
+h1,h2{font-family:var(--titre);text-wrap:balance;margin:0;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--repere);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.entete{width:100%;max-width:640px;display:flex;flex-direction:column;gap:10px}
+.ligne{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.marque{font:700 22px var(--titre);letter-spacing:.04em;text-transform:uppercase;background:none;border:0;padding:0}
+.marque span{color:var(--action)}
+.proto{font-size:13px;color:var(--doux);border:1px solid var(--trait);border-radius:4px;padding:2px 8px}
+.etapes{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.etapes li{flex:1}
+.etapes button{display:block;width:100%;height:14px;padding:0;border:0;border-radius:3px;background:var(--trait);cursor:default}
+.etapes .ici button{background:var(--action)}
+.etapes .fait button{background:var(--repere);cursor:pointer}
+.etapes .fait button:hover{filter:brightness(1.25)}
+.ou{font-size:14px;color:var(--doux);font-variant-numeric:tabular-nums}
+</style>
+<header class="entete">
+  <div class="ligne">
+    <button class="marque" data-vers="accueil" data-raz="1" title="Revenir à l'accueil">Guide <span>GLaDOS</span></button>
+    <div class="proto">Prototype</div>
+  </div>
+  <ol class="etapes" id="etapes"><li class="ici"><button data-etape="0" aria-label="Revenir à l'accueil" title="Revenir à l'accueil"></button></li><li><button data-etape="1" aria-label="Revenir à la question sur Home Assistant" title="Revenir à la question sur Home Assistant"></button></li><li><button data-etape="2" aria-label="Revenir à la page Matériel" title="Revenir à la page Matériel"></button></li><li><button data-etape="3" aria-label="Revenir à la question sur la mémoire" title="Revenir à la question sur la mémoire"></button></li><li><button data-etape="4" aria-label="Revenir à le résultat" title="Revenir à le résultat"></button></li></ol>
+  <div class="ou" id="ou">Étape 1 sur 7 : le matériel · écran 1 sur 5</div>
+</header>
+
+<style>
+main{width:100%;max-width:640px}
+.ecran{display:none;background:var(--panneau);border:1px solid var(--trait);border-top:5px solid var(--action);border-radius:6px;padding:28px 24px;flex-direction:column;gap:18px}
+.ecran.visible{display:flex}
+.ecran h1{font-size:40px}
+.ecran h2{font-size:34px}
+.ecran p{margin:0;max-width:56ch}
+.aide{color:var(--doux);font-size:15px}
+.plan ol{list-style:none;margin:8px 0 0;padding:0;color:var(--doux);font-size:15px}
+.plan li{position:relative;padding:0 0 2px 30px}
+.plan li:last-child{padding-bottom:0}
+.plan li::before{content:"";position:absolute;left:3px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--panneau);border:2px solid var(--trait);box-sizing:border-box;z-index:1}
+.plan li::after{content:"";position:absolute;left:8.5px;top:12px;bottom:-6px;width:2px;background:var(--trait)}
+.plan li:last-child::after{display:none}
+.plan li.encours{color:var(--action);font-weight:700}
+.plan li.encours::before{background:var(--action);border-color:var(--action)}
+.plan li.fini{color:var(--encre)}
+.plan li.fini::before{background:var(--repere);border-color:var(--repere)}
+.plan li.fini::after{background:var(--repere)}
+
+.choix{display:flex;flex-wrap:wrap;gap:12px}
+.choix button{flex:1 1 150px;min-height:64px;padding:12px 16px;background:var(--panneau);border:2px solid var(--encre);border-radius:6px;font-weight:600;text-align:left}
+.choix button:hover{border-color:var(--action);color:var(--action)}
+.choix button small{display:block;font-weight:400;color:var(--doux);font-size:14px}
+.principal{align-self:flex-start;min-height:56px;padding:12px 26px;background:var(--action);color:var(--action-encre);border:0;border-radius:6px;font-weight:600;font-size:18px}
+.principal:hover{filter:brightness(1.08)}
+.chemin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;list-style:none;margin:0;padding:0}
+.chemin li{font-weight:700;font-size:19px}
+.chemin li+li::before{content:"→";margin-right:8px;color:var(--repere);font-weight:700}
+.captures{display:flex;flex-direction:column;gap:16px}
+.captures figure{margin:0}
+.captures figcaption{font-weight:600;font-size:15px;margin-bottom:6px}
+.captures img{display:block;max-width:100%;height:auto;border:1px solid var(--trait);border-radius:6px}
+.commande{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.commande code{font:500 15px var(--mono);background:var(--fond);border:1px solid var(--trait);border-radius:4px;padding:8px 12px;overflow-x:auto;max-width:100%}
+.commande button{background:none;border:1px solid var(--trait);border-radius:4px;padding:6px 12px;font-size:14px}
+details{border-top:1px solid var(--trait);padding-top:12px}
+summary{cursor:pointer;color:var(--repere);font-weight:600}
+details p{margin-top:10px}
+.pique{display:flex;gap:14px;align-items:flex-start}
+.oeil{flex:none;width:36px;height:36px;border-radius:50%;background:#1c1f24;display:grid;place-items:center;margin-top:2px}
+.oeil::after{content:"";width:14px;height:14px;border-radius:50%;background:#f2b90d;box-shadow:0 0 9px #f2b90d}
+.pique p{position:relative;font-style:italic;font-size:16px;background:var(--fond);border:1px solid var(--trait);border-radius:14px;padding:10px 16px}
+.pique p::before{content:"";position:absolute;left:-6px;top:14px;width:10px;height:10px;background:var(--fond);border-left:1px solid var(--trait);border-bottom:1px solid var(--trait);transform:rotate(45deg)}
+.pique b{display:block;font:700 13px var(--titre);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--glados);margin-bottom:2px}
+</style>
+<main>
+
+  <section class="ecran visible" id="accueil" data-n="1">
+    <h1>GLaDOS sur Home Assistant : tuto</h1>
+    <p><u>Première étape</u><br>Vérifier que votre machine suffit (comptez 3 minutes).</p>
+    <button class="principal" data-vers="ha">Commencer</button>
+    <div class="plan"><p class="aide"><u>Les 7 étapes</u> :</p>
+      <ol><li class="encours">1. Le matériel</li><li>2. La voix</li><li>3. Le cerveau</li><li>4. Lui parler</li><li>5. Les annonces</li><li>6. Les automatisations</li><li>7. Reconnaître qui parle</li></ol></div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b>« Trois minutes pour une personne normale. Avec vous aux commandes, je bloque plutôt la journée. »</p></div>
+  </section>
+
+  <section class="ecran" id="ha" data-n="2">
+    <h2>Home Assistant est déjà installé chez vous ?</h2>
+    <p class="aide">Il doit s'ouvrir dans votre navigateur et vous devez pouvoir vous y connecter.</p>
+    <div class="choix">
+      <button data-vers="memoire-ou">Oui<small>Il fonctionne déjà</small></button>
+      <button data-vers="stop">Non<small>Pas encore installé</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Home Assistant. Le logiciel, pas un voisin serviable. Je précise, avec vous on ne sait jamais. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="stop" data-n="2">
+    <h2>Installez d'abord Home Assistant</h2>
+    <p>Ce guide commence une fois Home Assistant en place. Le site officiel explique l'installation pour chaque type de machine.</p>
+    <p><a href="https://www.home-assistant.io/installation/">Ouvrir le guide d'installation officiel</a></p>
+    <p class="aide">Choisissez la version « Home Assistant OS », puis revenez ici.</p>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous vouliez m'installer sans rien à piloter. Ambitieux. Revenez quand vous aurez fait vos devoirs. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="memoire-ou" data-n="3">
+    <h2>Ouvrez la page du matériel</h2>
+    <p>Dans Home Assistant, suivez ce chemin :</p>
+    <ol class="chemin"><li>Paramètres</li><li>Système</li><li>Matériel</li></ol>
+    <div class="captures">
+      <figure><figcaption>1. Dans le menu de gauche, cliquez sur Paramètres</figcaption><img src="img/materiel-1.png" alt="Le menu de Home Assistant, avec une flèche sur Paramètres" width="304" height="207"></figure>
+      <figure><figcaption>2. Cliquez sur Système</figcaption><img src="img/materiel-2.png" alt="La page Paramètres, avec une flèche sur Système" width="747" height="319"></figure>
+      <figure><figcaption>3. Tout en bas, cliquez sur Matériel</figcaption><img src="img/materiel-3.png" alt="La page Système, avec une flèche sur Matériel" width="819" height="303"></figure>
+    </div>
+    <button class="principal" data-vers="memoire">La page Matériel est ouverte</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Trois clics, avec des flèches rouges et des numéros. Si vous vous perdez, ce ne sera pas faute de vous avoir tenu la main. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="memoire" data-n="4">
+    <h2>Combien de mémoire au total ?</h2>
+    <p>Sur la ligne <strong>Mémoire</strong>, lisez le second chiffre, après la barre oblique. Dans l'exemple : 12 GB.</p>
+    <div class="captures">
+      <figure><img src="img/memoire.png" alt="La ligne Mémoire de la page Matériel, avec une flèche sur 2.7 GB / 12 GB" width="772" height="76"></figure>
+    </div>
+    <div class="choix">
+      <button data-rep="ram" data-val="petit" data-vers="verdict">Moins de 4 GB</button>
+      <button data-rep="ram" data-val="moyen" data-vers="verdict">De 4 à 7 GB</button>
+      <button data-rep="ram" data-val="grand" data-vers="verdict">8 GB ou plus</button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Le second chiffre. Pas le premier. Je sais, deux nombres sur la même ligne, c'est beaucoup d'un coup. »</span></p></div>
+  </section>
+
+  <style>
+  .verdict{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--v);border-radius:6px;padding:16px}
+  .pastille{flex:none;width:18px;height:18px;border-radius:50%;background:var(--v);margin-top:6px}
+  .verdict strong{display:block;font:700 26px/1.15 var(--titre);color:var(--v)}
+  .lignes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .lignes li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--trait);border-radius:6px;padding:12px 14px}
+  .lignes i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--v);margin-top:7px}
+  .lignes small{display:block;color:var(--doux);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .lignes b{display:block}
+  .pied{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .discret{background:none;border:0;color:var(--repere);text-decoration:underline;padding:8px 0}
+  .bas{width:100%;max-width:640px;display:flex;flex-direction:column;gap:10px}
+  .bas small{color:var(--doux);font-size:12px;border-top:1px solid var(--trait);padding-top:10px}
+  .bas a{color:var(--repere)}
+  .nav{display:flex;gap:20px;flex-wrap:wrap}
+  </style>
+  <section class="ecran" id="verdict" data-n="5">
+    <h2>Résultat pour votre machine</h2>
+    <div class="verdict" id="v-bloc" style="--v:var(--ok)">
+      <span class="pastille"></span>
+      <div><strong id="v-titre">Votre machine convient</strong><span id="v-texte">Répondez aux questions pour obtenir le résultat.</span></div>
+    </div>
+    <div class="pied">
+      <button class="principal" disabled style="opacity:.55;cursor:not-allowed">Étape 2 : la voix (à venir)</button>
+      <button class="discret" data-vers="accueil" data-raz="1">Recommencer</button>
+    </div>
+    <p class="aide">Seuils indicatifs, établis à partir d'une seule installation de référence.</p>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span id="v-pique">« Voyons ce que vous avez réussi à cliquer. »</span></p></div>
+  </section>
+
+</main>
+
+<div class="bas">
+  <div class="nav"><button class="discret" id="retour" hidden>Écran précédent</button></div>
+  <small>Réalisé à partir de <a href="https://github.com/TazzerMAN/piper-voice-glados-fr">la voix de TazzerMAN</a> et de <a href="https://www.youtube.com/watch?v=qeDvR1QU5XM">cette vidéo</a> · Projet de fan, sans lien avec Valve</small>
+</div>
+
+<script>
+(function(){
+  var rep = {}, pile = [], total = 5;
+  var ordre = ["accueil","ha","memoire-ou","memoire","verdict"];
+  function ecran(id){ return document.getElementById(id); }
+  function actuel(){ return document.querySelector(".ecran.visible"); }
+
+  function verdict(){
+    var cas = {
+      grand:["ok","Votre machine convient","Avec 8 GB ou plus, Home Assistant et la voix de GLaDOS tournent sans difficulté. Le choix de la reconnaissance vocale se fera à l'étape 4, avec un test de vitesse.","« Votre machine est à la hauteur. Elle, au moins. »"],
+      moyen:["moyen","Votre machine convient, avec un service en ligne","Home Assistant et la voix de GLaDOS tourneront chez vous. Seule la reconnaissance vocale, l'étape qui transforme votre voix en texte, passera par un service en ligne : par exemple Home Assistant Cloud ou ElevenLabs.","« Votre machine fera ce qu'elle peut. Vous devriez bien vous entendre. »"],
+      petit:["stop","Mémoire insuffisante","Avec moins de 4 GB, l'assistant sera instable. Ajoutez de la mémoire ou changez de machine avant de continuer.","« Moins de 4 GB. J'ai croisé des grille-pain mieux équipés. »"]
+    };
+    var c = cas[rep.ram] || cas.moyen;
+    ecran("v-bloc").style.setProperty("--v", "var(--" + c[0] + ")");
+    ecran("v-titre").textContent = c[1]; ecran("v-texte").textContent = c[2]; ecran("v-pique").textContent = c[3];
+  }
+
+  function montrer(id, sansPile){
+    var a = actuel();
+    if(a && !sansPile) pile.push(a.id);
+    if(a) a.classList.remove("visible");
+    var e = ecran(id); e.classList.add("visible");
+    if(id === "verdict") verdict();
+    var n = +e.dataset.n, fin = id === "verdict";
+    document.querySelectorAll("#etapes li").forEach(function(li, i){
+      li.className = fin ? "fait" : (i + 1 < n ? "fait" : (i + 1 === n ? "ici" : ""));
+    });
+    ecran("ou").textContent = fin ? "Étape 1 sur 7 : le matériel · terminée" : "Étape 1 sur 7 : le matériel · écran " + n + " sur " + total;
+    ecran("retour").hidden = pile.length === 0;
+    var h = e.querySelector("h1,h2"); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if(!b) return;
+    if(b.dataset.etape !== undefined){
+      var k = +b.dataset.etape;
+      if(!b.parentNode.classList.contains("fait")) return;
+      pile = ordre.slice(0, k); montrer(ordre[k], true); return;
+    }
+    if(b.id === "retour"){ if(pile.length) montrer(pile.pop(), true); return; }
+    if(b.id === "copier"){
+      var txt = ecran("cmd").textContent;
+      try{ navigator.clipboard.writeText(txt).then(function(){ b.textContent = "Copié"; }, function(){ b.textContent = "Sélectionnez le texte"; }); }
+      catch(e){ b.textContent = "Sélectionnez le texte"; }
+      return;
+    }
+    if(b.dataset.rep) rep[b.dataset.rep] = b.dataset.val;
+    if(b.dataset.raz){ rep = {}; pile = []; montrer("accueil", true); return; }
+    if(b.dataset.vers) montrer(b.dataset.vers);
+  });
+})();
+</script>
+</body>
+</html>
