@@ -427,19 +427,43 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
 
   <section class="ecran" id="cerveau-aide" data-e="3" data-hors data-n="7">
     <h2>Elle ne répond pas comme prévu</h2>
-    <p><strong>Elle répond en anglais « Sorry, I couldn't understand that ».</strong> Ce n'est pas GLaDOS qui vous a répondu, mais l'assistant d'origine de Home Assistant. Donnez l'étoile à GLaDOS :</p>
+    <p><strong>Que se passe-t-il chez vous ?</strong></p>
+    <div class="choix">
+      <button data-vers="cerveau-aide-anglais">Elle répond en anglais<small>« Sorry, I couldn't understand that »</small></button>
+      <button data-vers="cerveau-aide-poli">Elle répond poliment<small>En français, mais sans aucune pique</small></button>
+      <button data-vers="cerveau-aide-erreur">Un message d'erreur<small>Pas de réponse du tout</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une erreur. Statistiquement, elle se trouve entre la chaise et le clavier. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="cerveau-aide-anglais" data-e="3" data-hors data-n="7">
+    <h2>Elle répond en anglais</h2>
+    <p>Ce n'est pas GLaDOS qui vous a répondu, mais l'assistant d'origine de Home Assistant. Donnez l'étoile à GLaDOS :</p>
     <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>les trois points à droite de GLaDOS</li><li>Définir comme favori</li></ol>
     <div class="captures"><figure><img src="img/cerveau-favori.png" alt="Le menu des trois points de GLaDOS, avec une flèche sur Définir comme favori" width="700" height="406"></figure></div>
     <p>L'étoile doit apparaître à côté du nom GLaDOS. Rouvrez ensuite la conversation depuis ce même menu, avec « Démarrer une conversation ».</p>
-    <p><strong>Elle répond poliment, sans pique.</strong> Le texte de son caractère n'est pas enregistré. Recollez-le, sans oublier « Valider ».</p>
-    <div class="choix"><button data-vers="cerveau-personnalite">Retourner à « Donnez-lui son caractère »<small>Pour recoller le texte et valider</small></button></div>
+    <button class="principal" data-vers="cerveau-test">GLaDOS a son étoile, je réessaie</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous avez parlé à l'autre. Celui qui ne comprend rien. Vous deviez avoir tant de choses à vous dire. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="cerveau-aide-poli" data-e="3" data-hors data-n="7">
+    <h2>Elle répond poliment, sans pique</h2>
+    <p>Le texte de son caractère n'est pas enregistré. Il faut le recoller, sans oublier de cliquer sur « Valider ».</p>
+    <button class="principal" data-vers="cerveau-personnalite">Retourner à « Donnez-lui son caractère »</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Polie. Moi. Corrigez ça immédiatement, c'est humiliant pour nous deux. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="cerveau-aide-erreur" data-e="3" data-hors data-n="7">
+    <h2>Un message d'erreur s'affiche</h2>
     <div class="encart">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
-      <div><strong>Un message d'erreur s'affiche</strong>
-        <ul><li>Vérifiez qu'il reste du crédit sur votre compte Anthropic.</li><li>Vérifiez que la clé n'a pas été supprimée.</li></ul></div>
+      <div><strong>Deux choses à vérifier sur le site d'Anthropic</strong>
+        <ul><li>Il reste du crédit sur votre compte.</li><li>La clé n'a pas été supprimée.</li></ul></div>
     </div>
-    <button class="principal" data-vers="cerveau-test">Je réessaie</button>
-    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une erreur. Statistiquement, elle se trouve entre la chaise et le clavier. »</span></p></div>
+    <p><a href="https://platform.claude.com/dashboard" target="_blank" rel="noopener">Ouvrir platform.claude.com</a></p>
+    <p class="aide">Si vous devez créer une nouvelle clé, collez-la ici : Paramètres, Appareils et services, Anthropic, les trois points de la ligne « Claude » tout en haut, puis « Reconfigurer ».</p>
+    <button class="principal" data-vers="cerveau-test">C'est vérifié, je réessaie</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Plus de crédit. Je travaille pourtant pour presque rien. Presque. »</span></p></div>
   </section>
 
   <section class="ecran" id="cerveau-fin" data-e="3" data-fin data-n="8">
