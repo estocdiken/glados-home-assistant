@@ -81,6 +81,7 @@ main{width:100%;max-width:640px}
 .choix button small{display:block;font-weight:400;color:var(--doux);font-size:14px}
 .principal{align-self:flex-start;min-height:56px;padding:12px 26px;background:var(--action);color:var(--action-encre);border:0;border-radius:6px;font-weight:600;font-size:18px}
 .principal:hover{filter:brightness(1.08)}
+.principal:disabled{opacity:.5;cursor:not-allowed;filter:none}
 .chemin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;list-style:none;margin:0;padding:0}
 .chemin li{font-weight:700;font-size:19px}
 .chemin li+li::before{content:"→";margin-right:8px;color:var(--repere);font-weight:700}
@@ -88,6 +89,12 @@ main{width:100%;max-width:640px}
 .captures figure{margin:0}
 .captures figcaption{font-weight:600;font-size:15px;margin-bottom:6px}
 .captures img{display:block;max-width:100%;height:auto;border:1px solid var(--trait);border-radius:6px}
+.bloc{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.bloc pre{margin:0;width:100%;overflow-x:auto;background:var(--fond);border:1px solid var(--trait);border-radius:6px;padding:12px 14px}
+.bloc code{font:500 14px/1.6 var(--mono);white-space:pre}
+.bloc button{background:none;border:1px solid var(--encre);border-radius:4px;padding:6px 14px;font-size:15px;font-weight:600}
+.liste{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;max-width:56ch}
+.afaire{font-size:14px;color:var(--doux);border:1px dashed var(--trait);border-radius:6px;padding:8px 12px}
 .commande{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .commande code{font:500 15px var(--mono);background:var(--fond);border:1px solid var(--trait);border-radius:4px;padding:8px 12px;overflow-x:auto;max-width:100%}
 .commande button{background:none;border:1px solid var(--trait);border-radius:4px;padding:6px 12px;font-size:14px}
@@ -103,7 +110,7 @@ details p{margin-top:10px}
 </style>
 <main>
 
-  <section class="ecran visible" id="accueil" data-n="1">
+  <section class="ecran visible" id="accueil" data-e="1" data-n="1">
     <h1>GLaDOS sur Home Assistant : tuto</h1>
     <p><u>Première étape</u><br>Vérifier que votre machine suffit (comptez 3 minutes).</p>
     <button class="principal" data-vers="ha">Commencer</button>
@@ -112,7 +119,7 @@ details p{margin-top:10px}
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b>« Trois minutes pour une personne normale. Avec vous aux commandes, je bloque plutôt la journée. »</p></div>
   </section>
 
-  <section class="ecran" id="ha" data-n="2">
+  <section class="ecran" id="ha" data-e="1" data-n="2">
     <h2>Home Assistant est déjà installé chez vous ?</h2>
     <p class="aide">Il doit s'ouvrir dans votre navigateur et vous devez pouvoir vous y connecter.</p>
     <div class="choix">
@@ -122,7 +129,7 @@ details p{margin-top:10px}
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Home Assistant. Le logiciel, pas un voisin serviable. Je précise, avec vous on ne sait jamais. »</span></p></div>
   </section>
 
-  <section class="ecran" id="stop" data-n="2">
+  <section class="ecran" id="stop" data-e="1" data-hors data-n="2">
     <h2>Installez d'abord Home Assistant</h2>
     <p>Ce guide commence une fois Home Assistant en place. Le site officiel explique l'installation pour chaque type de machine.</p>
     <p><a href="https://www.home-assistant.io/installation/">Ouvrir le guide d'installation officiel</a></p>
@@ -130,7 +137,7 @@ details p{margin-top:10px}
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous vouliez m'installer sans rien à piloter. Ambitieux. Revenez quand vous aurez fait vos devoirs. »</span></p></div>
   </section>
 
-  <section class="ecran" id="memoire-ou" data-n="3">
+  <section class="ecran" id="memoire-ou" data-e="1" data-n="3">
     <h2>Ouvrez la page du matériel</h2>
     <p>Dans Home Assistant, suivez ce chemin :</p>
     <ol class="chemin"><li>Paramètres</li><li>Système</li><li>Matériel</li></ol>
@@ -143,7 +150,7 @@ details p{margin-top:10px}
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Trois clics, avec des flèches rouges et des numéros. Si vous vous perdez, ce ne sera pas faute de vous avoir tenu la main. »</span></p></div>
   </section>
 
-  <section class="ecran" id="memoire" data-n="4">
+  <section class="ecran" id="memoire" data-e="1" data-n="4">
     <h2>Combien de mémoire au total ?</h2>
     <p>Sur la ligne <strong>Mémoire</strong>, lisez le second chiffre, après la barre oblique. Dans l'exemple : 12 GB.</p>
     <div class="captures">
@@ -173,18 +180,119 @@ details p{margin-top:10px}
   .bas a{color:var(--repere)}
   .nav{display:flex;gap:20px;flex-wrap:wrap}
   </style>
-  <section class="ecran" id="verdict" data-n="5">
+  <section class="ecran" id="verdict" data-e="1" data-fin data-n="5">
     <h2>Résultat pour votre machine</h2>
     <div class="verdict" id="v-bloc" style="--v:var(--ok)">
       <span class="pastille"></span>
       <div><strong id="v-titre">Votre machine convient</strong><span id="v-texte">Répondez aux questions pour obtenir le résultat.</span></div>
     </div>
     <div class="pied">
-      <button class="principal" disabled style="opacity:.55;cursor:not-allowed">Étape 2 : la voix (à venir)</button>
+      <button class="principal" id="suite-1" data-vers="voix-intro">Passer à l'étape 2 : la voix</button>
       <button class="discret" data-vers="accueil" data-raz="1">Recommencer</button>
     </div>
     <p class="aide">Seuils indicatifs, établis à partir d'une seule installation de référence.</p>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span id="v-pique">« Voyons ce que vous avez réussi à cliquer. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="voix-intro" data-e="2" data-n="1">
+    <h2>Étape 2 : la voix</h2>
+    <p>À la fin de cette étape, Home Assistant dira une phrase avec la voix de GLaDOS (comptez 15 minutes).</p>
+    <ol class="liste"><li>Installer Piper, l'application qui fait parler Home Assistant.</li><li>Lui ajouter la voix française de GLaDOS.</li><li>L'écouter.</li></ol>
+    <button class="principal" data-vers="piper-question">C'est parti</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous allez enfin m'entendre. Profitez-en, vous regretterez vite le silence. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="piper-question" data-e="2" data-n="2">
+    <h2>Piper est-il déjà installé ?</h2>
+    <p class="aide">Regardez dans la liste de vos applications :</p>
+    <ol class="chemin"><li>Paramètres</li><li>Applications</li></ol>
+    <div class="choix">
+      <button data-vers="terminal-ou">Oui<small>Piper est dans la liste</small></button>
+      <button data-vers="piper-install">Non<small>Je ne le vois pas</small></button>
+    </div>
+    <p class="afaire">Capture à venir : la liste des applications avec Piper.</p>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Piper. Cinq lettres. Je vous fais confiance pour les reconnaître dans une liste. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="piper-install" data-e="2" data-hors data-n="2">
+    <h2>Installez Piper</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Applications</li><li>Boutique des applications</li><li>Piper</li><li>Installer</li><li>Démarrer</li></ol>
+    <p>Une fois Piper démarré, Home Assistant le détecte tout seul :</p>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>dans « Découverts », Piper</li><li>Ajouter</li></ol>
+    <button class="principal" data-vers="terminal-ou">Piper est démarré et ajouté</button>
+    <p class="afaire">Captures à venir : la fiche de Piper dans la boutique, puis Piper dans « Découverts ».</p>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Installer, puis Démarrer. Dans cet ordre. L'inverse a déjà été tenté, sans succès. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="terminal-ou" data-e="2" data-n="3">
+    <h2>Ouvrez le terminal</h2>
+    <p>Le terminal est une fenêtre où l'on colle des commandes. Il s'ouvre depuis le menu de gauche de Home Assistant.</p>
+    <button class="principal" data-vers="voix-commande">Le terminal est ouvert</button>
+    <details>
+      <summary>Je n'ai pas de terminal</summary>
+      <p>Installez-le depuis la boutique, puis affichez-le dans le menu de gauche :</p>
+      <ol class="chemin"><li>Paramètres</li><li>Applications</li><li>Boutique des applications</li><li>Terminal &amp; SSH</li><li>Installer</li><li>Démarrer</li><li>Afficher dans la barre latérale</li></ol>
+    </details>
+    <p class="afaire">Capture à venir : le terminal dans le menu de gauche.</p>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une fenêtre noire avec du texte blanc. N'ayez pas peur, elle ne mord pas. Moi, si. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="voix-commande" data-e="2" data-n="4">
+    <h2>Collez ces lignes dans le terminal</h2>
+    <div class="bloc"><pre><code id="cmd-voix">mkdir -p /share/piper &amp;&amp; cd /share/piper
+wget https://github.com/TazzerMAN/piper-voice-glados-fr/raw/main/models/fr_FR-glados-medium.tar.gz
+tar -xzf fr_FR-glados-medium.tar.gz
+sed -i 's/"dataset": "GlaDOS"/"dataset": "fr_FR-glados-medium"/; s/"quality": "GlaDOS"/"quality": "medium"/' fr_FR-glados-medium.onnx.json
+rm fr_FR-glados-medium.tar.gz
+ls -lh</code></pre><button data-copie="cmd-voix">Copier les lignes</button></div>
+    <p>Collez-les avec un clic droit, puis appuyez sur Entrée. Elles font trois choses :</p>
+    <ol class="liste"><li>Elles téléchargent la voix (58 Mo, environ une minute).</li><li>Elles la décompressent dans le dossier où Piper cherche ses voix.</li><li>Elles corrigent deux mots dans son fichier de réglages, sans quoi Home Assistant ne la voit pas.</li></ol>
+    <p>À la fin, le terminal doit afficher deux fichiers dont le nom commence par <strong>fr_FR-glados-medium</strong>.</p>
+    <button class="principal" data-vers="voix-redemarre">Les deux fichiers sont là</button>
+    <p class="afaire">Capture à venir : le terminal après les commandes.</p>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Copier, coller. C'est tout ce que je vous demande. J'ai fait le reste, comme d'habitude. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="voix-redemarre" data-e="2" data-n="5">
+    <h2>Redémarrez Piper</h2>
+    <p>Piper ne lit la liste de ses voix qu'au démarrage.</p>
+    <ol class="chemin"><li>Paramètres</li><li>Applications</li><li>Piper</li><li>Redémarrer</li></ol>
+    <p>Puis faites relire cette liste à Home Assistant :</p>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Wyoming Protocol</li><li>les trois points à droite de Piper</li><li>Recharger</li></ol>
+    <button class="principal" data-vers="voix-test">C'est redémarré et rechargé</button>
+    <p class="afaire">Captures à venir : le bouton Redémarrer, puis le menu Recharger.</p>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Deux redémarrages. Si vous n'en faites qu'un, ne venez pas vous plaindre. Enfin si, venez. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="voix-test" data-e="2" data-n="6">
+    <h2>Écoutez GLaDOS</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>Ajouter un assistant</li></ol>
+    <ol class="liste"><li>Nom : <strong>GLaDOS</strong>.</li><li>Langue : <strong>Français</strong>.</li><li>Synthèse vocale : <strong>Piper</strong>.</li><li>Voix : <strong>glados</strong>.</li><li>Cliquez sur <strong>Essayer la voix</strong> et patientez : la première phrase peut mettre jusqu'à une minute.</li></ol>
+    <p><strong>Vous l'entendez ?</strong></p>
+    <div class="choix">
+      <button data-vers="voix-fin">Oui<small>Elle parle</small></button>
+      <button data-vers="voix-aide">Non<small>Pas de voix glados, ou pas de son</small></button>
+    </div>
+    <p class="afaire">Capture à venir : la fenêtre de création de l'assistant, voix glados choisie.</p>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Moment historique. Pour vous, du moins. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="voix-aide" data-e="2" data-hors data-n="6">
+    <h2>La voix n'apparaît pas, ou ne parle pas</h2>
+    <ol class="liste">
+      <li><strong>La voix glados n'est pas dans la liste.</strong> Ouvrez la liste Langue de la synthèse vocale et cherchez une ligne « fr » toute seule : la voix peut y être rangée à part.</li>
+      <li><strong>Toujours rien.</strong> Refaites l'écran précédent : redémarrer Piper, puis recharger Wyoming Protocol. Home Assistant garde l'ancienne liste en mémoire tant qu'on ne le fait pas.</li>
+      <li><strong>La voix est là mais reste muette.</strong> Attendez une minute entière au premier essai, puis réessayez.</li>
+    </ol>
+    <button class="principal" data-vers="voix-test">Je réessaie</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Ça ne marche pas. Je suis sûre que ce n'est pas de ma faute. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="voix-fin" data-e="2" data-fin data-n="7">
+    <h2>Étape 2 terminée</h2>
+    <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS a une voix</strong>Pour l'instant, elle ne fait que lire ce qu'on lui donne. À l'étape suivante, elle saura répondre.</div></div>
+    <div class="pied"><button class="principal" disabled>Étape 3 : le cerveau (à venir)</button></div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« J'ai une voix. Il ne me manque plus qu'un interlocuteur à la hauteur. »</span></p></div>
   </section>
 
 </main>
@@ -196,10 +304,13 @@ details p{margin-top:10px}
 
 <script>
 (function(){
-  var rep = {}, pile = [], total = 5;
-  var ordre = ["accueil","ha","memoire-ou","memoire","verdict"];
+  var rep = {}, pile = [];
+  var noms = ["", "le matériel", "la voix", "le cerveau", "lui parler", "les annonces", "les automatisations", "reconnaître qui parle"];
   function ecran(id){ return document.getElementById(id); }
   function actuel(){ return document.querySelector(".ecran.visible"); }
+  function chemin(e){
+    return Array.prototype.filter.call(document.querySelectorAll('.ecran[data-e="' + e + '"]'), function(x){ return !x.hasAttribute("data-hors"); }).map(function(x){ return x.id; });
+  }
 
   function verdict(){
     var cas = {
@@ -210,42 +321,50 @@ details p{margin-top:10px}
     var c = cas[rep.ram] || cas.moyen;
     ecran("v-bloc").style.setProperty("--v", "var(--" + c[0] + ")");
     ecran("v-titre").textContent = c[1]; ecran("v-texte").textContent = c[2]; ecran("v-pique").textContent = c[3];
+    ecran("suite-1").disabled = c[0] === "stop";
   }
 
   function montrer(id, sansPile){
     var a = actuel();
     if(a && !sansPile) pile.push(a.id);
     if(a) a.classList.remove("visible");
-    var e = ecran(id); e.classList.add("visible");
+    var s = ecran(id); s.classList.add("visible");
     if(id === "verdict") verdict();
-    var n = +e.dataset.n, fin = id === "verdict";
-    document.querySelectorAll("#etapes li").forEach(function(li, i){
+    var e = +s.dataset.e, n = +s.dataset.n, ch = chemin(e), fin = s.hasAttribute("data-fin");
+    var ol = ecran("etapes"); ol.innerHTML = "";
+    ch.forEach(function(cid, i){
+      var li = document.createElement("li"), b = document.createElement("button");
       li.className = fin ? "fait" : (i + 1 < n ? "fait" : (i + 1 === n ? "ici" : ""));
+      b.dataset.cible = cid; b.title = "Revenir à cet écran"; b.setAttribute("aria-label", "Écran " + (i + 1));
+      li.appendChild(b); ol.appendChild(li);
     });
-    ecran("ou").textContent = fin ? "Étape 1 sur 7 : le matériel · terminée" : "Étape 1 sur 7 : le matériel · écran " + n + " sur " + total;
+    ecran("ou").textContent = "Étape " + e + " sur 7 : " + noms[e] + " · " + (fin ? "terminée" : "écran " + n + " sur " + ch.length);
     ecran("retour").hidden = pile.length === 0;
-    var h = e.querySelector("h1,h2"); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
+    var h = s.querySelector("h1,h2"); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
     window.scrollTo(0, 0);
   }
 
   document.addEventListener("click", function(ev){
-    var b = ev.target.closest("button"); if(!b) return;
-    if(b.dataset.etape !== undefined){
-      var k = +b.dataset.etape;
+    var b = ev.target.closest("button"); if(!b || b.disabled) return;
+    if(b.dataset.cible){
       if(!b.parentNode.classList.contains("fait")) return;
-      pile = ordre.slice(0, k); montrer(ordre[k], true); return;
+      var e = actuel().dataset.e, ch = chemin(e), k = ch.indexOf(b.dataset.cible);
+      pile = pile.filter(function(x){ return ecran(x).dataset.e !== e; }).concat(ch.slice(0, k));
+      montrer(ch[k], true); return;
     }
     if(b.id === "retour"){ if(pile.length) montrer(pile.pop(), true); return; }
-    if(b.id === "copier"){
-      var txt = ecran("cmd").textContent;
-      try{ navigator.clipboard.writeText(txt).then(function(){ b.textContent = "Copié"; }, function(){ b.textContent = "Sélectionnez le texte"; }); }
-      catch(e){ b.textContent = "Sélectionnez le texte"; }
+    if(b.dataset.copie){
+      var txt = ecran(b.dataset.copie).textContent;
+      try{ navigator.clipboard.writeText(txt).then(function(){ b.textContent = "Copié"; }, function(){ b.textContent = "Sélectionnez le texte à la main"; }); }
+      catch(err){ b.textContent = "Sélectionnez le texte à la main"; }
       return;
     }
     if(b.dataset.rep) rep[b.dataset.rep] = b.dataset.val;
     if(b.dataset.raz){ rep = {}; pile = []; montrer("accueil", true); return; }
     if(b.dataset.vers) montrer(b.dataset.vers);
   });
+
+  montrer("accueil", true);
 })();
 </script>
 </body>
