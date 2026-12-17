@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide GLaDOS pas à pas</title>
+<title>Tuto : La voix de GLaDOS dans Home Assistant</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Idée : un panneau de laboratoire clair, un seul écran à la fois, l'orange pour l'action et le bleu pour le repère. */
@@ -36,7 +36,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .entete{width:100%;max-width:640px;display:flex;flex-direction:column;gap:10px}
 .ligne{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .marque{font:700 19px/1.25 var(--titre);letter-spacing:.01em;text-align:left;background:none;border:0;padding:0}
-.marque span{color:var(--action)}
+.marque span,h1 .gl{color:var(--action)}
+.marque .ha,h1 .ha{color:var(--repere)}
 .proto{font-size:13px;color:var(--doux);border:1px solid var(--trait);border-radius:4px;padding:2px 8px}
 .etapes{display:flex;gap:6px;list-style:none;margin:0;padding:0}
 .etapes li{flex:1}
@@ -48,7 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <header class="entete">
   <div class="ligne">
-    <button class="marque" data-vers="accueil" data-raz="1" title="Revenir à l'accueil">Tuto : La voix de <span>GLaDOS</span> dans Home Assistant</button>
+    <button class="marque" data-vers="accueil" data-raz="1" title="Revenir à l'accueil">Tuto : La voix de <span>GLaDOS</span> dans <span class="ha">Home Assistant</span></button>
     <div class="proto">En cours d'écriture</div>
   </div>
   <ol class="fil" id="fil" hidden></ol>
@@ -138,7 +139,7 @@ details p{margin-top:10px}
 <main>
 
   <section class="ecran visible" id="accueil" data-e="1" data-n="1">
-    <h1>GLaDOS sur Home Assistant : tuto</h1>
+    <h1>Tuto : La voix de <span class="gl">GLaDOS</span> dans <span class="ha">Home Assistant</span></h1>
     <p><u id="depart-titre">Première étape</u><br><span id="depart-texte">Vérifier que votre machine suffit (comptez 3 minutes).</span></p>
     <button class="principal" id="depart" data-vers="ha">Commencer</button>
     <div class="plan"><p class="aide"><u>Les 7 étapes</u> :</p>
