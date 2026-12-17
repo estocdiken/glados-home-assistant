@@ -754,15 +754,30 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
 
   <section class="ecran" id="annonce-test" data-e="5" data-n="5">
     <h2>Lancez une annonce</h2>
-    <p>Revenez à la liste des scripts.</p>
-    <div class="captures"><figure><figcaption>1. Cliquez sur les trois points à droite de « GLaDOS annonce », puis sur « Exécuter »</figcaption><img src="img/annonce-7.png" alt="Le menu des trois points du script, avec une flèche sur Exécuter" width="415" height="390"></figure><figure><figcaption>2. Dans « Consigne », écrivez « Annonce que le dîner est prêt », puis lancez le script en bas de la fenêtre</figcaption><img src="img/annonce-8.png" alt="La fenêtre de lancement, avec la consigne Annonce que le dîner est prêt" width="480" height="546"></figure></div>
+    <p>C'est un essai, pour entendre GLaDOS une première fois. Choisissez une annonce, ou écrivez la vôtre :</p>
+    <div class="champs">
+      <label for="f-ex">Exemple d'annonce</label>
+      <select id="f-ex">
+        <option>Annonce que le dîner est prêt</option>
+        <option>Annonce que le linge est sec</option>
+        <option>Annonce que quelqu'un sonne à la porte</option>
+        <option>Annonce que les poubelles sortent ce soir</option>
+        <option value="">Ma propre annonce</option>
+      </select>
+      <label for="f-cons">Consigne pour GLaDOS</label>
+      <input id="f-cons" type="text" value="Annonce que le dîner est prêt" autocomplete="off">
+    </div>
+    <div class="bloc"><button data-copie="f-cons">Copier la consigne</button></div>
+    <p>Revenez à la liste des scripts :</p>
+    <div class="captures"><figure><figcaption>1. Cliquez sur les trois points à droite de « GLaDOS annonce », puis sur « Exécuter »</figcaption><img src="img/annonce-7.png" alt="Le menu des trois points du script, avec une flèche sur Exécuter" width="415" height="390"></figure><figure><figcaption>2. Collez la consigne dans « Consigne », puis lancez le script en bas de la fenêtre</figcaption><img src="img/annonce-8.png" alt="La fenêtre de lancement, avec la consigne Annonce que le dîner est prêt" width="480" height="546"></figure></div>
+    <p class="aide">Les annonces qui partent toutes seules, c'est pour l'étape suivante.</p>
     <p>GLaDOS rédige son annonce, puis la dit. Comptez quelques secondes.</p>
     <p><strong>Elle parle sur votre enceinte ?</strong></p>
     <div class="choix">
       <button data-vers="annonce-fin">Oui<small>Et elle n'a pas pu s'empêcher de commenter</small></button>
       <button data-vers="annonce-aide">Non<small>Silence, ou volume qui ne va pas</small></button>
     </div>
-    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Le dîner est prêt. Je l'annonce, je ne le prépare pas. Ne confondons pas nos rôles. »</span></p></div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je parle, vous écoutez. Enfin l'ordre naturel des choses. »</span></p></div>
   </section>
 
   <section class="ecran" id="annonce-aide" data-e="5" data-hors data-n="5">
@@ -1034,6 +1049,9 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     return true;
   }
 
+  document.addEventListener("change", function(ev){
+    if(ev.target.id === "f-ex"){ var c = ecran("f-cons"); c.value = ev.target.value; if(!ev.target.value) c.focus(); }
+  });
   function finies(){ try{ return +localStorage.getItem("glados-etapes-finies") || 0; }catch(err){ return 0; } }
   function plan(){
     var f = finies();
@@ -1103,7 +1121,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     }
     if(b.id === "retour"){ if(pile.length) montrer(pile.pop(), true); return; }
     if(b.dataset.copie){
-      var txt = ecran(b.dataset.copie).textContent;
+      var src = ecran(b.dataset.copie), txt = "value" in src && src.tagName === "INPUT" ? src.value : src.textContent;
       try{ navigator.clipboard.writeText(txt).then(function(){ b.textContent = "Copié"; }, function(){ b.textContent = "Sélectionnez le texte à la main"; }); }
       catch(err){ b.textContent = "Sélectionnez le texte à la main"; }
       return;
