@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .entete{width:100%;max-width:640px;display:flex;flex-direction:column;gap:10px}
 .ligne{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.marque{font:700 22px var(--titre);letter-spacing:.04em;text-transform:uppercase;background:none;border:0;padding:0}
+.marque{font:700 22px var(--titre);letter-spacing:.02em;background:none;border:0;padding:0}
 .marque span{color:var(--action)}
 .proto{font-size:13px;color:var(--doux);border:1px solid var(--trait);border-radius:4px;padding:2px 8px}
 .etapes{display:flex;gap:6px;list-style:none;margin:0;padding:0}
@@ -53,6 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <ol class="etapes" id="etapes"><li class="ici"><button data-etape="0" aria-label="Revenir à l'accueil" title="Revenir à l'accueil"></button></li><li><button data-etape="1" aria-label="Revenir à la question sur Home Assistant" title="Revenir à la question sur Home Assistant"></button></li><li><button data-etape="2" aria-label="Revenir à la page Matériel" title="Revenir à la page Matériel"></button></li><li><button data-etape="3" aria-label="Revenir à la question sur la mémoire" title="Revenir à la question sur la mémoire"></button></li><li><button data-etape="4" aria-label="Revenir à le résultat" title="Revenir à le résultat"></button></li></ol>
   <div class="ou" id="ou">Étape 1 sur 7 : le matériel · écran 1 sur 5</div>
+  <details class="plan sommaire" id="sommaire" hidden><summary>Voir les 7 étapes</summary><ol id="plan2"></ol></details>
 </header>
 
 <style>
@@ -78,6 +79,9 @@ main{width:100%;max-width:640px}
 .plan li.fini{color:var(--encre)}
 .plan li.fini::before{background:var(--repere);border-color:var(--repere)}
 .plan li.fini::after{background:var(--repere)}
+.sommaire{border:0;padding:0;margin-top:6px}
+.sommaire summary{font-size:14px;font-weight:600}
+.sommaire ol{margin:10px 0 4px}
 
 .choix{display:flex;flex-wrap:wrap;gap:12px}
 .choix button,.choix a{flex:1 1 150px;min-height:64px;padding:12px 16px;background:var(--panneau);border:2px solid var(--encre);border-radius:6px;font-weight:600;text-align:left}
@@ -664,7 +668,12 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     if(s.hasAttribute("data-fin") && !(id === "verdict" && rep.ram === "petit") && +s.dataset.e > finies()){
       try{ localStorage.setItem("glados-etapes-finies", s.dataset.e); }catch(err){}
     }
-    if(id === "accueil") plan();
+    plan();
+    var som = ecran("sommaire"); som.hidden = id === "accueil"; som.open = false;
+    ecran("plan2").innerHTML = ecran("plan").innerHTML;
+    Array.prototype.forEach.call(document.querySelectorAll("#plan2 li"), function(li, i){
+      li.className = i + 1 === +s.dataset.e ? "encours" : (i + 1 <= finies() ? "fini" : "");
+    });
     var e = +s.dataset.e, n = +s.dataset.n, ch = chemin(e), fin = s.hasAttribute("data-fin");
     var ol = ecran("etapes"); ol.innerHTML = "";
     ch.forEach(function(cid, i){
