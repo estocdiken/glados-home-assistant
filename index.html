@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .entete{width:100%;max-width:640px;display:flex;flex-direction:column;gap:10px}
 .ligne{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.marque{font:700 22px var(--titre);letter-spacing:.02em;background:none;border:0;padding:0}
+.marque{font:700 19px/1.25 var(--titre);letter-spacing:.01em;text-align:left;background:none;border:0;padding:0}
 .marque span{color:var(--action)}
 .proto{font-size:13px;color:var(--doux);border:1px solid var(--trait);border-radius:4px;padding:2px 8px}
 .etapes{display:flex;gap:6px;list-style:none;margin:0;padding:0}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <header class="entete">
   <div class="ligne">
-    <button class="marque" data-vers="accueil" data-raz="1" title="Revenir à l'accueil">Guide <span>GLaDOS</span></button>
+    <button class="marque" data-vers="accueil" data-raz="1" title="Revenir à l'accueil">Tuto : La voix de <span>GLaDOS</span> dans Home Assistant</button>
     <div class="proto">En cours d'écriture</div>
   </div>
   <ol class="fil" id="fil" hidden></ol>
