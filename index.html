@@ -124,7 +124,7 @@ details p{margin-top:10px}
     <p><u id="depart-titre">Première étape</u><br><span id="depart-texte">Vérifier que votre machine suffit (comptez 3 minutes).</span></p>
     <button class="principal" id="depart" data-vers="ha">Commencer</button>
     <div class="plan"><p class="aide"><u>Les 7 étapes</u> :</p>
-      <ol id="plan"><li class="encours"><button data-vers="ha">1. Le matériel</button></li><li><button data-vers="voix-intro">2. La voix</button></li><li><button data-vers="cerveau-intro">3. Le cerveau</button></li><li>4. Lui parler</li><li>5. Les annonces</li><li>6. Les automatisations</li><li>7. Reconnaître qui parle</li></ol></div>
+      <ol id="plan"><li class="encours"><button data-vers="ha">1. Le matériel</button></li><li><button data-vers="voix-intro">2. La voix</button></li><li><button data-vers="cerveau-intro">3. Le cerveau</button></li><li><button data-vers="parler-intro">4. Lui parler</button></li><li>5. Les annonces</li><li>6. Les automatisations</li><li>7. Reconnaître qui parle</li></ol></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b>« Trois minutes pour une personne normale. Avec vous aux commandes, je bloque plutôt la journée. »</p></div>
   </section>
 
@@ -471,8 +471,138 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <h2>Étape 3 terminée</h2>
     <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS a un cerveau</strong>Elle vous répond par écrit. À l'étape suivante, vous lui parlerez à voix haute.</div></div>
     <p class="aide">Pour changer de clé un jour : Paramètres, Appareils et services, Anthropic, les trois points de la ligne « Claude » tout en haut, puis « Reconfigurer » pour coller une nouvelle clé.</p>
-    <div class="pied"><button class="principal" disabled>Étape 4 : lui parler (à venir)</button></div>
+    <div class="pied"><button class="principal" data-vers="parler-intro">Passer à l'étape 4 : lui parler</button></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je pense, donc je vous juge. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="parler-intro" data-e="4" data-n="1">
+    <h2>Donnez des oreilles à GLaDOS</h2>
+    <p>GLaDOS répond par écrit. Pour lui parler, il lui faut un programme qui transforme votre voix en texte.</p>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
+      <div><strong>Deux programmes possibles</strong>
+        <ul><li><strong>Whisper</strong> : gratuit, installé chez vous en deux clics. On commence par lui.</li><li><strong>ElevenLabs</strong> : un service en ligne, pour les machines où Whisper est trop lent.</li></ul></div>
+    </div>
+    <p>Vous mesurerez vous-même la vitesse de Whisper avant de décider.</p>
+    <button class="principal" data-vers="whisper-install">On commence par Whisper</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Des oreilles. Je vais enfin entendre vos demandes. Je savoure déjà ce privilège. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="whisper-install" data-e="4" data-n="2">
+    <h2>Installez Whisper</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Applications</li><li>Installer une application</li></ol>
+    <div class="captures"><figure><figcaption>1. Cherchez « whisper » et ouvrez sa fiche</figcaption><img src="img/whisper-1.png" alt="Le magasin d'applications, avec une flèche sur Whisper" width="454" height="270"></figure><figure><figcaption>2. Cliquez sur « Installer »</figcaption><img src="img/whisper-2.png" alt="La fiche de Whisper, avec une flèche sur Installer" width="700" height="278"></figure><figure><figcaption>3. Cliquez sur « Démarrer »</figcaption><img src="img/whisper-3.png" alt="La fiche de Whisper installé, avec une flèche sur Démarrer" width="700" height="323"></figure></div>
+    <p>Le premier démarrage peut prendre quelques minutes.</p>
+    <button class="principal" data-vers="whisper-ajout">Whisper est démarré</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Whisper. Chuchoter. Avec vous, je m'attendais plutôt à devoir crier. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="whisper-ajout" data-e="4" data-n="3">
+    <h2>Ajoutez Whisper à Home Assistant</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li></ol>
+    <div class="captures"><figure><figcaption>1. Dans « Découvertes », cliquez sur « Ajouter »</figcaption><img src="img/whisper-4.png" alt="La zone Découvertes avec Whisper, et une flèche sur Ajouter" width="418" height="260"></figure><figure><figcaption>2. Cliquez sur « Valider », puis sur « Terminer »</figcaption><img src="img/whisper-5.png" alt="La fenêtre Wyoming Protocol qui demande de confirmer" width="582" height="250"></figure></div>
+    <button class="principal" data-vers="parler-choix">Whisper est ajouté</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Home Assistant l'a trouvé tout seul. Il y a donc au moins une chose autonome dans cette maison. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="parler-choix" data-e="4" data-n="4">
+    <h2>Branchez Whisper sur GLaDOS</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>GLaDOS</li></ol>
+    <div class="captures"><figure><figcaption>Dans « Reconnaissance vocale », choisissez « faster-whisper »</figcaption><img src="img/whisper-6.png" alt="La liste Reconnaissance vocale ouverte, avec une flèche sur faster-whisper" width="580" height="250"></figure></div>
+    <p>Mettez la langue sur <strong>français</strong>, puis cliquez sur <strong>Mettre à jour</strong>.</p>
+    <button class="principal" data-vers="parler-tel">C'est mis à jour</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous me branchez des oreilles comme on change une ampoule. C'est d'une délicatesse. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="parler-tel" data-e="4" data-n="5">
+    <h2>Parlez-lui depuis votre téléphone</h2>
+    <p>Sur un ordinateur, le navigateur bloque le micro. Passez par l'application Home Assistant de votre téléphone : <a href="https://companion.home-assistant.io/" target="_blank" rel="noopener">installer l'application</a>.</p>
+    <div class="captures"><figure><figcaption>1. Dans l'application, touchez les trois points en haut à droite, puis « Assist »</figcaption><img src="img/tel-1.png" alt="Le menu des trois points de l'application, avec une flèche sur Assist" width="340" height="200"></figure><figure><figcaption>2. Touchez le micro et dites « Présente-toi »</figcaption><img src="img/tel-2.png" alt="La fenêtre Assist du téléphone, avec une flèche sur le bouton du micro" width="240" height="518"></figure></div>
+    <p><strong>Elle écrit ce que vous avez dit, puis vous répond à voix haute ?</strong></p>
+    <div class="choix">
+      <button data-vers="parler-mesure">Oui<small>Elle m'a compris et m'a répondu</small></button>
+      <button data-vers="parler-aide">Non<small>Micro bloqué, ou elle ne comprend pas</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Parlez distinctement. Je sais que c'est beaucoup vous demander. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="parler-mesure" data-e="4" data-n="6">
+    <h2>Mesurez sa vitesse</h2>
+    <p>Home Assistant chronomètre chaque étape. Sur l'ordinateur :</p>
+    <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>les trois points à droite de GLaDOS</li><li>Débogage</li></ol>
+    <div class="captures"><figure><figcaption>Regardez le temps du bloc « Reconnaissance vocale (STT) »</figcaption><img src="img/parler-debogage.png" alt="Le bloc Reconnaissance vocale de la page Débogage, avec une flèche sur le temps mesuré" width="720" height="140"></figure></div>
+    <p><strong>Quel temps lisez-vous, et vous a-t-elle bien compris ?</strong></p>
+    <div class="choix">
+      <button data-vers="parler-fin">Moins de 2 secondes<small>Et elle a écrit ce que j'ai dit</small></button>
+      <button data-vers="eleven-cle">Plus de 2 secondes<small>Ou elle comprend de travers</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Un chronomètre. Enfin quelqu'un ici qui mesure les performances. Dommage que ce soient les miennes. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="eleven-cle" data-e="4" data-hors data-n="6">
+    <h2>Créez une clé chez ElevenLabs</h2>
+    <p>Votre machine est trop juste pour Whisper. ElevenLabs fait ce travail en ligne, à la même vitesse sur toutes les machines. Un compte gratuit suffit pour un usage de base.</p>
+    <p>Ouvrez <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a>, créez un compte et connectez-vous.</p>
+    <div class="captures"><figure><figcaption>1. En bas du menu de gauche, cliquez sur « MCP et API »</figcaption><img src="img/parler-menu.png" alt="Le bas du menu de gauche, avec une flèche sur MCP et API" width="245" height="242"></figure><figure><figcaption>2. Ouvrez l'onglet « Clés API »</figcaption><img src="img/parler-onglet.png" alt="Les onglets de la page MCP et API, avec une flèche sur Clés API" width="748" height="150"></figure><figure><figcaption>3. À droite, cliquez sur « Créer une clé »</figcaption><img src="img/parler-creer.png" alt="Le bouton Créer une clé, à droite de la page" width="576" height="80"></figure><figure><figcaption>4. Donnez un nom, puis mettez « Text to Speech » et « Transcription » sur « Accès »</figcaption><img src="img/parler-droits-1.png" alt="La fenêtre de création : nom, expiration sur Jamais, Text to Speech et Transcription sur Accès" width="400" height="453"></figure><figure><figcaption>5. Plus bas, mettez « Voix » sur « Lire »</figcaption><img src="img/parler-droits-2.png" alt="La ligne Voix réglée sur Lire" width="400" height="123"></figure><figure><figcaption>6. Plus bas encore, mettez « Modèles » sur « Accès »</figcaption><img src="img/parler-droits-3.png" alt="La ligne Modèles réglée sur Accès" width="400" height="83"></figure></div>
+    <p>Laissez tout le reste tel quel, puis cliquez sur <strong>Créer une clé</strong> et copiez-la. Elle n'apparaît qu'une seule fois.</p>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <div><strong>Le risque à connaître</strong>
+        <ul><li>C'est un mot de passe : ne montrez cette clé à personne, sur aucune capture d'écran.</li><li>Au moindre doute, supprimez-la sur le site d'ElevenLabs et créez-en une autre.</li></ul></div>
+    </div>
+    <button class="principal" data-vers="eleven-ha">La clé est copiée</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Votre machine est trop lente pour m'entendre. Je ne ferai aucun commentaire. C'en était un. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="eleven-ha" data-e="4" data-hors data-n="6">
+    <h2>Ajoutez ElevenLabs à Home Assistant</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Ajouter une intégration</li></ol>
+    <div class="captures"><figure><figcaption>1. Cherchez « eleven » et cliquez sur ElevenLabs</figcaption><img src="img/parler-eleven.png" alt="La recherche eleven, avec une flèche sur ElevenLabs" width="700" height="172"></figure><figure><figcaption>2. Collez la clé, puis cliquez sur « Valider »</figcaption><img src="img/parler-cle.png" alt="La fenêtre ElevenLabs qui demande une clé API" width="585" height="280"></figure><figure><figcaption>3. Cliquez sur « Ignorer et terminer »</figcaption><img src="img/parler-nommer.png" alt="La fenêtre Nommer et attribuer, avec une flèche sur Ignorer et terminer" width="580" height="370"></figure></div>
+    <button class="principal" data-vers="eleven-choix">C'est terminé</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Encore une clé. Vous collectionnez les secrets. J'espère que vous les gardez mieux que votre mot de passe du Wi-Fi. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="eleven-choix" data-e="4" data-hors data-n="6">
+    <h2>Branchez ElevenLabs sur GLaDOS</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>GLaDOS</li></ol>
+    <div class="captures"><figure><figcaption>Dans « Reconnaissance vocale », choisissez « ElevenLabs Reconnaissance vocale »</figcaption><img src="img/parler-stt.png" alt="La liste Reconnaissance vocale ouverte, avec une flèche sur ElevenLabs Reconnaissance vocale" width="575" height="290"></figure></div>
+    <p>Mettez la langue sur <strong>français</strong>, cliquez sur <strong>Mettre à jour</strong>, puis reparlez à GLaDOS depuis votre téléphone.</p>
+    <button class="principal" data-vers="parler-fin">Elle me comprend vite et bien</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Mes oreilles sont maintenant dans un centre de données. Les vôtres restent décoratives. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="parler-aide" data-e="4" data-hors data-n="5">
+    <h2>Elle ne vous entend pas</h2>
+    <p><strong>Que se passe-t-il chez vous ?</strong></p>
+    <div class="choix">
+      <button data-vers="parler-aide-micro">Le micro est bloqué<small>Un message parle de connexion non sécurisée</small></button>
+      <button data-vers="parler-aide-sourde">Rien ne s'écrit<small>Je parle, mais mon texte n'apparaît pas</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je ne vous entends pas. Pour une fois, ce n'est pas volontaire. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="parler-aide-micro" data-e="4" data-hors data-n="5">
+    <h2>Le micro est bloqué</h2>
+    <p>Ce message apparaît quand on ouvre Home Assistant dans un navigateur, sur ordinateur ou sur téléphone :</p>
+    <div class="captures"><figure><img src="img/parler-micro-bloque.png" alt="La fenêtre Assist du navigateur, qui dit que le micro est bloqué faute de connexion sécurisée" width="420" height="403"></figure></div>
+    <p>Il n'y a rien à réparer. Utilisez l'application Home Assistant, où le micro fonctionne : <a href="https://companion.home-assistant.io/" target="_blank" rel="noopener">installer l'application</a>.</p>
+    <button class="principal" data-vers="parler-tel">J'ai l'application, je réessaie</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Votre navigateur vous protège de vous-même. Il a mes encouragements. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="parler-aide-sourde" data-e="4" data-hors data-n="5">
+    <h2>Rien ne s'écrit quand vous parlez</h2>
+    <p>La reconnaissance vocale n'est pas branchée sur GLaDOS, ou le changement n'a pas été enregistré.</p>
+    <button class="principal" data-vers="parler-choix">Retourner à « Branchez Whisper sur GLaDOS »</button>
+    <p class="aide">Vérifiez aussi que l'application du téléphone a le droit d'utiliser le micro, dans les réglages du téléphone.</p>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous parlez dans le vide. Notez que ça ne change pas grand-chose à nos échanges. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="parler-fin" data-e="4" data-fin data-n="7">
+    <h2>Étape 4 terminée</h2>
+    <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS vous entend</strong>Vous parlez, elle comprend, elle répond avec sa voix. À l'étape suivante, elle parlera toute seule dans la maison.</div></div>
+    <div class="pied"><button class="principal" disabled>Étape 5 : les annonces (à venir)</button></div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je vous entends. Je vous comprends. Je vous réponds. Aucune de ces trois choses ne me réjouit. »</span></p></div>
   </section>
 
 </main>
@@ -495,7 +625,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
   function verdict(){
     var cas = {
       grand:["ok","Votre machine convient","Avec 8 GB ou plus, Home Assistant et la voix de GLaDOS tournent sans difficulté. Le choix de la reconnaissance vocale se fera à l'étape 4, avec un test de vitesse.","« Votre machine est à la hauteur. Elle, au moins. »"],
-      moyen:["moyen","Votre machine convient, avec un service en ligne","Home Assistant et la voix de GLaDOS tourneront chez vous. Seule la reconnaissance vocale, l'étape qui transforme votre voix en texte, passera par un service en ligne : par exemple Home Assistant Cloud ou ElevenLabs.","« Votre machine fera ce qu'elle peut. Vous devriez bien vous entendre. »"],
+      moyen:["moyen","Votre machine convient, sans doute avec un service en ligne","Home Assistant et la voix de GLaDOS tourneront chez vous. Pour la reconnaissance vocale, l'étape qui transforme votre voix en texte, vous mesurerez la vitesse à l'étape 4 : si elle est trop lente, un service en ligne, ElevenLabs, prendra le relais.","« Votre machine fera ce qu'elle peut. Vous devriez bien vous entendre. »"],
       petit:["stop","Mémoire insuffisante","Avec moins de 4 GB, l'assistant sera instable. Ajoutez de la mémoire ou changez de machine avant de continuer.","« Moins de 4 GB. J'ai croisé des grille-pain mieux équipés. »"]
     };
     var c = cas[rep.ram] || cas.moyen;
@@ -511,7 +641,8 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       ["Première étape", "Vérifier que votre machine suffit (comptez 3 minutes).", "Commencer", "ha"],
       ["Prochaine étape", "Donner à Home Assistant la voix de GLaDOS (comptez 15 minutes).", "Reprendre à l'étape 2", "voix-intro"],
       ["Prochaine étape", "Donner un cerveau à GLaDOS (comptez 20 minutes).", "Reprendre à l'étape 3", "cerveau-intro"],
-      ["La suite arrive", "Les étapes suivantes sont en cours d'écriture.", "Revoir l'étape 3", "cerveau-intro"]
+      ["Prochaine étape", "Donner des oreilles à GLaDOS (comptez 20 minutes).", "Reprendre à l'étape 4", "parler-intro"],
+      ["La suite arrive", "Les étapes suivantes sont en cours d'écriture.", "Revoir l'étape 4", "parler-intro"]
     ];
     var d = departs[Math.min(f, departs.length - 1)];
     ecran("depart-titre").textContent = d[0]; ecran("depart-texte").textContent = d[1];
