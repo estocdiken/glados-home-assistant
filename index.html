@@ -132,6 +132,8 @@ main{width:100%;max-width:640px}
 .champs select{font:inherit;padding:10px 12px;border:2px solid var(--trait);border-radius:6px;background:var(--panneau);color:var(--encre);width:100%}
 .champs .case{font-weight:400;display:flex;gap:10px;align-items:flex-start}
 .champs .case input{width:auto;margin-top:4px}
+.facultatif{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.facultatif span{color:var(--repere);font-weight:700;font-size:18px}
 .erreur{color:var(--stop);font-size:14px;margin:0}
 code{font-family:var(--mono);font-size:.92em}
 .afaire{font-size:14px;color:var(--doux);border:1px dashed var(--trait);border-radius:6px;padding:8px 12px}
@@ -754,7 +756,8 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
 
   <section class="ecran" id="annonce-test" data-e="5" data-n="5">
     <h2>Lancez une annonce</h2>
-    <p><strong>Un essai :</strong> GLaDOS dira cette annonce tout de suite, une seule fois, pour vérifier qu'elle parle bien. Rien n'est programmé.</p>
+    <div class="facultatif"><span>Pour faire un essai (étape facultative mais recommandée)</span><button class="second" data-vers="annonce-fin">Passer l'essai</button></div>
+    <p>GLaDOS dira cette annonce tout de suite, une seule fois, pour vérifier qu'elle parle bien. Rien n'est programmé.</p>
     <p>Choisissez une annonce, ou écrivez la vôtre :</p>
     <div class="champs">
       <label for="f-ex">Exemple d'annonce</label>
