@@ -51,9 +51,9 @@ button{font:inherit;color:inherit;cursor:pointer}
     <button class="marque" data-vers="accueil" data-raz="1" title="Revenir à l'accueil">Guide <span>GLaDOS</span></button>
     <div class="proto">En cours d'écriture</div>
   </div>
+  <ol class="fil" id="fil" hidden></ol>
   <ol class="etapes" id="etapes"><li class="ici"><button data-etape="0" aria-label="Revenir à l'accueil" title="Revenir à l'accueil"></button></li><li><button data-etape="1" aria-label="Revenir à la question sur Home Assistant" title="Revenir à la question sur Home Assistant"></button></li><li><button data-etape="2" aria-label="Revenir à la page Matériel" title="Revenir à la page Matériel"></button></li><li><button data-etape="3" aria-label="Revenir à la question sur la mémoire" title="Revenir à la question sur la mémoire"></button></li><li><button data-etape="4" aria-label="Revenir à le résultat" title="Revenir à le résultat"></button></li></ol>
   <div class="ou" id="ou">Étape 1 sur 7 : le matériel · écran 1 sur 5</div>
-  <details class="plan sommaire" id="sommaire" hidden><summary>Voir les 7 étapes</summary><ol id="plan2"></ol></details>
 </header>
 
 <style>
@@ -79,15 +79,25 @@ main{width:100%;max-width:640px}
 .plan li.fini{color:var(--encre)}
 .plan li.fini::before{background:var(--repere);border-color:var(--repere)}
 .plan li.fini::after{background:var(--repere)}
-.sommaire{border:0;padding:0;margin-top:6px}
-.sommaire summary{font-size:14px;font-weight:600}
-.sommaire ol{margin:10px 0 4px}
+.fil{list-style:none;display:flex;margin:2px 0 0;padding:0}
+.fil[hidden]{display:none}
+.fil li{flex:1;position:relative;text-align:center;font-size:11.5px;line-height:1.25;color:var(--doux)}
+.fil li+li::before{content:"";position:absolute;top:8px;left:-50%;width:100%;height:2px;background:var(--trait)}
+.fil li.fini::before,.fil li.encours::before{background:var(--repere)}
+.fil .pt{position:relative;z-index:1;display:block;width:18px;height:18px;margin:0 auto 4px;border-radius:50%;background:var(--panneau);border:2px solid var(--trait);box-sizing:border-box}
+.fil li.fini .pt{background:var(--repere);border-color:var(--repere)}
+.fil li.encours .pt{background:var(--action);border-color:var(--action)}
+.fil li.fini{color:var(--encre)}
+.fil li.encours{color:var(--action);font-weight:700}
+.fil button{display:block;width:100%;background:none;border:0;padding:0;font:inherit;color:inherit}
+.fil button:hover .nom{text-decoration:underline}
+@media(max-width:560px){.fil .nom{display:none}}
 
 .choix{display:flex;flex-wrap:wrap;gap:12px}
-.choix button,.choix a{flex:1 1 150px;min-height:64px;padding:12px 16px;background:var(--panneau);border:2px solid var(--encre);border-radius:6px;font-weight:600;text-align:left}
-.choix button:hover,.choix a:hover{border-color:var(--action);color:var(--action)}
-.choix button small,.choix a small{display:block;font-weight:400;color:var(--doux);font-size:14px}
-.choix a{color:var(--encre);text-decoration:none;box-sizing:border-box}
+.choix button,.choix a{flex:1 1 150px;min-height:64px;padding:12px 16px;background:var(--action);color:var(--action-encre);border:0;border-radius:6px;font-weight:600;text-align:left}
+.choix button:hover,.choix a:hover{filter:brightness(1.08)}
+.choix button small,.choix a small{display:block;font-weight:400;color:var(--action-encre);opacity:.92;font-size:14px}
+.choix a{color:var(--action-encre);text-decoration:none;box-sizing:border-box}
 .choix.liens a{flex-basis:200px}
 .principal{align-self:flex-start;min-height:56px;padding:12px 26px;background:var(--action);color:var(--action-encre);border:0;border-radius:6px;font-weight:600;font-size:18px}
 .principal:hover{filter:brightness(1.08)}
@@ -102,7 +112,8 @@ main{width:100%;max-width:640px}
 .bloc{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .bloc pre{margin:0;width:100%;overflow-x:auto;background:var(--fond);border:1px solid var(--trait);border-radius:6px;padding:12px 14px}
 .bloc code{font:500 14px/1.6 var(--mono);white-space:pre}
-.bloc button{background:none;border:1px solid var(--encre);border-radius:4px;padding:6px 14px;font-size:15px;font-weight:600}
+.bloc button,.second{background:var(--panneau);border:2px solid var(--action);color:var(--action);border-radius:6px;padding:8px 16px;font-size:15px;font-weight:600}
+.bloc button:hover,.second:hover{background:var(--action);color:var(--action-encre)}
 .liste{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;max-width:56ch}
 .encart{display:flex;gap:14px;align-items:flex-start;background:var(--fond);border:1px solid var(--trait);border-radius:8px;padding:14px 16px;max-width:60ch}
 .encart svg{flex:none;color:var(--repere);margin-top:2px}
@@ -615,7 +626,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
 </main>
 
 <div class="bas">
-  <div class="nav"><button class="discret" id="retour" hidden>Écran précédent</button></div>
+  <div class="nav"><button class="second" id="retour" hidden>← Écran précédent</button></div>
   <small>Réalisé à partir de <a href="https://github.com/TazzerMAN/piper-voice-glados-fr">la voix de TazzerMAN</a> et de <a href="https://www.youtube.com/watch?v=qeDvR1QU5XM">cette vidéo</a> · Projet de fan, sans lien avec Valve</small>
 </div>
 
@@ -669,10 +680,15 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       try{ localStorage.setItem("glados-etapes-finies", s.dataset.e); }catch(err){}
     }
     plan();
-    var som = ecran("sommaire"); som.hidden = id === "accueil"; som.open = false;
-    ecran("plan2").innerHTML = ecran("plan").innerHTML;
-    Array.prototype.forEach.call(document.querySelectorAll("#plan2 li"), function(li, i){
-      li.className = i + 1 === +s.dataset.e ? "encours" : (i + 1 <= finies() ? "fini" : "");
+    var fil = ecran("fil"); fil.hidden = id === "accueil"; fil.innerHTML = "";
+    Array.prototype.forEach.call(document.querySelectorAll("#plan li"), function(src, i){
+      var li = document.createElement("li"), bt = src.querySelector("button");
+      var nom = noms[i + 1].charAt(0).toUpperCase() + noms[i + 1].slice(1);
+      var dedans = '<span class="pt"></span><span class="nom">' + (i + 1) + ". " + nom + "</span>";
+      li.className = i + 1 === +s.dataset.e ? "encours" : (i + 1 < +s.dataset.e || i + 1 <= finies() ? "fini" : "");
+      if(bt){ li.innerHTML = '<button data-vers="' + bt.dataset.vers + '" title="Aller à l\'étape ' + (i + 1) + '">' + dedans + "</button>"; }
+      else li.innerHTML = dedans;
+      fil.appendChild(li);
     });
     var e = +s.dataset.e, n = +s.dataset.n, ch = chemin(e), fin = s.hasAttribute("data-fin");
     var ol = ecran("etapes"); ol.innerHTML = "";
