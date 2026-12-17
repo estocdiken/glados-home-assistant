@@ -80,18 +80,21 @@ main{width:100%;max-width:640px}
 .plan li.fini::before{background:var(--repere);border-color:var(--repere)}
 .plan li.fini::after{background:var(--repere)}
 .fil{list-style:none;display:flex;margin:2px 0 0;padding:0}
-.fil[hidden]{display:none}
-.fil li{flex:1;position:relative;text-align:center;font-size:11.5px;line-height:1.25;color:var(--doux)}
-.fil li+li::before{content:"";position:absolute;top:8px;left:-50%;width:100%;height:2px;background:var(--trait)}
-.fil li.fini::before,.fil li.encours::before{background:var(--repere)}
+.fil[hidden],.etapes[hidden]{display:none}
+.fil>li{flex:1;position:relative;text-align:center;font-size:11.5px;line-height:1.25;color:var(--doux)}
+.fil>li+li::before{content:"";position:absolute;top:8px;left:-50%;width:100%;height:2px;background:var(--trait)}
+.fil>li.fini::before,.fil>li.encours::before{background:var(--repere)}
+.fil>li.seg::before{display:none}
 .fil .pt{position:relative;z-index:1;display:block;width:18px;height:18px;margin:0 auto 4px;border-radius:50%;background:var(--panneau);border:2px solid var(--trait);box-sizing:border-box}
-.fil li.fini .pt{background:var(--repere);border-color:var(--repere)}
-.fil li.encours .pt{background:var(--action);border-color:var(--action)}
-.fil li.fini{color:var(--encre)}
-.fil li.encours{color:var(--action);font-weight:700}
-.fil button{display:block;width:100%;background:none;border:0;padding:0;font:inherit;color:inherit}
-.fil button:hover .nom{text-decoration:underline}
-@media(max-width:560px){.fil .nom{display:none}}
+.fil>li.fini .pt{background:var(--repere);border-color:var(--repere)}
+.fil>li.encours .pt{background:var(--action);border-color:var(--action)}
+.fil>li.fini{color:var(--encre)}
+.fil>li.encours{color:var(--action);font-weight:700}
+.fil>li>button{display:block;width:100%;background:none;border:0;padding:0;font:inherit;color:inherit}
+.fil>li>button:hover .nom{text-decoration:underline}
+.fil .etapes{position:absolute;top:4px;left:calc(-50% + 13px);width:calc(100% - 26px);gap:2px}
+.fil .etapes button{height:10px;border-radius:2px}
+@media(max-width:560px){.fil .nom{display:none}.fil .etapes{gap:1px}}
 
 .choix{display:flex;flex-wrap:wrap;gap:12px}
 .choix button,.choix a{flex:1 1 150px;min-height:64px;padding:12px 16px;background:var(--action);color:var(--action-encre);border:0;border-radius:6px;font-weight:600;text-align:left}
@@ -680,7 +683,9 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       try{ localStorage.setItem("glados-etapes-finies", s.dataset.e); }catch(err){}
     }
     plan();
-    var fil = ecran("fil"); fil.hidden = id === "accueil"; fil.innerHTML = "";
+    var fil = ecran("fil"), etp = ecran("etapes");
+    fil.parentNode.insertBefore(etp, fil.nextSibling);
+    fil.hidden = id === "accueil"; fil.innerHTML = "";
     Array.prototype.forEach.call(document.querySelectorAll("#plan li"), function(src, i){
       var li = document.createElement("li"), bt = src.querySelector("button");
       var nom = noms[i + 1].charAt(0).toUpperCase() + noms[i + 1].slice(1);
@@ -690,6 +695,9 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       else li.innerHTML = dedans;
       fil.appendChild(li);
     });
+    var suiv = fil.children[+s.dataset.e];
+    etp.hidden = id === "accueil";
+    if(id !== "accueil" && suiv){ suiv.classList.add("seg"); suiv.appendChild(etp); }
     var e = +s.dataset.e, n = +s.dataset.n, ch = chemin(e), fin = s.hasAttribute("data-fin");
     var ol = ecran("etapes"); ol.innerHTML = "";
     ch.forEach(function(cid, i){
