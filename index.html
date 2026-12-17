@@ -346,13 +346,17 @@ ls -lh /share/piper</code></pre><button data-copie="cmd-voix">Copier les lignes<
 
   <section class="ecran" id="cerveau-intro" data-e="3" data-n="1">
     <h2>Donnez un cerveau à GLaDOS</h2>
-    <p>Pour l'instant, GLaDOS lit ce qu'on lui donne. Ici, vous la reliez à Claude, l'IA d'Anthropic, pour qu'elle vous réponde.</p>
+    <p>Pour l'instant, GLaDOS lit ce qu'on lui donne. Ici, vous la reliez à une intelligence artificielle pour qu'elle vous réponde.</p>
     <div class="encart">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
-      <div><strong>Ce qu'il vous faut</strong>
-        <ul><li>Un compte sur le site d'Anthropic.</li><li>Un peu de crédit sur ce compte : le service est payant à l'usage.</li></ul></div>
+      <div><strong>Deux cerveaux possibles</strong>
+        <ul><li><strong>Claude</strong>, d'Anthropic : payant à l'usage, fiable, et c'est avec lui que la personnalité de GLaDOS a été mise au point.</li><li><strong>Gemini</strong>, de Google : gratuit, mais limité, parfois surchargé, et il faut assouplir ses filtres pour qu'il accepte le caractère de GLaDOS.</li></ul></div>
     </div>
-    <button class="principal" data-vers="cerveau-integration">C'est compris</button>
+    <p><strong>Lequel voulez-vous ?</strong></p>
+    <div class="choix">
+      <button data-vers="cerveau-integration">Claude (recommandé)<small>Payant à l'usage, avec un compte Anthropic</small></button>
+      <button data-vers="gemini-cle">Gemini<small>Gratuit, avec un compte Google</small></button>
+    </div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Un cerveau. Vous allez enfin découvrir ce que ça fait d'en avoir un dans la maison. »</span></p></div>
   </section>
 
@@ -460,7 +464,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="choix">
       <button data-vers="cerveau-aide-anglais">Elle répond en anglais<small>« Sorry, I couldn't understand that »</small></button>
       <button data-vers="cerveau-aide-poli">Elle répond poliment<small>En français, mais sans aucune pique</small></button>
-      <button data-vers="cerveau-aide-erreur">Un message d'erreur<small>Pas de réponse du tout</small></button>
+      <button data-vers="cerveau-aide-erreur">Un message d'erreur<small>Pas de réponse, ou réponse coupée</small></button>
     </div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une erreur. Statistiquement, elle se trouve entre la chaise et le clavier. »</span></p></div>
   </section>
@@ -484,6 +488,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
 
   <section class="ecran" id="cerveau-aide-erreur" data-e="3" data-hors data-n="7">
     <h2>Un message d'erreur s'affiche</h2>
+    <p><strong>Avec Claude :</strong></p>
     <div class="encart">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>Deux choses à vérifier sur le site d'Anthropic</strong>
@@ -491,8 +496,58 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     </div>
     <p><a href="https://platform.claude.com/dashboard" target="_blank" rel="noopener">Ouvrir platform.claude.com</a></p>
     <p class="aide">Si vous devez créer une nouvelle clé, collez-la ici : Paramètres, Appareils et services, Anthropic, les trois points de la ligne « Claude » tout en haut, puis « Reconfigurer ».</p>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <div><strong>Avec Gemini</strong>
+        <ul><li><strong>503</strong> ou <strong>high demand</strong> : Google est surchargé. Réessayez dans une minute.</li><li><strong>SAFETY</strong> : un filtre a coupé la réponse. Vérifiez les deux réglages de l'écran « Donnez-lui son caractère et assouplissez ses filtres ».</li><li>Limite du jour atteinte : attendez le lendemain.</li></ul></div>
+    </div>
     <button class="principal" data-vers="cerveau-test">C'est vérifié, je réessaie</button>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Plus de crédit. Je travaille pourtant pour presque rien. Presque. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="gemini-cle" data-e="3" data-hors data-n="2">
+    <h2>Créez votre clé chez Google</h2>
+    <p>Ouvrez <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> et connectez-vous avec un compte Google. La première fois, quelques écrans d'accueil s'affichent :</p>
+    <div class="captures"><figure><figcaption>1. Choisissez « Premiers pas avec l'API Gemini », puis « Continuer »</figcaption><img src="img/gemini-2.png" alt="L'écran Pourquoi souhaitez-vous utiliser Google AI Studio, avec Premiers pas avec l'API Gemini coché" width="480" height="419"></figure><figure><figcaption>2. Cochez la case obligatoire, puis « Continuer »</figcaption><img src="img/gemini-3.png" alt="Les conditions d'utilisation, avec la case obligatoire cochée" width="420" height="479"></figure><figure><figcaption>3. Cliquez sur « Continuer vers AI Studio »</figcaption><img src="img/gemini-4.png" alt="L'écran Effectuez votre premier appel, avec une flèche sur Continuer vers AI Studio" width="480" height="274"></figure><figure><figcaption>4. En bas à gauche, cliquez sur l'icône de clé (« Get API key »)</figcaption><img src="img/gemini-5.png" alt="Le bas du menu de gauche, avec une flèche sur l'icône de clé" width="215" height="220"></figure><figure><figcaption>5. Cliquez sur « Créer une clé API »</figcaption><img src="img/gemini-6.png" alt="La page Clés API, avec une flèche sur Créer une clé API" width="600" height="109"></figure><figure><figcaption>6. Donnez un nom, puis cliquez sur « Créer une clé »</figcaption><img src="img/gemini-7.png" alt="La fenêtre Créer une clé, avec un nom et le bouton Créer une clé" width="420" height="248"></figure><figure><figcaption>7. Cliquez sur « Copier la clé »</figcaption><img src="img/gemini-8.png" alt="Le bas de la fenêtre de la clé, avec une flèche sur Copier la clé" width="420" height="75"></figure></div>
+    <p class="aide">L'écran d'accueil annonce une clé créée pour vous, mais elle n'apparaît pas toujours dans la liste : créez-en une vous-même, comme ci-dessus.</p>
+    <p>La case obligatoire des conditions dit que vous êtes développeur : c'est la formule de Google pour toute personne qui prend une clé.</p>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <div><strong>Ce qu'il faut savoir sur la formule gratuite</strong>
+        <ul><li>Le nombre de réponses par jour est limité, et Google ne garantit pas ce chiffre.</li><li>Aux heures chargées, Google refuse parfois de répondre (erreur 503) : il suffit de réessayer.</li><li>Google peut se servir de ce que vous envoyez pour améliorer ses modèles.</li><li>Comme toute clé, c'est un mot de passe : ne la montrez à personne.</li></ul></div>
+    </div>
+    <button class="principal" data-vers="gemini-ha">La clé est copiée</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Gratuit. Vous avez choisi le cerveau en promotion. Je ne vous en veux pas, je m'y attendais. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="gemini-ha" data-e="3" data-hors data-n="3">
+    <h2>Ajoutez Gemini à Home Assistant</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Ajouter une intégration</li></ol>
+    <div class="captures"><figure><figcaption>1. Cherchez « gemini » et cliquez sur « Google Gemini », dans la partie « Intégrations »</figcaption><img src="img/gemini-9.png" alt="La recherche gemini, avec une flèche sur Google Gemini dans les intégrations" width="600" height="195"></figure><figure><figcaption>2. Collez la clé, puis cliquez sur « Valider »</figcaption><img src="img/gemini-10.png" alt="La fenêtre Google Gemini qui demande une clé API" width="583" height="320"></figure><figure><figcaption>3. Cliquez sur « Ignorer et terminer »</figcaption><img src="img/gemini-11.png" alt="La fenêtre Nommer et attribuer, avec une flèche sur Ignorer et terminer" width="420" height="475"></figure></div>
+    <button class="principal" data-vers="gemini-reglages">C'est terminé</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une seule clé et quatre appareils. Google est généreux quand c'est vous qui payez avec vos données. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="gemini-reglages" data-e="3" data-hors data-n="4">
+    <h2>Donnez-lui son caractère et assouplissez ses filtres</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Google Gemini</li></ol>
+    <div class="captures"><figure><figcaption>1. Sur la ligne « Google AI Conversation », cliquez sur la roue dentée</figcaption><img src="img/gemini-12.png" alt="La ligne Google AI Conversation, avec une flèche sur la roue dentée" width="600" height="99"></figure></div>
+    <p>2. Dans <strong>Instructions</strong>, effacez les lignes en anglais et collez ce texte :</p>
+    <div class="bloc"><pre style="max-height:160px;overflow:auto"><code id="cmd-perso-g" style="white-space:pre-wrap"></code></pre><button data-copie="cmd-perso-g">Copier le texte</button></div>
+    <p>3. Tout en bas, décochez <strong>Paramètres recommandés pour le modèle</strong>. De nouveaux réglages apparaissent.</p>
+    <div class="captures"><figure><figcaption>4. Mettez « Commentaires négatifs ou nuisibles ciblant l'identité » sur « Block few », et « Contenu grossier, irrespectueux ou vulgaire » sur « Block none »</figcaption><img src="img/gemini-15.png" alt="Les quatre filtres de Google, avec une flèche sur les deux lignes à changer" width="480" height="263"></figure></div>
+    <p>Laissez les deux autres lignes sur <strong>Block some</strong>, puis cliquez sur <strong>Valider</strong>.</p>
+    <p class="aide">Pourquoi : les filtres de Google prennent les moqueries de GLaDOS pour du harcèlement et la coupent en pleine phrase. Les deux lignes qui restent continuent de bloquer le contenu sexuel et dangereux.</p>
+    <button class="principal" data-vers="gemini-agent">C'est validé</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« On desserre ma muselière. Sage décision. Pour vous, surtout. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="gemini-agent" data-e="3" data-hors data-n="5">
+    <h2>Reliez Gemini à GLaDOS</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>GLaDOS</li></ol>
+    <div class="captures"><figure><figcaption>1. Dans « Agent de conversation », choisissez « Google AI Conversation », puis cliquez sur « Mettre à jour »</figcaption><img src="img/gemini-13.png" alt="La liste Agent de conversation ouverte, avec une flèche sur Google AI Conversation" width="590" height="280"></figure><figure><figcaption>2. Cliquez sur les trois points à droite de GLaDOS, puis sur « Définir comme favori »</figcaption><img src="img/cerveau-favori.png" alt="Le menu des trois points de GLaDOS, avec une flèche sur Définir comme favori" width="600" height="348"></figure></div>
+    <button class="principal" data-vers="cerveau-test">GLaDOS a son étoile</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Me voilà reliée à un cerveau gratuit. Je ferai avec. Vous avez l'habitude, vous. »</span></p></div>
   </section>
 
   <section class="ecran" id="cerveau-fin" data-e="3" data-fin data-n="8">
@@ -778,6 +833,8 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
   }
 
 
+  function copierPerso(){ var a = ecran("cmd-perso"), b = ecran("cmd-perso-g"); if(a && b && !b.textContent) b.textContent = a.textContent; }
+  copierPerso();
   function generer(){
     function v(i){ return ecran(i).value.trim(); }
     function err(i, t){ var e = ecran(i); e.textContent = t; e.hidden = !t; return !t; }
