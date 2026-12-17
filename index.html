@@ -689,9 +689,63 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <p>Voici votre script, avec vos réglages :</p>
     <div class="bloc"><pre style="max-height:230px;overflow:auto"><code id="cmd-annonce"></code></pre><button data-copie="cmd-annonce">Copier le script</button></div>
     <ol class="chemin"><li>Paramètres</li><li>Automatisations et scènes</li><li>Scripts</li></ol>
-    <div class="captures"><figure><figcaption>1. Cliquez sur « Créer un script »</figcaption><img src="img/annonce-1.png" alt="La page Scripts, avec une flèche sur Créer un script" width="600" height="504"></figure><figure><figcaption>2. Choisissez « Créer un nouveau script »</figcaption><img src="img/annonce-2.png" alt="La fenêtre Créer un script, avec une flèche sur Créer un nouveau script" width="580" height="275"></figure><figure><figcaption>3. Cliquez sur les trois points en haut à droite, puis sur « Modifier en YAML »</figcaption><img src="img/annonce-3.png" alt="Le menu des trois points, avec une flèche sur Modifier en YAML" width="414" height="481"></figure><figure><figcaption>4. Effacez la ligne affichée, collez votre script, puis enregistrez</figcaption><img src="img/annonce-4.png" alt="L'éditeur YAML avec la ligne sequence" width="600" height="142"></figure></div>
-    <button class="principal" disabled>La suite de cette étape arrive</button>
+    <div class="captures"><figure><figcaption>1. Cliquez sur « Créer un script »</figcaption><img src="img/annonce-1.png" alt="La page Scripts, avec une flèche sur Créer un script" width="600" height="504"></figure><figure><figcaption>2. Choisissez « Créer un nouveau script »</figcaption><img src="img/annonce-2.png" alt="La fenêtre Créer un script, avec une flèche sur Créer un nouveau script" width="580" height="275"></figure><figure><figcaption>3. Cliquez sur les trois points en haut à droite, puis sur « Modifier en YAML »</figcaption><img src="img/annonce-3.png" alt="Le menu des trois points, avec une flèche sur Modifier en YAML" width="414" height="481"></figure><figure><figcaption>4. Effacez la ligne affichée et collez votre script</figcaption><img src="img/annonce-4.png" alt="L'éditeur YAML avec la ligne sequence" width="600" height="142"></figure><figure><figcaption>5. Cliquez sur « Enregistrer »</figcaption><img src="img/annonce-5.png" alt="Le script collé, avec une flèche sur Enregistrer" width="600" height="496"></figure></div>
+    <button class="principal" data-vers="annonce-test">Le script est enregistré</button>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous copiez, vous collez. C'est le sommet de votre carrière de programmeur. Savourez. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="annonce-test" data-e="5" data-n="5">
+    <h2>Lancez une annonce</h2>
+    <p>Revenez à la liste des scripts.</p>
+    <div class="captures"><figure><figcaption>1. Cliquez sur les trois points à droite de « GLaDOS annonce », puis sur « Exécuter »</figcaption><img src="img/annonce-7.png" alt="Le menu des trois points du script, avec une flèche sur Exécuter" width="415" height="390"></figure><figure><figcaption>2. Dans « Consigne », écrivez « Annonce que le dîner est prêt », puis lancez le script en bas de la fenêtre</figcaption><img src="img/annonce-8.png" alt="La fenêtre de lancement, avec la consigne Annonce que le dîner est prêt" width="480" height="546"></figure></div>
+    <p>GLaDOS rédige son annonce, puis la dit. Comptez quelques secondes.</p>
+    <p><strong>Elle parle sur votre enceinte ?</strong></p>
+    <div class="choix">
+      <button data-vers="annonce-fin">Oui<small>Et elle n'a pas pu s'empêcher de commenter</small></button>
+      <button data-vers="annonce-aide">Non<small>Silence, ou volume qui ne va pas</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Le dîner est prêt. Je l'annonce, je ne le prépare pas. Ne confondons pas nos rôles. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="annonce-aide" data-e="5" data-hors data-n="5">
+    <h2>L'annonce ne se passe pas comme prévu</h2>
+    <p><strong>Que se passe-t-il chez vous ?</strong></p>
+    <div class="choix">
+      <button data-vers="annonce-aide-silence">Aucun son<small>Le script tourne, mais l'enceinte reste muette</small></button>
+      <button data-vers="annonce-aide-volume">Le volume ne va pas<small>Trop fort, ou trop faible</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Un silence. Profitez-en, ils sont rares depuis que je suis là. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="annonce-aide-silence" data-e="5" data-hors data-n="5">
+    <h2>Aucun son</h2>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <div><strong>Trois causes possibles</strong>
+        <ul><li>L'identifiant de l'enceinte est mal écrit. Home Assistant ne le signale pas : il n'y a aucun message d'erreur, juste du silence.</li><li>Vous êtes en dehors des heures que vous avez réglées. Pour tester, activez « Urgent » dans la fenêtre de lancement.</li><li>L'enceinte est éteinte ou sur une autre source.</li></ul></div>
+    </div>
+    <p>Pour voir ce que GLaDOS a rédigé : les trois points du script, « Historique des exécutions », la troisième icône de la colonne, puis l'onglet « Variables modifiées ».</p>
+    <div class="captures"><figure><img src="img/annonce-9.png" alt="L'onglet Variables modifiées, qui affiche le texte rédigé par GLaDOS" width="745" height="195"></figure></div>
+    <p>Si le texte est là, GLaDOS a fait son travail : le problème vient de l'enceinte.</p>
+    <div class="choix"><button data-vers="annonce-reglages">Corriger l'identifiant de l'enceinte<small>Retourner à « Réglez votre script »</small></button><button data-vers="annonce-test">Je réessaie<small>Avec « Urgent » ou l'enceinte allumée</small></button></div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« J'ai rédigé une annonce brillante et personne ne l'a entendue. Je connais ce sentiment. Vous aussi, j'imagine. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="annonce-aide-volume" data-e="5" data-hors data-n="5">
+    <h2>Le volume ne va pas</h2>
+    <p>Le script règle le volume avant de parler, puis remet celui d'avant. Par défaut : 20 % pour une annonce normale, 70 % pour une annonce urgente.</p>
+    <p>Pour changer, ouvrez le script et cherchez cette ligne :</p>
+    <div class="bloc"><pre><code>vol_annonce: "{{ 0.7 if est_urgent else 0.2 }}"</code></pre></div>
+    <p>Remplacez <code>0.2</code> par le volume voulu : <code>0.3</code> pour 30 %, <code>0.5</code> pour 50 %. Enregistrez, puis relancez.</p>
+    <button class="principal" data-vers="annonce-test">C'est réglé, je réessaie</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Trop fort. C'est exactement ce que je me dis à chacune de vos phrases. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="annonce-fin" data-e="5" data-fin data-n="6">
+    <h2>Étape 5 terminée</h2>
+    <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS parle toute seule</strong>Vous lui donnez une consigne, elle rédige et elle annonce. À l'étape suivante, c'est la maison qui lui donnera les consignes.</div></div>
+    <div class="pied"><button class="principal" disabled>Étape 6 : les automatisations (à venir)</button></div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je parle quand je veux, où je veux. Enfin, entre vos horaires. Geôlier. »</span></p></div>
   </section>
 
 </main>
