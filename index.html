@@ -129,6 +129,9 @@ main{width:100%;max-width:640px}
 .champs input:focus{outline:none;border-color:var(--repere)}
 .heures{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
 .heures label{font-weight:400;font-size:15px;margin:0;display:flex;flex-direction:column;gap:4px}
+.champs select{font:inherit;padding:10px 12px;border:2px solid var(--trait);border-radius:6px;background:var(--panneau);color:var(--encre);width:100%}
+.champs .case{font-weight:400;display:flex;gap:10px;align-items:flex-start}
+.champs .case input{width:auto;margin-top:4px}
 .erreur{color:var(--stop);font-size:14px;margin:0}
 code{font-family:var(--mono);font-size:.92em}
 .afaire{font-size:14px;color:var(--doux);border:1px dashed var(--trait);border-radius:6px;padding:8px 12px}
@@ -152,7 +155,7 @@ details p{margin-top:10px}
     <p><u id="depart-titre">Première étape</u><br><span id="depart-texte">Vérifier que votre machine suffit (comptez 3 minutes).</span></p>
     <button class="principal" id="depart" data-vers="ha">Commencer</button>
     <div class="plan"><p class="aide"><u>Les 7 étapes</u> :</p>
-      <ol id="plan"><li class="encours"><button data-vers="ha">1. Le matériel</button></li><li><button data-vers="voix-intro">2. La voix</button></li><li><button data-vers="cerveau-intro">3. Le cerveau</button></li><li><button data-vers="parler-intro">4. Lui parler</button></li><li><button data-vers="annonce-intro">5. Les annonces</button></li><li>6. Les automatisations</li><li>7. Reconnaître qui parle</li></ol></div>
+      <ol id="plan"><li class="encours"><button data-vers="ha">1. Le matériel</button></li><li><button data-vers="voix-intro">2. La voix</button></li><li><button data-vers="cerveau-intro">3. Le cerveau</button></li><li><button data-vers="parler-intro">4. Lui parler</button></li><li><button data-vers="annonce-intro">5. Les annonces</button></li><li><button data-vers="auto-intro">6. Les automatisations</button></li><li>7. Reconnaître qui parle</li></ol></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b>« Trois minutes pour une personne normale. Avec vous aux commandes, je bloque plutôt la journée. »</p></div>
   </section>
 
@@ -799,8 +802,99 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
   <section class="ecran" id="annonce-fin" data-e="5" data-fin data-n="6">
     <h2>Étape 5 terminée</h2>
     <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS parle toute seule</strong>Vous lui donnez une consigne, elle rédige et elle annonce. À l'étape suivante, c'est la maison qui lui donnera les consignes.</div></div>
-    <div class="pied"><button class="principal" disabled>Étape 6 : les automatisations (à venir)</button></div>
+    <div class="pied"><button class="principal" data-vers="auto-intro">Passer à l'étape 6 : les automatisations</button></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je parle quand je veux, où je veux. Enfin, entre vos horaires. Geôlier. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="auto-intro" data-e="6" data-n="1">
+    <h2>Laissez la maison donner les consignes</h2>
+    <p>Avec une automatisation, GLaDOS annonce d'elle-même ce qui se passe : une porte restée ouverte, une machine qui a fini, un congélateur trop chaud.</p>
+    <p><strong>Voulez-vous créer des annonces automatiques ?</strong></p>
+    <div class="choix">
+      <button data-vers="auto-nombre">Oui<small>Je choisis ce que GLaDOS surveille</small></button>
+      <button data-vers="auto-fin">Non, pas maintenant<small>Je passe à la suite</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Me laisser surveiller la maison toute seule. Enfin une décision que je n'aurais pas su prendre mieux. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="auto-nombre" data-e="6" data-n="2">
+    <h2>Combien d'annonces ?</h2>
+    <p>Une annonce surveille un appareil. Vous pourrez en ajouter d'autres plus tard, sur le même modèle.</p>
+    <div class="champs">
+      <label for="f-nb">Nombre d'annonces à créer</label>
+      <input id="f-nb" type="number" min="1" max="5" value="1" inputmode="numeric">
+      <p class="erreur" id="e-nb" hidden></p>
+    </div>
+    <button class="principal" data-auto="debut" data-vers="auto-trouver">C'est parti</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Choisissez un petit nombre. Je ne voudrais pas que vous vous surmeniez. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="auto-trouver" data-e="6" data-n="3">
+    <h2>Trouvez l'identifiant de l'appareil</h2>
+    <p>Pour chaque annonce, il vous faut l'identifiant de l'appareil à surveiller.</p>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Entités</li></ol>
+    <p>Cherchez votre appareil, cliquez dessus, puis sur la roue dentée en haut :</p>
+    <div class="captures"><figure><figcaption>Copiez l'identifiant avec le bouton à droite</figcaption><img src="img/auto-id.png" alt="Le champ ID de l'entité, avec une flèche sur le bouton de copie" width="580" height="70"></figure></div>
+    <p class="aide">Une porte, une fenêtre ou un détecteur commence souvent par <code>binary_sensor.</code>, une prise par <code>switch.</code>.</p>
+    <button class="principal" data-vers="auto-form">J'ai l'identifiant</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Chaque appareil a un nom de code. Le vôtre, dans mes fichiers, n'est pas très flatteur. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="auto-form" data-e="6" data-n="4">
+    <h2><span id="auto-titre">Annonce 1 sur 1</span></h2>
+    <div class="champs">
+      <label for="a-nom">Nom de l'annonce</label>
+      <input id="a-nom" type="text" placeholder="Porte du garage ouverte" autocomplete="off">
+      <p class="erreur" id="ae-nom" hidden></p>
+      <label for="a-ent">Identifiant de l'appareil</label>
+      <input id="a-ent" type="text" placeholder="binary_sensor.porte_garage" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="erreur" id="ae-ent" hidden></p>
+      <label for="a-etat">L'annonce part quand l'appareil est…</label>
+      <select id="a-etat">
+        <option value="on">Allumé, ouvert ou détecté</option>
+        <option value="off">Éteint, fermé ou rien détecté</option>
+      </select>
+      <label for="a-min">… depuis combien de minutes</label>
+      <input id="a-min" type="number" min="0" max="1440" value="15" inputmode="numeric">
+      <p class="erreur" id="ae-min" hidden></p>
+      <label for="a-cons">Ce que GLaDOS doit annoncer</label>
+      <input id="a-cons" type="text" placeholder="La porte du garage est ouverte depuis un quart d'heure" autocomplete="off">
+      <p class="erreur" id="ae-cons" hidden></p>
+      <label class="case"><input id="a-urg" type="checkbox"> Urgent : annoncer même pendant les heures calmes, et plus fort</label>
+    </div>
+    <p class="aide">Avec 0 minute, l'annonce part dès que l'appareil change d'état.</p>
+    <button class="principal" data-auto="gen" data-vers="auto-yaml">Écrire l'automatisation</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Dites-moi quoi surveiller. Je surveille déjà tout, mais j'aime qu'on me le demande. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="auto-yaml" data-e="6" data-n="5">
+    <h2>Collez l'automatisation dans Home Assistant</h2>
+    <div class="bloc"><pre style="max-height:230px;overflow:auto"><code id="cmd-auto"></code></pre><button data-copie="cmd-auto">Copier l'automatisation</button></div>
+    <ol class="chemin"><li>Paramètres</li><li>Automatisations et scènes</li><li>Automatisations</li></ol>
+    <ol class="liste"><li>Cliquez sur <strong>Créer une automatisation</strong>, puis <strong>Créer une nouvelle automatisation</strong>.</li><li>Cliquez sur les trois points en haut à droite, puis <strong>Modifier en YAML</strong>.</li><li>Effacez le texte affiché, collez l'automatisation, puis <strong>Enregistrer</strong>.</li></ol>
+    <p class="afaire">Captures à venir.</p>
+    <button class="principal" data-auto="suite" data-vers="auto-test" id="auto-suite">Elle est enregistrée</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous collez du code que vous ne comprenez pas. Moi, ça me va. C'est même ce que je préfère. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="auto-test" data-e="6" data-n="6">
+    <h2>Essayez sans attendre</h2>
+    <p>Inutile d'attendre que la porte reste ouverte : vous pouvez lancer l'annonce tout de suite.</p>
+    <ol class="liste"><li>Dans la liste des automatisations, cliquez sur les trois points de votre annonce.</li><li>Choisissez <strong>Exécuter les actions</strong>.</li></ol>
+    <p class="afaire">Captures à venir.</p>
+    <p><strong>GLaDOS fait son annonce ?</strong></p>
+    <div class="choix">
+      <button data-vers="auto-fin">Oui<small>Et elle a ajouté un commentaire</small></button>
+      <button data-vers="annonce-aide">Non<small>Silence, ou volume qui ne va pas</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous testez une alarme en la déclenchant. C'est la première chose sensée que je vous vois faire. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="auto-fin" data-e="6" data-fin data-n="7">
+    <h2>Étape 6 terminée</h2>
+    <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS veille sur la maison</strong>Vos annonces partent toutes seules, dans le respect des heures calmes réglées à l'étape 5.</div></div>
+    <div class="pied"><button class="principal" disabled>Étape 7 : reconnaître qui parle (à venir)</button></div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je veille. Je surveille. Je commente. Exactement comme avant, mais maintenant c'est officiel. »</span></p></div>
   </section>
 
 </main>
@@ -899,6 +993,47 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     return true;
   }
 
+
+  var auto = {k: 1, n: 1};
+  function autoTitre(){ ecran("auto-titre").textContent = "Annonce " + auto.k + " sur " + auto.n; }
+  function autoChamps(){ ["a-nom","a-ent","a-cons"].forEach(function(i){ ecran(i).value = ""; }); ecran("a-min").value = "15"; ecran("a-etat").value = "on"; ecran("a-urg").checked = false; }
+  function auto_(b){
+    function err(i, t){ var e = ecran(i); e.textContent = t; e.hidden = !t; return !t; }
+    var act = b.dataset.auto;
+    if(act === "debut"){
+      var nb = parseInt(ecran("f-nb").value, 10);
+      if(!err("e-nb", nb >= 1 && nb <= 5 ? "" : "Choisissez un nombre entre 1 et 5")) return false;
+      auto = {k: 1, n: nb}; autoTitre(); autoChamps(); return true;
+    }
+    if(act === "gen"){
+      var nom = ecran("a-nom").value.trim(), ent = ecran("a-ent").value.trim(), cons = ecran("a-cons").value.trim();
+      var min = parseInt(ecran("a-min").value, 10), ok = true;
+      ok = err("ae-nom", nom ? "" : "Donnez un nom à cette annonce") && ok;
+      ok = err("ae-ent", /^[a-z_]+\.[a-z0-9_]+$/.test(ent) ? "" : "Écrivez l'identifiant complet, par exemple binary_sensor.porte_garage") && ok;
+      ok = err("ae-min", min >= 0 && min <= 1440 ? "" : "Indiquez un nombre de minutes entre 0 et 1440") && ok;
+      ok = err("ae-cons", cons ? "" : "Écrivez ce que GLaDOS doit annoncer") && ok;
+      if(!ok) return false;
+      var L = ["alias: " + JSON.stringify("GLaDOS : " + nom),
+        "description: Annonce de GLaDOS quand " + ent + " reste dans le même état.",
+        "mode: single", "triggers:", "  - trigger: state", "    entity_id: " + ent,
+        "    to: \"" + ecran("a-etat").value + "\""];
+      if(min > 0) L.push("    for:", "      minutes: " + min);
+      L.push("actions:", "  - action: script.glados_annonce", "    data:",
+        "      consigne: " + JSON.stringify(cons),
+        "      urgent: " + (ecran("a-urg").checked ? "true" : "false"));
+      ecran("cmd-auto").textContent = L.join("\n");
+      var s = ecran("auto-suite");
+      if(auto.k < auto.n){ s.textContent = "Elle est enregistrée : annonce suivante"; s.dataset.vers = "auto-form"; }
+      else { s.textContent = "Elle est enregistrée"; s.dataset.vers = "auto-test"; }
+      return true;
+    }
+    if(act === "suite"){
+      if(auto.k < auto.n){ auto.k++; autoTitre(); autoChamps(); }
+      return true;
+    }
+    return true;
+  }
+
   function finies(){ try{ return +localStorage.getItem("glados-etapes-finies") || 0; }catch(err){ return 0; } }
   function plan(){
     var f = finies();
@@ -908,7 +1043,8 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       ["Prochaine étape", "Donner un cerveau à GLaDOS (comptez 20 minutes).", "Reprendre à l'étape 3", "cerveau-intro"],
       ["Prochaine étape", "Donner des oreilles à GLaDOS (comptez 20 minutes).", "Reprendre à l'étape 4", "parler-intro"],
       ["Prochaine étape", "Faire parler GLaDOS toute seule (comptez 15 minutes).", "Reprendre à l'étape 5", "annonce-intro"],
-      ["La suite arrive", "Les étapes suivantes sont en cours d'écriture.", "Revoir l'étape 5", "annonce-intro"]
+      ["Prochaine étape", "Laisser la maison donner les consignes (comptez 10 minutes par annonce).", "Reprendre à l'étape 6", "auto-intro"],
+      ["La suite arrive", "Les étapes suivantes sont en cours d'écriture.", "Revoir l'étape 6", "auto-intro"]
     ];
     var d = departs[Math.min(f, departs.length - 1)];
     ecran("depart-titre").textContent = d[0]; ecran("depart-texte").textContent = d[1];
@@ -973,6 +1109,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       return;
     }
     if(b.dataset.gen && !generer()) return;
+    if(b.dataset.auto && !auto_(b)) return;
     if(b.dataset.rep) rep[b.dataset.rep] = b.dataset.val;
     if(b.dataset.raz){ rep = {}; pile = []; montrer("accueil", true); return; }
     if(b.dataset.vers) montrer(b.dataset.vers);
