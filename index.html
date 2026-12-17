@@ -122,6 +122,15 @@ main{width:100%;max-width:640px}
 .encart{display:flex;gap:14px;align-items:flex-start;background:var(--fond);border:1px solid var(--trait);border-radius:8px;padding:14px 16px;max-width:60ch}
 .encart svg{flex:none;color:var(--repere);margin-top:2px}
 .encart ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.champs{display:flex;flex-direction:column;gap:6px;max-width:440px}
+.champs label,.titre-champs{font-weight:600;margin:10px 0 0}
+.champs label small{font-weight:400;color:var(--doux)}
+.champs input{font:inherit;padding:10px 12px;border:2px solid var(--trait);border-radius:6px;background:var(--panneau);color:var(--encre);width:100%;box-sizing:border-box}
+.champs input:focus{outline:none;border-color:var(--repere)}
+.heures{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.heures label{font-weight:400;font-size:15px;margin:0;display:flex;flex-direction:column;gap:4px}
+.erreur{color:var(--stop);font-size:14px;margin:0}
+code{font-family:var(--mono);font-size:.92em}
 .afaire{font-size:14px;color:var(--doux);border:1px dashed var(--trait);border-radius:6px;padding:8px 12px}
 .commande{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .commande code{font:500 15px var(--mono);background:var(--fond);border:1px solid var(--trait);border-radius:4px;padding:8px 12px;overflow-x:auto;max-width:100%}
@@ -143,7 +152,7 @@ details p{margin-top:10px}
     <p><u id="depart-titre">Première étape</u><br><span id="depart-texte">Vérifier que votre machine suffit (comptez 3 minutes).</span></p>
     <button class="principal" id="depart" data-vers="ha">Commencer</button>
     <div class="plan"><p class="aide"><u>Les 7 étapes</u> :</p>
-      <ol id="plan"><li class="encours"><button data-vers="ha">1. Le matériel</button></li><li><button data-vers="voix-intro">2. La voix</button></li><li><button data-vers="cerveau-intro">3. Le cerveau</button></li><li><button data-vers="parler-intro">4. Lui parler</button></li><li>5. Les annonces</li><li>6. Les automatisations</li><li>7. Reconnaître qui parle</li></ol></div>
+      <ol id="plan"><li class="encours"><button data-vers="ha">1. Le matériel</button></li><li><button data-vers="voix-intro">2. La voix</button></li><li><button data-vers="cerveau-intro">3. Le cerveau</button></li><li><button data-vers="parler-intro">4. Lui parler</button></li><li><button data-vers="annonce-intro">5. Les annonces</button></li><li>6. Les automatisations</li><li>7. Reconnaître qui parle</li></ol></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b>« Trois minutes pour une personne normale. Avec vous aux commandes, je bloque plutôt la journée. »</p></div>
   </section>
 
@@ -623,8 +632,66 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
   <section class="ecran" id="parler-fin" data-e="4" data-fin data-n="7">
     <h2>Étape 4 terminée</h2>
     <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS vous entend</strong>Vous parlez, elle comprend, elle répond avec sa voix. À l'étape suivante, elle parlera toute seule dans la maison.</div></div>
-    <div class="pied"><button class="principal" disabled>Étape 5 : les annonces (à venir)</button></div>
+    <div class="pied"><button class="principal" data-vers="annonce-intro">Passer à l'étape 5 : les annonces</button></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je vous entends. Je vous comprends. Je vous réponds. Aucune de ces trois choses ne me réjouit. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="annonce-intro" data-e="5" data-n="1">
+    <h2>Faites parler GLaDOS toute seule</h2>
+    <p>Jusqu'ici, GLaDOS répond quand on lui parle. Avec un script, vous lui donnez une consigne et elle rédige son annonce, puis la dit sur une enceinte.</p>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
+      <div><strong>Ce qu'il vous faut</strong>
+        <ul><li>Une enceinte déjà ajoutée à Home Assistant.</li><li>Facultatif : l'application Home Assistant sur votre téléphone, pour recevoir aussi une notification.</li></ul></div>
+    </div>
+    <button class="principal" data-vers="annonce-noms">J'ai une enceinte</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je vais pouvoir parler sans qu'on me le demande. Vous n'imaginez pas ce que vous venez d'autoriser. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="annonce-noms" data-e="5" data-n="2">
+    <h2>Trouvez le nom de votre enceinte</h2>
+    <p>Home Assistant donne à chaque appareil un identifiant. Il vous faut celui de votre enceinte.</p>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Entités</li></ol>
+    <p>Cherchez le nom de votre enceinte. Son identifiant commence par <strong>media_player.</strong>, par exemple <code>media_player.salon</code>. Notez-le.</p>
+    <details>
+      <summary>Et pour la notification sur le téléphone ?</summary>
+      <p>Il vous faut le nom de votre téléphone dans Home Assistant. Il commence par <strong>notify.mobile_app_</strong>, par exemple <code>notify.mobile_app_iphone</code>. Vous le trouvez dans la même liste, en cherchant « notify ».</p>
+    </details>
+    <button class="principal" data-vers="annonce-reglages">J'ai noté l'identifiant</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Votre enceinte a un identifiant. Vous aussi, dans mes fichiers. Le sien est plus flatteur. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="annonce-reglages" data-e="5" data-n="3">
+    <h2>Réglez votre script</h2>
+    <p>Remplissez ces champs : le script sera écrit pour vous à l'écran suivant.</p>
+    <div class="champs">
+      <label for="f-enceinte">Identifiant de l'enceinte</label>
+      <input id="f-enceinte" type="text" placeholder="media_player.salon" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="erreur" id="e-enceinte" hidden></p>
+      <label for="f-tel">Téléphone à prévenir <small>(facultatif)</small></label>
+      <input id="f-tel" type="text" placeholder="notify.mobile_app_iphone" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="erreur" id="e-tel" hidden></p>
+      <p class="titre-champs">Heures où GLaDOS a le droit de parler</p>
+      <div class="heures">
+        <label>En semaine, à partir de<input id="f-sem" type="time" value="07:30"></label>
+        <label>Le samedi, à partir de<input id="f-sam" type="time" value="08:15"></label>
+        <label>Le dimanche, à partir de<input id="f-dim" type="time" value="09:00"></label>
+        <label>Tous les jours, jusqu'à<input id="f-fin" type="time" value="20:00"></label>
+      </div>
+    </div>
+    <p class="aide">En dehors de ces heures, GLaDOS se tait, sauf pour une annonce urgente.</p>
+    <button class="principal" data-gen="1" data-vers="annonce-script">Écrire mon script</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Des heures où je dois me taire. Vous avez peur de ce que je dirais la nuit. Vous avez raison. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="annonce-script" data-e="5" data-n="4">
+    <h2>Collez le script dans Home Assistant</h2>
+    <p>Voici votre script, avec vos réglages :</p>
+    <div class="bloc"><pre style="max-height:230px;overflow:auto"><code id="cmd-annonce"></code></pre><button data-copie="cmd-annonce">Copier le script</button></div>
+    <ol class="chemin"><li>Paramètres</li><li>Automatisations et scènes</li><li>Scripts</li></ol>
+    <div class="captures"><figure><figcaption>1. Cliquez sur « Créer un script »</figcaption><img src="img/annonce-1.png" alt="La page Scripts, avec une flèche sur Créer un script" width="600" height="504"></figure><figure><figcaption>2. Choisissez « Créer un nouveau script »</figcaption><img src="img/annonce-2.png" alt="La fenêtre Créer un script, avec une flèche sur Créer un nouveau script" width="580" height="275"></figure><figure><figcaption>3. Cliquez sur les trois points en haut à droite, puis sur « Modifier en YAML »</figcaption><img src="img/annonce-3.png" alt="Le menu des trois points, avec une flèche sur Modifier en YAML" width="414" height="481"></figure><figure><figcaption>4. Effacez la ligne affichée, collez votre script, puis enregistrez</figcaption><img src="img/annonce-4.png" alt="L'éditeur YAML avec la ligne sequence" width="600" height="142"></figure></div>
+    <button class="principal" disabled>La suite de cette étape arrive</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous copiez, vous collez. C'est le sommet de votre carrière de programmeur. Savourez. »</span></p></div>
   </section>
 
 </main>
@@ -656,6 +723,71 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     ecran("suite-1").disabled = c[0] === "stop";
   }
 
+
+  function generer(){
+    function v(i){ return ecran(i).value.trim(); }
+    function err(i, t){ var e = ecran(i); e.textContent = t; e.hidden = !t; return !t; }
+    var enc = v("f-enceinte"), tel = v("f-tel"), ok = true;
+    ok = err("e-enceinte", /^media_player\.[a-z0-9_]+$/.test(enc) ? "" : "Écrivez l'identifiant complet, par exemple media_player.salon") && ok;
+    ok = err("e-tel", !tel || /^notify\.[a-z0-9_]+$/.test(tel) ? "" : "Écrivez le nom complet, par exemple notify.mobile_app_iphone, ou laissez vide") && ok;
+    if(!ok) return false;
+    var sem = v("f-sem") || "07:30", sam = v("f-sam") || "08:15", dim = v("f-dim") || "09:00", fin = v("f-fin") || "20:00";
+    var L = [];
+    L.push("alias: GLaDOS annonce", "description: >-",
+      "  Fait rédiger une annonce par Claude façon GLaDOS et la dit sur l'enceinte,",
+      "  hors des heures calmes. En mode urgent, elle parle à toute heure et plus fort.",
+      "mode: queued", "fields:", "  consigne:", "    name: Consigne", "    description: Ce que GLaDOS doit annoncer",
+      "    required: true", "    selector:", "      text:", "        multiline: true");
+    if(tel) L.push("  message_telephone:", "    name: Message téléphone", "    description: Texte de la notification (si vide, pas de notification)",
+      "    required: false", "    selector:", "      text: null",
+      "  titre_telephone:", "    name: Titre téléphone", "    description: Titre de la notification (Maison par défaut)",
+      "    required: false", "    selector:", "      text: null");
+    L.push("  urgent:", "    name: Urgent", "    description: Annonce à toute heure, et plus fort", "    required: false",
+      "    default: false", "    selector:", "      boolean: {}", "sequence:", "  - variables:",
+      "      enceinte: " + enc, "      est_urgent: \"{{ urgent | default(false) | bool }}\"",
+      "  - action: ai_task.generate_data", "    data:", "      entity_id: ai_task.claude_ai_task", "      task_name: Annonce GLaDOS",
+      "      instructions: >-",
+      "        Tu es GLaDOS, l'IA sarcastique et pince-sans-rire de la maison. Rédige",
+      "        une annonce vocale en français, drôle et taquine mais jamais méchante.",
+      "        Une ou deux phrases maximum, sauf si l'information ci-dessous demande",
+      "        autre chose. Pas d'emoji, pas de guillemets, pas de mise en forme :",
+      "        uniquement le texte à dire.", "",
+      "        Le texte sera lu par une synthèse vocale française qui prononce tout à",
+      "        la française. Écris donc comme ça se prononce. Les mots anglais courants",
+      "        s'écrivent comme ils se prononcent : live devient laïve, replay devient",
+      "        ripplé. Les sigles qui s'épellent s'écrivent lettre par lettre de façon",
+      "        phonétique : PIB devient pé i bé. Les nombres, pourcentages, montants et",
+      "        dates s'écrivent en toutes lettres. Si tu dis ton nom, écris Gladoss.",
+      "        Fais des phrases courtes, avec une ponctuation naturelle.", "",
+      "        Information à annoncer : {{ consigne }}",
+      "    response_variable: reponse", "  - variables:", "      texte: \"{{ reponse.data }}\"");
+    if(tel) L.push("  - if:", "      - condition: template",
+      "        value_template: \"{{ message_telephone | default('', true) | length > 0 }}\"",
+      "    then:", "      - action: " + tel, "        data:",
+      "          title: \"{{ titre_telephone | default('Maison', true) }}\"",
+      "          message: \"{{ message_telephone }}\"");
+    L.push("  - if:", "      - condition: template", "        value_template: >-",
+      "          {% set n = now() %}",
+      "          {% set reveil = {5: '" + sam + "', 6: '" + dim + "'}.get(n.weekday(), '" + sem + "') %}",
+      "          {{ est_urgent or (reveil <= n.strftime('%H:%M') < '" + fin + "') }}",
+      "    then:", "      - variables:",
+      "          vol_avant: \"{{ state_attr(enceinte, 'volume_level') }}\"",
+      "          vol_annonce: \"{{ 0.7 if est_urgent else 0.2 }}\"",
+      "          duree: \"{{ ((texte | length) / 12 + 4) | round(0) | int }}\"",
+      "      - action: media_player.volume_set", "        continue_on_error: true", "        target:",
+      "          entity_id: \"{{ enceinte }}\"", "        data:", "          volume_level: \"{{ vol_annonce }}\"",
+      "      - action: tts.speak", "        target:", "          entity_id: tts.piper", "        data:",
+      "          media_player_entity_id: \"{{ enceinte }}\"", "          message: \"{{ texte }}\"",
+      "          options:", "            voice: fr_FR-glados-medium",
+      "      - delay:", "          seconds: \"{{ duree }}\"",
+      "      - if:", "          - condition: template", "            value_template: \"{{ vol_avant is number }}\"",
+      "        then:", "          - action: media_player.volume_set", "            continue_on_error: true",
+      "            target:", "              entity_id: \"{{ enceinte }}\"", "            data:",
+      "              volume_level: \"{{ vol_avant }}\"");
+    ecran("cmd-annonce").textContent = L.join("\n");
+    return true;
+  }
+
   function finies(){ try{ return +localStorage.getItem("glados-etapes-finies") || 0; }catch(err){ return 0; } }
   function plan(){
     var f = finies();
@@ -664,7 +796,8 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       ["Prochaine étape", "Donner à Home Assistant la voix de GLaDOS (comptez 15 minutes).", "Reprendre à l'étape 2", "voix-intro"],
       ["Prochaine étape", "Donner un cerveau à GLaDOS (comptez 20 minutes).", "Reprendre à l'étape 3", "cerveau-intro"],
       ["Prochaine étape", "Donner des oreilles à GLaDOS (comptez 20 minutes).", "Reprendre à l'étape 4", "parler-intro"],
-      ["La suite arrive", "Les étapes suivantes sont en cours d'écriture.", "Revoir l'étape 4", "parler-intro"]
+      ["Prochaine étape", "Faire parler GLaDOS toute seule (comptez 15 minutes).", "Reprendre à l'étape 5", "annonce-intro"],
+      ["La suite arrive", "Les étapes suivantes sont en cours d'écriture.", "Revoir l'étape 5", "annonce-intro"]
     ];
     var d = departs[Math.min(f, departs.length - 1)];
     ecran("depart-titre").textContent = d[0]; ecran("depart-texte").textContent = d[1];
@@ -728,6 +861,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       catch(err){ b.textContent = "Sélectionnez le texte à la main"; }
       return;
     }
+    if(b.dataset.gen && !generer()) return;
     if(b.dataset.rep) rep[b.dataset.rep] = b.dataset.val;
     if(b.dataset.raz){ rep = {}; pile = []; montrer("accueil", true); return; }
     if(b.dataset.vers) montrer(b.dataset.vers);
