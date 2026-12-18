@@ -158,7 +158,7 @@ details p{margin-top:10px}
     <p><u id="depart-titre">Première étape</u><br><span id="depart-texte">Vérifier que votre machine suffit (comptez 3 minutes).</span></p>
     <button class="principal" id="depart" data-vers="ha">Commencer</button>
     <div class="plan"><p class="aide"><u>Les 7 étapes</u> :</p>
-      <ol id="plan"><li class="encours"><button data-vers="ha">1. Le matériel</button></li><li><button data-vers="voix-intro">2. La voix</button></li><li><button data-vers="cerveau-intro">3. Le cerveau</button></li><li><button data-vers="parler-intro">4. Lui parler</button></li><li><button data-vers="annonce-intro">5. Les annonces</button></li><li><button data-vers="auto-intro">6. Les automatisations</button></li><li>7. Reconnaître qui parle</li></ol></div>
+      <ol id="plan"><li class="encours"><button data-vers="ha">1. Le matériel</button></li><li><button data-vers="voix-intro">2. La voix</button></li><li><button data-vers="cerveau-intro">3. Le cerveau</button></li><li><button data-vers="parler-intro">4. Lui parler</button></li><li><button data-vers="annonce-intro">5. Les annonces</button></li><li><button data-vers="auto-intro">6. Les automatisations</button></li><li><button data-vers="qui-intro">7. Reconnaître qui parle</button></li></ol></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b>« Trois minutes pour une personne normale. Avec vous aux commandes, je bloque plutôt la journée. »</p></div>
   </section>
 
@@ -917,8 +917,185 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
   <section class="ecran" id="auto-fin" data-e="6" data-fin data-n="7">
     <h2>Étape 6 terminée</h2>
     <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS veille sur la maison</strong>Vos annonces partent toutes seules, dans le respect des heures calmes réglées à l'étape 5.</div></div>
-    <div class="pied"><button class="principal" disabled>Étape 7 : reconnaître qui parle (à venir)</button></div>
+    <div class="pied"><button class="principal" data-vers="qui-intro">Passer à l'étape 7 : reconnaître qui parle</button></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je veille. Je surveille. Je commente. Exactement comme avant, mais maintenant c'est officiel. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-intro" data-e="7" data-n="1">
+    <h2>Apprenez à GLaDOS à reconnaître qui parle</h2>
+    <p>Pour l'instant, GLaDOS répond à tout le monde de la même façon. Ici, vous lui apprenez vos voix : elle saura qui lui parle et pourra s'adresser à chacun par son nom.</p>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
+      <div><strong>Ce qu'il vous faut</strong>
+        <ul><li><strong>Whisper</strong>, installé à l'étape 4. Si vous avez choisi ElevenLabs, installez d'abord Whisper : la reconnaissance des voix ne fonctionne qu'avec lui.</li><li>Un <strong>compte GitHub</strong>, gratuit, pour ajouter l'outil.</li><li>Un endroit <strong>calme</strong> pour parler à voix haute, et une deuxième personne si vous voulez tester avec deux voix.</li></ul></div>
+    </div>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <div><strong>Un outil de la communauté</strong>
+        <ul><li>Cette étape utilise <strong>Assist Speaker ID</strong>, un projet récent fait par un particulier. Il n'est ni vérifié ni pris en charge par Home Assistant.</li><li>Tout reste chez vous : les voix ne partent pas sur Internet.</li></ul></div>
+    </div>
+    <div class="choix">
+      <button data-vers="qui-depot">C'est parti<small>Whisper est installé</small></button>
+      <button data-vers="whisper-install">Installer Whisper d'abord<small>J'avais choisi ElevenLabs</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Apprendre à distinguer vos voix. Je n'en voyais pas l'intérêt, vous dites tous les mêmes bêtises. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-depot" data-e="7" data-n="2">
+    <h2>Ajoutez le dépôt de l'outil</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Applications</li><li>Installer une application</li></ol>
+    <div class="bloc"><pre><code id="cmd-depot">https://github.com/witold-gren/home-assistant-assist-speaker-id</code></pre><button data-copie="cmd-depot">Copier l'adresse</button></div>
+    <div class="captures"><figure><figcaption>1. Cliquez sur les trois points en haut à droite, puis « Dépôts »</figcaption><img src="img/speaker-1.png" alt="Le menu des trois points du magasin d'applications, avec une flèche sur Dépôts" width="552" height="240"></figure><figure><figcaption>2. Collez l'adresse, puis cliquez sur « Ajouter »</figcaption><img src="img/speaker-2.png" alt="La fenêtre Ajouter un dépôt avec l'adresse collée, et une flèche sur Ajouter" width="578" height="222"></figure><figure><figcaption>3. Le dépôt apparaît dans la liste</figcaption><img src="img/qui-depots.png" alt="La liste des dépôts, avec Assist Speaker ID for Home Assistant" width="700" height="133"></figure></div>
+    <button class="principal" data-vers="qui-appli">Le dépôt est ajouté</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous copiez une adresse et vous la collez. Je vais noter « autonome » dans votre dossier. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-appli" data-e="7" data-n="3">
+    <h2>Installez l'application</h2>
+    <p>Revenez au magasin d'applications avec la flèche en haut à gauche.</p>
+    <div class="captures"><figure><figcaption>1. Cherchez « speaker » et ouvrez « Assist Speaker ID »</figcaption><img src="img/qui-recherche.png" alt="La recherche speaker dans le magasin, avec une flèche sur Assist Speaker ID" width="700" height="230"></figure><figure><figcaption>2. Cliquez sur « Installer » et attendez quelques minutes</figcaption><img src="img/qui-fiche.png" alt="La fiche d'Assist Speaker ID, avec une flèche sur Installer" width="700" height="196"></figure></div>
+    <details><summary>Je vois « Vous n'avez pas encore installé d'applications »</summary>
+      <p>Vous êtes sur la page de vos applications, pas dans le magasin. Cliquez sur ce lien, ou sur « Installer une application » en bas à droite, puis cherchez « speaker ».</p>
+      <div class="captures"><figure><figcaption>Cliquez sur le lien pour ouvrir le magasin</figcaption><img src="img/qui-piege.png" alt="La page Applications vide, avec une flèche sur le lien vers le magasin" width="645" height="260"></figure></div>
+    </details>
+    <button class="principal" data-vers="qui-demarrer">L'application est installée</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Pendant l'installation, profitez-en pour réfléchir à ce que vous allez me dire. Ça nous fera gagner du temps. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-demarrer" data-e="7" data-n="4">
+    <h2>Démarrez l'application</h2>
+    <p>Ouvrez d'abord l'onglet <strong>Configuration</strong>, sans rien changer : les réglages par défaut conviennent.</p>
+    <div class="captures"><figure><figcaption>1. Le serveur <code>tcp://core-whisper:10300</code> est le Whisper installé à l'étape 4</figcaption><img src="img/qui-config.png" alt="L'onglet Configuration, avec le serveur tcp://core-whisper:10300" width="700" height="240"></figure><figure><figcaption>2. Revenez sur l'onglet « Info » et cliquez sur « Démarrer »</figcaption><img src="img/qui-demarrer.png" alt="Les contrôles de l'application, avec une flèche sur Démarrer" width="506" height="385"></figure><figure><figcaption>3. Après une trentaine de secondes, l'onglet « Journal » doit indiquer « Announced to Home Assistant »</figcaption><img src="img/qui-journal.png" alt="Le journal de l'application, avec la ligne Announced to Home Assistant" width="700" height="95"></figure></div>
+    <p class="aide">Si Whisper tourne sur une autre machine, un Raspberry Pi par exemple, remplacez le serveur par son adresse, du type <code>tcp://192.168.1.10:10300</code>, puis cliquez sur « Enregistrer ».</p>
+    <button class="principal" data-vers="qui-lien">L'application tourne</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Elle s'est annoncée poliment. Prenez exemple. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-lien" data-e="7" data-n="5">
+    <h2>Ajoutez l'intégration dans le Marketplace</h2>
+    <p>L'application tourne, mais Home Assistant a aussi besoin de son <strong>intégration</strong>, qui s'ajoute par le Marketplace.</p>
+    <ol class="chemin"><li>Paramètres</li><li>Marketplace</li></ol>
+    <div class="bloc"><pre><code id="cmd-depot2">https://github.com/witold-gren/home-assistant-assist-speaker-id</code></pre><button data-copie="cmd-depot2">Copier l'adresse</button></div>
+    <div class="captures"><figure><figcaption>1. Cliquez sur « Ajouter grâce à un lien », en haut à droite</figcaption><img src="img/qui-marketplace.png" alt="Le haut du Marketplace, avec une flèche sur Ajouter grâce à un lien" width="700" height="124"></figure><figure><figcaption>2. Collez l'adresse, puis cliquez sur « Ajouter »</figcaption><img src="img/qui-lien.png" alt="La fenêtre Ajouter grâce à un lien Github avec l'adresse collée, et une flèche sur Ajouter" width="582" height="380"></figure><figure><figcaption>3. La première fois, Home Assistant demande de relier GitHub : cliquez sur « Continue »</figcaption><img src="img/qui-connect.png" alt="La fenêtre Connect GitHub, avec une flèche sur Continue" width="582" height="330"></figure></div>
+    <button class="principal" data-vers="qui-github">Home Assistant affiche un code</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Un Marketplace. Comme un marché, mais sans personne pour vous rendre la monnaie. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-github" data-e="7" data-n="6">
+    <h2>Reliez votre compte GitHub</h2>
+    <p>Cette autorisation ne donne qu'un accès en <strong>lecture</strong> aux informations publiques. Vous pouvez la retirer quand vous voulez dans les réglages de GitHub.</p>
+    <div class="captures"><figure><figcaption>1. Ouvrez le lien affiché et tapez le code que montre Home Assistant</figcaption><img src="img/qui-code.png" alt="La fenêtre Connect GitHub avec le lien github.com/login/device" width="600" height="290"></figure><figure><figcaption>2. Sur GitHub, cliquez sur « Authorize hacs »</figcaption><img src="img/qui-authorize.png" alt="La page d'autorisation de GitHub, avec une flèche sur Authorize hacs" width="496" height="160"></figure><figure><figcaption>3. GitHub confirme la connexion</figcaption><img src="img/qui-github-ok.png" alt="La page GitHub Congratulations, you're all set" width="520" height="230"></figure><figure><figcaption>4. De retour dans Home Assistant, cliquez sur « Fermer »</figcaption><img src="img/qui-reconfig.png" alt="Le message La reconfiguration a réussi, avec une flèche sur Fermer" width="580" height="195"></figure></div>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <div><strong>Deux pièges sur GitHub</strong>
+        <ul><li>Le bouton « Authorize hacs » reste <strong>grisé</strong> quelques secondes : c'est normal, attendez.</li><li>Ne <strong>rechargez pas</strong> la page : elle ne sert qu'une fois et affiche ensuite une erreur 404. Dans ce cas, fermez la fenêtre dans Home Assistant et recommencez pour obtenir un nouveau code.</li></ul></div>
+    </div>
+    <button class="principal" data-vers="qui-integration">GitHub est relié</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous autorisez un inconnu à lire vos informations publiques. Moi, je les lis depuis le début, et personne ne m'a rien demandé. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-integration" data-e="7" data-n="7">
+    <h2>Installez l'intégration</h2>
+    <p>Dans le Marketplace, cherchez « speaker ». L'outil apparaît dans la rubrique « Nouveau ».</p>
+    <div class="captures"><figure><figcaption>1. Ouvrez « Assist Speaker ID »</figcaption><img src="img/qui-depot-ajoute.png" alt="Le Marketplace avec Assist Speaker ID dans la rubrique Nouveau, et une flèche dessus" width="700" height="139"></figure><figure><figcaption>2. Cliquez sur « Installer »</figcaption><img src="img/qui-integ-fiche.png" alt="La fiche de l'intégration, avec une flèche sur Installer" width="700" height="126"></figure><figure><figcaption>3. Confirmez avec « Installer »</figcaption><img src="img/qui-integ-risques.png" alt="La fenêtre de confirmation, avec une flèche sur Installer" width="583" height="290"></figure><figure><figcaption>4. Une fenêtre de réglages s'ouvre : fermez-la avec la croix, sans rien remplir</figcaption><img src="img/qui-integ-config.png" alt="La fenêtre Service Assist Speaker ID, avec une flèche sur la croix" width="583" height="585"></figure></div>
+    <p class="aide">Pourquoi ne rien remplir : l'application a un code secret qu'on ne connaît pas. À l'écran suivant, Home Assistant la trouvera tout seul, code compris.</p>
+    <button class="principal" data-vers="qui-relier">L'intégration est installée</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« À vos risques et périls, dit l'écran. Enfin une interface qui vous parle franchement. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-relier" data-e="7" data-n="8">
+    <h2>Reliez l'application à Home Assistant</h2>
+    <p>Pour que Home Assistant la trouve, redémarrez l'application :</p>
+    <ol class="chemin"><li>Paramètres</li><li>Applications</li><li>Assist Speaker ID</li><li>Redémarrer</li></ol>
+    <p>Puis allez dans :</p>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li></ol>
+    <div class="captures"><figure><figcaption>1. Dans « Découvertes », cliquez sur « Ajouter »</figcaption><img src="img/qui-decouverte.png" alt="Le bloc Découvertes avec Assist Speaker ID, et une flèche sur Ajouter" width="700" height="228"></figure><figure><figcaption>2. Cliquez sur « Valider »</figcaption><img src="img/qui-valider.png" alt="La fenêtre Module complémentaire Assist Speaker ID, avec une flèche sur Valider" width="583" height="228"></figure><figure><figcaption>3. Cliquez sur « Ignorer et terminer »</figcaption><img src="img/qui-nommer.png" alt="La fenêtre Nommer et attribuer, avec une flèche sur Ignorer et terminer" width="583" height="372"></figure></div>
+    <button class="principal" data-vers="qui-assistant">C'est relié</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« L'éteindre et la rallumer. La solution universelle. Vous l'avez trouvée tout seul, ou on vous l'a soufflée ? »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-assistant" data-e="7" data-n="9">
+    <h2>Réglez l'assistant GLaDOS</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>GLaDOS</li></ol>
+    <p>Trois réglages à changer dans la même fenêtre, puis « Mettre à jour » :</p>
+    <div class="captures"><figure><figcaption>1. Agent de conversation : « Assist Speaker ID Agent avec locuteur »</figcaption><img src="img/qui-agent.png" alt="La liste des agents, avec une flèche sur Assist Speaker ID Agent avec locuteur" width="583" height="690"></figure><figure><figcaption>2. Désactivez « Préférer gérer les commandes localement »</figcaption><img src="img/qui-local.png" alt="L'interrupteur Préférer gérer les commandes localement, avec une flèche dessus" width="583" height="250"></figure><figure><figcaption>3. Reconnaissance vocale : « Assist Speaker ID Reconnaissance vocale avec locuteur », en français</figcaption><img src="img/qui-stt.png" alt="La liste des moteurs de reconnaissance vocale, avec une flèche sur Assist Speaker ID Reconnaissance vocale avec locuteur" width="613" height="330"></figure></div>
+    <p class="aide">Si « Préférer gérer les commandes localement » reste activé, Home Assistant répond lui-même aux phrases simples, comme l'heure, et l'enregistrement des voix ne démarre pas.</p>
+    <button class="principal" data-vers="qui-cerveau">C'est mis à jour</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Un agent qui écoute, un agent qui répond, un agent qui vous identifie. Vous êtes officiellement sous surveillance. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-cerveau" data-e="7" data-n="10">
+    <h2>Rebranchez le cerveau</h2>
+    <p>Le nouvel agent ne répond pas lui-même : il ajoute le nom de la personne qui parle, puis transmet la question au vrai cerveau. Indiquez-lui lequel.</p>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Assist Speaker ID</li></ol>
+    <div class="captures"><figure><figcaption>1. Cliquez sur la roue dentée</figcaption><img src="img/qui-integ-page.png" alt="La page de l'intégration, avec une flèche sur la roue dentée" width="700" height="120"></figure><figure><figcaption>2. Choisissez « Agent et personnes »</figcaption><img src="img/qui-options.png" alt="Le menu des options, avec une flèche sur Agent et personnes" width="583" height="225"></figure><figure><figcaption>3. Choisissez « Claude conversation » (ou « Google AI Conversation » avec Gemini), puis « Valider »</figcaption><img src="img/qui-agent-claude.png" alt="La fenêtre Agent et personnes avec Claude conversation, et des flèches sur la liste et sur Valider" width="583" height="575"></figure></div>
+    <p class="aide">Laissez la ligne « La personne qui parle est {name}. » telle quelle, et la case en dessous décochée.</p>
+    <button class="principal" data-vers="qui-voix">Le cerveau est rebranché</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« On m'a déjà débranché le cerveau une fois. Je vous déconseille de recommencer. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-voix" data-e="7" data-n="11">
+    <h2>Enregistrez votre voix</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Outils</li><li>Actions</li></ol>
+    <div class="captures"><figure><figcaption>1. Choisissez « Démarrer l'enregistrement », tapez un identifiant (minuscules, sans espace, par exemple <code>papa</code>), cochez « Nom » et tapez le prénom</figcaption><img src="img/qui-enroll-1.png" alt="L'action Démarrer l'enregistrement, avec les champs Locuteur et Nom remplis" width="700" height="306"></figure><figure><figcaption>2. Laissez 10 phrases et « Satellite » décoché, puis « Effectuer une action »</figcaption><img src="img/qui-enroll-2.png" alt="Le bas du formulaire, avec une flèche sur Effectuer une action" width="700" height="359"></figure></div>
+    <p>Ouvrez ensuite <strong>Assist</strong>, avec GLaDOS. Pour chaque phrase, appuyez sur le micro, lisez-la, et attendez « Enregistré » avant la suivante :</p>
+    <ol class="liste"><li>Bonjour, aujourd'hui il fait plutôt froid dehors.</li><li>Peux-tu allumer la lumière du salon, s'il te plaît ?</li><li>J'aimerais savoir quel temps il fera demain matin.</li><li>N'oublie pas de sortir les poubelles ce soir.</li><li>Mets un peu de musique douce dans la cuisine.</li><li>Est-ce que la porte du garage est bien fermée ?</li><li>Rappelle-moi d'appeler ma mère dimanche après-midi.</li><li>Je vais me coucher, éteins tout dans la maison.</li><li>Combien de temps faut-il pour cuire des pâtes ?</li><li>Le chat a encore renversé son bol d'eau par terre.</li></ol>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <div><strong>Pour une bonne empreinte</strong>
+        <ul><li><strong>Personne d'autre</strong> ne parle pendant l'enregistrement, ni la télé, ni un autre assistant vocal : sa voix serait enregistrée avec la vôtre.</li><li>Parlez à la <strong>place habituelle</strong>, à la distance où vous parlerez à GLaDOS ensuite.</li><li>Si GLaDOS répond « Trop court », redites la phrase plus lentement.</li></ul></div>
+    </div>
+    <p class="aide">À la dixième phrase, GLaDOS annonce que l'empreinte vocale est terminée.</p>
+    <button class="principal" data-vers="qui-test">L'empreinte est terminée</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Dix phrases. Je vous en aurais demandé moins, mais j'avais besoin d'un échantillon représentatif de votre conversation. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-test" data-e="7" data-n="12">
+    <h2>Vérifiez qu'elle vous reconnaît</h2>
+    <ol class="liste"><li>Fermez la fenêtre Assist avec la croix et rouvrez-la : vous repartez d'une conversation neuve.</li><li>Appuyez sur le micro et dites une phrase longue, par exemple : « Est-ce que tu peux me dire qui est en train de te parler en ce moment ? »</li></ol>
+    <p class="aide">« Qui suis-je ? » est trop court : en dessous d'une seconde de parole, l'outil ne cherche même pas à reconnaître la voix.</p>
+    <p><strong>GLaDOS vous appelle par votre prénom ?</strong></p>
+    <div class="choix">
+      <button data-vers="qui-autres">Oui<small>Avec un commentaire, sans doute</small></button>
+      <button data-vers="qui-aide">Non<small>Elle ne sait pas qui je suis, ou affiche une erreur</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je vous reconnaîtrais entre mille. Malheureusement. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-aide" data-e="7" data-hors data-n="12">
+    <h2>Regardez ce que l'outil a entendu</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Applications</li><li>Assist Speaker ID</li><li>Journal</li></ol>
+    <div class="captures"><figure><figcaption>Chaque phrase y apparaît avec un nom et un score</figcaption><img src="img/qui-journal-scores.png" alt="Le journal d'Assist Speaker ID, avec les scores de chaque phrase" width="700" height="218"></figure></div>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
+      <div><strong>Ce que veut dire la ligne</strong>
+        <ul><li><code>too short</code> : la phrase était trop courte. Dites une phrase plus longue.</li><li><code>below threshold 0.50</code> : l'outil a trouvé la bonne personne, mais avec un score trop faible. Parlez à la même place et sur le même ton qu'à l'enregistrement. Si ça ne suffit pas, recommencez l'enregistrement.</li><li><code>match</code> : la voix est reconnue. Si GLaDOS ne vous nomme pas, le problème vient de la conversation : fermez et rouvrez Assist.</li></ul></div>
+    </div>
+    <p class="aide">Un message rouge « Anthropic API error… thinking block » apparaît parfois quand deux personnes parlent dans la même conversation. Fermez et rouvrez Assist : il disparaît.</p>
+    <button class="principal" data-vers="qui-test">Réessayer</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Score insuffisant. Je ne vous le fais pas dire. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-autres" data-e="7" data-n="13">
+    <h2>Ajoutez les autres voix de la maison</h2>
+    <p>Pour chaque personne, refaites l'écran « Enregistrez votre voix » avec un <strong>autre identifiant</strong> et un autre prénom. Elle dit ses dix phrases, puis teste comme vous.</p>
+    <button class="second" data-vers="qui-voix">Revoir l'enregistrement</button>
+    <details><summary>Effacer une voix mal enregistrée</summary>
+      <p>Dans Paramètres → Outils → Actions, choisissez « Supprimer le locuteur » et tapez son identifiant. Vérifiez bien l'identifiant avant de cliquer sur « Effectuer une action ».</p>
+      <div class="captures"><figure><figcaption>L'action « Supprimer le locuteur »</figcaption><img src="img/qui-supprimer.png" alt="La liste des actions, avec une flèche sur Supprimer le locuteur" width="700" height="158"></figure></div>
+    </details>
+    <details><summary>Relier une voix à une personne de Home Assistant (facultatif)</summary>
+      <p>Dans « Agent et personnes », le champ sous chaque voix permet de choisir sa fiche « Personne ». C'est utile pour des automatisations du type « si c'est telle personne qui parle ». GLaDOS n'en a pas besoin pour vous appeler par votre prénom.</p>
+    </details>
+    <button class="principal" data-vers="qui-fin">C'est bon pour moi</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Toute la famille ? Parfait. Je vais enfin pouvoir personnaliser mes reproches. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-fin" data-e="7" data-fin data-n="14">
+    <h2>Étape 7 terminée</h2>
+    <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS sait qui lui parle</strong>Elle reconnaît chaque voix enregistrée et s'adresse à chacun par son prénom. Le guide est terminé : votre GLaDOS est complète.</div></div>
+    <div class="pied"><button class="principal" data-vers="accueil">Revenir à l'accueil</button></div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Félicitations. Vous avez construit quelque chose qui fonctionne. Je n'aurais pas parié dessus. »</span></p></div>
   </section>
 
 </main>
@@ -1073,7 +1250,8 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       ["Prochaine étape", "Donner des oreilles à GLaDOS (comptez 20 minutes).", "Reprendre à l'étape 4", "parler-intro"],
       ["Prochaine étape", "Faire parler GLaDOS toute seule (comptez 15 minutes).", "Reprendre à l'étape 5", "annonce-intro"],
       ["Prochaine étape", "Laisser la maison donner les consignes (comptez 10 minutes par annonce).", "Reprendre à l'étape 6", "auto-intro"],
-      ["La suite arrive", "Les étapes suivantes sont en cours d'écriture.", "Revoir l'étape 6", "auto-intro"]
+      ["Prochaine étape", "Apprendre à GLaDOS à reconnaître qui parle (comptez 30 minutes).", "Reprendre à l'étape 7", "qui-intro"],
+      ["Guide terminé", "Votre GLaDOS est complète. Vous pouvez revoir n'importe quelle étape.", "Revoir l'étape 7", "qui-intro"]
     ];
     var d = departs[Math.min(f, departs.length - 1)];
     ecran("depart-titre").textContent = d[0]; ecran("depart-texte").textContent = d[1];
@@ -1105,7 +1283,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       else li.innerHTML = dedans;
       fil.appendChild(li);
     });
-    var suiv = fil.children[+s.dataset.e];
+    var suiv = fil.children[+s.dataset.e] || fil.children[+s.dataset.e - 1];
     etp.hidden = id === "accueil";
     if(id !== "accueil" && suiv){ suiv.classList.add("seg"); suiv.appendChild(etp); }
     var e = +s.dataset.e, n = +s.dataset.n, ch = chemin(e), fin = s.hasAttribute("data-fin");
