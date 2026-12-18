@@ -729,6 +729,10 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       <label for="f-enceinte">Identifiant de l'enceinte</label>
       <input id="f-enceinte" type="text" placeholder="media_player.salon" autocomplete="off" autocapitalize="off" spellcheck="false">
       <p class="erreur" id="e-enceinte" hidden></p>
+      <label for="f-ia">Identifiant de la tâche d'IA</label>
+      <input id="f-ia" type="text" value="ai_task.claude_ai_task" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="erreur" id="e-ia" hidden></p>
+      <p class="aide">C'est ce qui rédige l'annonce. Avec Gemini, c'est souvent <code>ai_task.google_ai_task</code>. Pour vérifier : Paramètres, Appareils et services, Entités, puis cherchez « ai_task ».</p>
       <label for="f-tel">Téléphone à prévenir <small>(facultatif)</small></label>
       <input id="f-tel" type="text" placeholder="notify.mobile_app_iphone" autocomplete="off" autocapitalize="off" spellcheck="false">
       <p class="erreur" id="e-tel" hidden></p>
@@ -955,6 +959,8 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     var enc = v("f-enceinte"), tel = v("f-tel"), ok = true;
     ok = err("e-enceinte", /^media_player\.[a-z0-9_]+$/.test(enc) ? "" : "Écrivez l'identifiant complet, par exemple media_player.salon") && ok;
     ok = err("e-tel", !tel || /^notify\.[a-z0-9_]+$/.test(tel) ? "" : "Écrivez le nom complet, par exemple notify.mobile_app_iphone, ou laissez vide") && ok;
+    var ia = v("f-ia");
+    ok = err("e-ia", /^ai_task\.[a-z0-9_]+$/.test(ia) ? "" : "Écrivez l'identifiant complet, par exemple ai_task.claude_ai_task") && ok;
     if(!ok) return false;
     var sem = v("f-sem") || "07:30", sam = v("f-sam") || "08:15", dim = v("f-dim") || "09:00", fin = v("f-fin") || "20:00";
     var L = [];
@@ -970,7 +976,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     L.push("  urgent:", "    name: Urgent", "    description: Annonce à toute heure, et plus fort", "    required: false",
       "    default: false", "    selector:", "      boolean: {}", "sequence:", "  - variables:",
       "      enceinte: " + enc, "      est_urgent: \"{{ urgent | default(false) | bool }}\"",
-      "  - action: ai_task.generate_data", "    data:", "      entity_id: ai_task.claude_ai_task", "      task_name: Annonce GLaDOS",
+      "  - action: ai_task.generate_data", "    data:", "      entity_id: " + ia, "      task_name: Annonce GLaDOS",
       "      instructions: >-",
       "        Tu es GLaDOS, l'IA sarcastique et pince-sans-rire de la maison. Rédige",
       "        une annonce vocale en français, drôle et taquine mais jamais méchante.",
