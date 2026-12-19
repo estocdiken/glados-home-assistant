@@ -69,7 +69,9 @@ main{width:100%;max-width:640px}
 .plan li:last-child{padding-bottom:0}
 .plan .duree svg{color:var(--doux)}
 .plan li{display:flex;align-items:baseline;max-width:330px}
-.plan .dur{margin-left:auto;padding-left:12px;display:inline-flex;gap:4px;align-items:center;font-size:13px;font-weight:400;color:var(--doux);white-space:nowrap}
+.plan .dur{margin-left:auto;padding-left:12px;width:96px;box-sizing:border-box;flex:none;display:inline-flex;gap:4px;align-items:center;font-size:13px;font-weight:400;color:var(--doux);white-space:nowrap}
+.plan .dur svg{flex:none}
+.plan li button{min-width:0;text-align:left}
 .plan li::before{content:"";position:absolute;left:3px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--panneau);border:2px solid var(--trait);box-sizing:border-box;z-index:1}
 .plan li::after{content:"";position:absolute;left:8.5px;top:12px;bottom:-6px;width:2px;background:var(--trait)}
 .plan li:last-child::after{display:none}
