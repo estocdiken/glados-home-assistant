@@ -31,3 +31,5 @@ Projet personnel, sans lien avec Valve. GLaDOS et Portal sont des marques de Val
 ## Licence
 
 Ce guide est sous licence [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.fr) : vous pouvez le partager et l'adapter en citant l'auteur, mais pas pour un usage commercial. Détails dans le fichier [LICENSE](LICENSE).
+
+Le programme « qui parle » (dossier [qui-parle](qui-parle)), utilisé par l'option « seconde machine » de l'étape 7, est sous licence [MIT](LICENSE-CODE).

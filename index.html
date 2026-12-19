@@ -922,7 +922,22 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
 
   <section class="ecran" id="qui-intro" data-e="7" data-n="1">
     <h2>Apprenez à GLaDOS à reconnaître qui parle</h2>
-    <p>Pour l'instant, GLaDOS répond à tout le monde de la même façon. Ici, vous lui apprenez vos voix : elle saura qui lui parle et pourra s'adresser à chacun par son nom.</p>
+    <p>Pour l'instant, GLaDOS répond à tout le monde de la même façon. Ici, vous lui apprenez vos voix : elle saura qui lui parle.</p>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
+      <div><strong>Deux méthodes possibles</strong>
+        <ul><li><strong>Sur Home Assistant</strong>, avec l'outil Assist Speaker ID : tout s'installe dans Home Assistant, et GLaDOS appelle chacun par son prénom.</li><li><strong>Sur une seconde machine</strong>, avec le programme « qui parle » : il faut une autre machine toujours allumée, comme un Raspberry Pi, mais GLaDOS change de personnalité selon la personne.</li></ul></div>
+    </div>
+    <p><strong>Laquelle voulez-vous ?</strong></p>
+    <div class="choix">
+      <button data-vers="qui-prereq">Sur Home Assistant (recommandé)<small>Rien d'autre à installer</small></button>
+      <button data-vers="qp-intro">Sur une seconde machine<small>Une personnalité par personne</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Apprendre à distinguer vos voix. Je n'en voyais pas l'intérêt, vous dites tous les mêmes bêtises. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-prereq" data-e="7" data-n="2">
+    <h2>Avant de commencer</h2>
     <div class="encart">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
       <div><strong>Ce qu'il vous faut</strong>
@@ -937,10 +952,10 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       <button data-vers="qui-depot">C'est parti<small>Whisper est installé</small></button>
       <button data-vers="whisper-install">Installer Whisper d'abord<small>J'avais choisi ElevenLabs</small></button>
     </div>
-    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Apprendre à distinguer vos voix. Je n'en voyais pas l'intérêt, vous dites tous les mêmes bêtises. »</span></p></div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Un compte de plus, un outil de plus. Votre vie numérique est un empilement admirable. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-depot" data-e="7" data-n="2">
+  <section class="ecran" id="qui-depot" data-e="7" data-n="3">
     <h2>Ajoutez le dépôt de l'outil</h2>
     <ol class="chemin"><li>Paramètres</li><li>Applications</li><li>Installer une application</li></ol>
     <div class="bloc"><pre><code id="cmd-depot">https://github.com/witold-gren/home-assistant-assist-speaker-id</code></pre><button data-copie="cmd-depot">Copier l'adresse</button></div>
@@ -949,7 +964,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous copiez une adresse et vous la collez. Je vais noter « autonome » dans votre dossier. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-appli" data-e="7" data-n="3">
+  <section class="ecran" id="qui-appli" data-e="7" data-n="4">
     <h2>Installez l'application</h2>
     <p>Revenez au magasin d'applications avec la flèche en haut à gauche.</p>
     <div class="captures"><figure><figcaption>1. Cherchez « speaker » et ouvrez « Assist Speaker ID »</figcaption><img src="img/qui-recherche.png" alt="La recherche speaker dans le magasin, avec une flèche sur Assist Speaker ID" width="700" height="230"></figure><figure><figcaption>2. Cliquez sur « Installer » et attendez quelques minutes</figcaption><img src="img/qui-fiche.png" alt="La fiche d'Assist Speaker ID, avec une flèche sur Installer" width="700" height="196"></figure></div>
@@ -961,7 +976,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Pendant l'installation, profitez-en pour réfléchir à ce que vous allez me dire. Ça nous fera gagner du temps. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-demarrer" data-e="7" data-n="4">
+  <section class="ecran" id="qui-demarrer" data-e="7" data-n="5">
     <h2>Démarrez l'application</h2>
     <p>Ouvrez d'abord l'onglet <strong>Configuration</strong>, sans rien changer : les réglages par défaut conviennent.</p>
     <div class="captures"><figure><figcaption>1. Le serveur <code>tcp://core-whisper:10300</code> est le Whisper installé à l'étape 4</figcaption><img src="img/qui-config.png" alt="L'onglet Configuration, avec le serveur tcp://core-whisper:10300" width="700" height="240"></figure><figure><figcaption>2. Revenez sur l'onglet « Info » et cliquez sur « Démarrer »</figcaption><img src="img/qui-demarrer.png" alt="Les contrôles de l'application, avec une flèche sur Démarrer" width="506" height="385"></figure><figure><figcaption>3. Après une trentaine de secondes, l'onglet « Journal » doit indiquer « Announced to Home Assistant »</figcaption><img src="img/qui-journal.png" alt="Le journal de l'application, avec la ligne Announced to Home Assistant" width="700" height="95"></figure></div>
@@ -970,7 +985,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Elle s'est annoncée poliment. Prenez exemple. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-lien" data-e="7" data-n="5">
+  <section class="ecran" id="qui-lien" data-e="7" data-n="6">
     <h2>Ajoutez l'intégration dans le Marketplace</h2>
     <p>L'application tourne, mais Home Assistant a aussi besoin de son <strong>intégration</strong>, qui s'ajoute par le Marketplace.</p>
     <ol class="chemin"><li>Paramètres</li><li>Marketplace</li></ol>
@@ -980,7 +995,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Un Marketplace. Comme un marché, mais sans personne pour vous rendre la monnaie. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-github" data-e="7" data-n="6">
+  <section class="ecran" id="qui-github" data-e="7" data-n="7">
     <h2>Reliez votre compte GitHub</h2>
     <p>Cette autorisation ne donne qu'un accès en <strong>lecture</strong> aux informations publiques. Vous pouvez la retirer quand vous voulez dans les réglages de GitHub.</p>
     <div class="captures"><figure><figcaption>1. Ouvrez le lien affiché et tapez le code que montre Home Assistant</figcaption><img src="img/qui-code.png" alt="La fenêtre Connect GitHub avec le lien github.com/login/device" width="600" height="290"></figure><figure><figcaption>2. Sur GitHub, cliquez sur « Authorize hacs »</figcaption><img src="img/qui-authorize.png" alt="La page d'autorisation de GitHub, avec une flèche sur Authorize hacs" width="496" height="160"></figure><figure><figcaption>3. GitHub confirme la connexion</figcaption><img src="img/qui-github-ok.png" alt="La page GitHub Congratulations, you're all set" width="520" height="230"></figure><figure><figcaption>4. De retour dans Home Assistant, cliquez sur « Fermer »</figcaption><img src="img/qui-reconfig.png" alt="Le message La reconfiguration a réussi, avec une flèche sur Fermer" width="580" height="195"></figure></div>
@@ -993,7 +1008,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous autorisez un inconnu à lire vos informations publiques. Moi, je les lis depuis le début, et personne ne m'a rien demandé. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-integration" data-e="7" data-n="7">
+  <section class="ecran" id="qui-integration" data-e="7" data-n="8">
     <h2>Installez l'intégration</h2>
     <p>Dans le Marketplace, cherchez « speaker ». L'outil apparaît dans la rubrique « Nouveau ».</p>
     <div class="captures"><figure><figcaption>1. Ouvrez « Assist Speaker ID »</figcaption><img src="img/qui-depot-ajoute.png" alt="Le Marketplace avec Assist Speaker ID dans la rubrique Nouveau, et une flèche dessus" width="700" height="139"></figure><figure><figcaption>2. Cliquez sur « Installer »</figcaption><img src="img/qui-integ-fiche.png" alt="La fiche de l'intégration, avec une flèche sur Installer" width="700" height="126"></figure><figure><figcaption>3. Confirmez avec « Installer »</figcaption><img src="img/qui-integ-risques.png" alt="La fenêtre de confirmation, avec une flèche sur Installer" width="583" height="290"></figure><figure><figcaption>4. Une fenêtre de réglages s'ouvre : fermez-la avec la croix, sans rien remplir</figcaption><img src="img/qui-integ-config.png" alt="La fenêtre Service Assist Speaker ID, avec une flèche sur la croix" width="583" height="585"></figure></div>
@@ -1002,7 +1017,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« À vos risques et périls, dit l'écran. Enfin une interface qui vous parle franchement. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-relier" data-e="7" data-n="8">
+  <section class="ecran" id="qui-relier" data-e="7" data-n="9">
     <h2>Reliez l'application à Home Assistant</h2>
     <p>Pour que Home Assistant la trouve, redémarrez l'application :</p>
     <ol class="chemin"><li>Paramètres</li><li>Applications</li><li>Assist Speaker ID</li><li>Redémarrer</li></ol>
@@ -1013,7 +1028,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« L'éteindre et la rallumer. La solution universelle. Vous l'avez trouvée tout seul, ou on vous l'a soufflée ? »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-assistant" data-e="7" data-n="9">
+  <section class="ecran" id="qui-assistant" data-e="7" data-n="10">
     <h2>Réglez l'assistant GLaDOS</h2>
     <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>GLaDOS</li></ol>
     <p>Trois réglages à changer dans la même fenêtre, puis « Mettre à jour » :</p>
@@ -1023,7 +1038,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Un agent qui écoute, un agent qui répond, un agent qui vous identifie. Vous êtes officiellement sous surveillance. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-cerveau" data-e="7" data-n="10">
+  <section class="ecran" id="qui-cerveau" data-e="7" data-n="11">
     <h2>Rebranchez le cerveau</h2>
     <p>Le nouvel agent ne répond pas lui-même : il ajoute le nom de la personne qui parle, puis transmet la question au vrai cerveau. Indiquez-lui lequel.</p>
     <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Assist Speaker ID</li></ol>
@@ -1033,7 +1048,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« On m'a déjà débranché le cerveau une fois. Je vous déconseille de recommencer. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-voix" data-e="7" data-n="11">
+  <section class="ecran" id="qui-voix" data-e="7" data-n="12">
     <h2>Enregistrez votre voix</h2>
     <ol class="chemin"><li>Paramètres</li><li>Outils</li><li>Actions</li></ol>
     <div class="captures"><figure><figcaption>1. Choisissez « Démarrer l'enregistrement », tapez un identifiant (minuscules, sans espace, par exemple <code>papa</code>), cochez « Nom » et tapez le prénom</figcaption><img src="img/qui-enroll-1.png" alt="L'action Démarrer l'enregistrement, avec les champs Locuteur et Nom remplis" width="700" height="306"></figure><figure><figcaption>2. Laissez 10 phrases et « Satellite » décoché, puis « Effectuer une action »</figcaption><img src="img/qui-enroll-2.png" alt="Le bas du formulaire, avec une flèche sur Effectuer une action" width="700" height="359"></figure></div>
@@ -1049,7 +1064,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Dix phrases. Je vous en aurais demandé moins, mais j'avais besoin d'un échantillon représentatif de votre conversation. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-test" data-e="7" data-n="12">
+  <section class="ecran" id="qui-test" data-e="7" data-n="13">
     <h2>Vérifiez qu'elle vous reconnaît</h2>
     <ol class="liste"><li>Fermez la fenêtre Assist avec la croix et rouvrez-la : vous repartez d'une conversation neuve.</li><li>Appuyez sur le micro et dites une phrase longue, par exemple : « Est-ce que tu peux me dire qui est en train de te parler en ce moment ? »</li></ol>
     <p class="aide">« Qui suis-je ? » est trop court : en dessous d'une seconde de parole, l'outil ne cherche même pas à reconnaître la voix.</p>
@@ -1061,7 +1076,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je vous reconnaîtrais entre mille. Malheureusement. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-aide" data-e="7" data-hors data-n="12">
+  <section class="ecran" id="qui-aide" data-e="7" data-hors data-n="13">
     <h2>Regardez ce que l'outil a entendu</h2>
     <ol class="chemin"><li>Paramètres</li><li>Applications</li><li>Assist Speaker ID</li><li>Journal</li></ol>
     <div class="captures"><figure><figcaption>Chaque phrase y apparaît avec un nom et un score</figcaption><img src="img/qui-journal-scores.png" alt="Le journal d'Assist Speaker ID, avec les scores de chaque phrase" width="700" height="218"></figure></div>
@@ -1075,7 +1090,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Score insuffisant. Je ne vous le fais pas dire. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-autres" data-e="7" data-n="13">
+  <section class="ecran" id="qui-autres" data-e="7" data-n="14">
     <h2>Ajoutez les autres voix de la maison</h2>
     <p>Pour chaque personne, refaites l'écran « Enregistrez votre voix » avec un <strong>autre identifiant</strong> et un autre prénom. Elle dit ses dix phrases, puis teste comme vous.</p>
     <button class="second" data-vers="qui-voix">Revoir l'enregistrement</button>
@@ -1090,7 +1105,183 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Toute la famille ? Parfait. Je vais enfin pouvoir personnaliser mes reproches. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qui-fin" data-e="7" data-fin data-n="14">
+  <section class="ecran" id="qp-intro" data-e="7" data-hors data-n="2">
+    <h2>La méthode « qui parle », sur une seconde machine</h2>
+    <p>Un petit programme tourne sur une autre machine, toujours allumée. Il reçoit votre voix, reconnaît qui parle, transforme la phrase en texte, puis indique à Home Assistant qui parle. GLaDOS prend alors la personnalité prévue pour cette personne.</p>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
+      <div><strong>Ce qu'il vous faut</strong>
+        <ul><li>Une <strong>seconde machine sous Linux</strong>, allumée en permanence, sur le même réseau : un Raspberry Pi 5 ou un vieux PC conviennent.</li><li>Savoir ouvrir un <strong>terminal</strong> sur cette machine (directement ou en SSH) et y copier des commandes.</li><li>Environ 45 minutes, et un endroit calme pour parler à voix haute.</li></ul></div>
+    </div>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <div><strong>À savoir</strong>
+        <ul><li>Ce programme a été écrit pour ce guide et testé chez l'auteur. Il n'est pas maintenu par Home Assistant.</li><li>Les voix restent chez vous. Seule la transcription peut partir chez ElevenLabs, et seulement si vous lui donnez une clé.</li></ul></div>
+    </div>
+    <button class="principal" data-vers="qp-prenoms">C'est parti</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une deuxième machine rien que pour vous écouter. Je ne savais pas que vous aviez autant de choses à dire. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-prenoms" data-e="7" data-hors data-n="3">
+    <h2>Qui vit à la maison ?</h2>
+    <p>Ces réponses servent à préparer vos réglages et la consigne de GLaDOS. Elles restent dans votre navigateur.</p>
+    <div class="champs">
+      <label for="qp-p">Prénoms, séparés par des virgules</label>
+      <input id="qp-p" type="text" placeholder="Papa, Maman, Enfant" autocomplete="off">
+      <p class="aide">Le premier prénom est la personne par défaut : GLaDOS le choisit quand elle hésite. Sans espace ni apostrophe dans un prénom.</p>
+      <p class="erreur" id="qpe-p" hidden></p>
+      <label for="qp-ha">Adresse de votre Home Assistant</label>
+      <input id="qp-ha" type="text" placeholder="http://192.168.1.50:8123" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="aide">Celle que vous tapez dans le navigateur, avec <code>:8123</code>. Pas l'adresse en <code>homeassistant.local</code>.</p>
+      <p class="erreur" id="qpe-ha" hidden></p>
+    </div>
+    <button class="principal" data-qp="gen" data-vers="qp-liste">Préparer mes réglages</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Le premier de la liste aura droit à ma personnalité complète. Choisissez bien votre victime. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-liste" data-e="7" data-hors data-n="4">
+    <h2>Créez la liste « Qui parle »</h2>
+    <p>Le programme y écrit le prénom de la personne qui vient de parler.</p>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Entrées</li><li>Créer une entrée</li><li>Liste déroulante</li></ol>
+    <p>Nom : <strong>Qui parle</strong>. Options, dans cet ordre, en respectant les majuscules :</p>
+    <ol class="liste" id="qp-options"></ol>
+    <div class="captures"><figure><figcaption>Ajoutez chaque prénom avec « Ajouter », puis cliquez sur « Créer »</figcaption><img src="img/qp-liste.png" alt="Le formulaire Créer une liste déroulante, nommé Qui parle, avec trois options et une flèche sur Créer" width="629" height="693"></figure></div>
+    <p class="aide">Le nom « Qui parle » donne l'identifiant <code>input_select.qui_parle</code>, que le programme attend.</p>
+    <button class="principal" data-vers="qp-jeton">La liste est créée</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une liste de suspects. Enfin une entrée utile dans cette maison. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-jeton" data-e="7" data-hors data-n="5">
+    <h2>Créez un jeton d'accès</h2>
+    <p>Le jeton permet au programme de modifier la liste « Qui parle ». Cliquez sur votre nom, en bas à gauche, puis sur l'onglet <strong>Sécurité</strong>.</p>
+    <div class="captures"><figure><figcaption>1. Tout en bas, dans « Jetons d'accès longue durée », cliquez sur « Créer un jeton »</figcaption><img src="img/qp-jetons.png" alt="La rubrique Jetons d'accès longue durée, avec une flèche sur Créer un jeton" width="700" height="260"></figure><figure><figcaption>2. Donnez-lui un nom, par exemple « qui-parle », puis « Créer un jeton »</figcaption><img src="img/qp-jeton-nom.png" alt="La fenêtre Créer un jeton avec un nom, et une flèche sur Créer un jeton" width="602" height="270"></figure><figure><figcaption>3. Le jeton apparaît dans la liste</figcaption><img src="img/qp-jetons-liste.png" alt="La liste des jetons avec le nouveau jeton" width="700" height="284"></figure></div>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <div><strong>Le jeton est une clé de votre maison</strong>
+        <ul><li>Il ne s'affiche <strong>qu'une fois</strong> : copiez-le tout de suite dans un fichier texte.</li><li>Ne le montrez à personne et n'en faites pas de capture d'écran.</li><li>En cas de doute, supprimez-le avec la corbeille et créez-en un autre.</li></ul></div>
+    </div>
+    <button class="principal" data-vers="qp-docker">J'ai copié le jeton</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une clé valable dix ans. Je compte bien vous survivre, mais c'est une bonne base. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-docker" data-e="7" data-hors data-n="6">
+    <h2>Installez Docker sur la seconde machine</h2>
+    <p>Ouvrez un terminal <strong>sur la seconde machine</strong> et collez :</p>
+    <div class="bloc"><pre><code id="cmd-qp-docker">sudo apt update &amp;&amp; sudo apt install -y docker.io curl &amp;&amp; sudo systemctl enable --now docker &amp;&amp; sudo docker run --rm hello-world</code></pre><button data-copie="cmd-qp-docker">Copier la commande</button></div>
+    <p class="aide">Donnez le mot de passe de la machine quand il le demande. À la fin, le terminal doit afficher « Hello from Docker! ». Si Docker est déjà installé, la commande le dit simplement.</p>
+    <button class="principal" data-vers="qp-fichiers">J'ai « Hello from Docker! »</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Des conteneurs. Comme des boîtes, mais en plus abstrait. Vous allez adorer ne rien y comprendre. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-fichiers" data-e="7" data-hors data-n="7">
+    <h2>Récupérez le programme et vos réglages</h2>
+    <p>1. Toujours sur la seconde machine, téléchargez le programme :</p>
+    <div class="bloc"><pre><code id="cmd-qp-dl">mkdir -p ~/qui-parle &amp;&amp; cd ~/qui-parle &amp;&amp; curl -fsSLO https://raw.githubusercontent.com/estocdiken/glados-home-assistant/main/qui-parle/qui_parle.py &amp;&amp; curl -fsSLO https://raw.githubusercontent.com/estocdiken/glados-home-assistant/main/qui-parle/Dockerfile &amp;&amp; ls</code></pre><button data-copie="cmd-qp-dl">Copier la commande</button></div>
+    <p class="aide">Le terminal doit afficher <code>Dockerfile</code> et <code>qui_parle.py</code>.</p>
+    <p>2. Créez le fichier de réglages :</p>
+    <div class="bloc"><pre><code id="cmd-qp-nano">nano ~/qui-parle/qui-parle.env</code></pre><button data-copie="cmd-qp-nano">Copier la commande</button></div>
+    <p>3. Collez-y ces réglages avec <strong>Ctrl + Maj + V</strong>, puis remplacez <code>COLLEZ_LE_JETON_ICI</code> par votre jeton :</p>
+    <div class="bloc"><pre style="max-height:230px;overflow:auto"><code id="cmd-qp-env"></code></pre><button data-copie="cmd-qp-env">Copier les réglages</button></div>
+    <p>4. Enregistrez avec <strong>Ctrl + O</strong> puis <strong>Entrée</strong>, et quittez avec <strong>Ctrl + X</strong>.</p>
+    <p class="aide">ElevenLabs est facultatif : laissé vide, c'est Whisper, installé à l'écran suivant, qui transcrit. Sur une petite machine, une clé ElevenLabs rend les réponses plus rapides.</p>
+    <button class="principal" data-vers="qp-lancer">Le fichier est enregistré</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Nano. Un éditeur de texte aussi petit que votre patience. Ctrl + X pour fuir, comme d'habitude. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-lancer" data-e="7" data-hors data-n="8">
+    <h2>Lancez Whisper et « qui parle »</h2>
+    <p>1. Whisper, qui transforme la voix en texte. Le premier lancement télécharge son modèle, comptez une minute :</p>
+    <div class="bloc"><pre><code id="cmd-qp-whisper">sudo docker run -d --name whisper --restart unless-stopped -p 10300:10300 -v whisper-data:/data rhasspy/wyoming-whisper --stt-library sherpa --language fr &amp;&amp; sleep 60 &amp;&amp; sudo docker logs --tail 3 whisper</code></pre><button data-copie="cmd-qp-whisper">Copier la commande</button></div>
+    <p class="aide">La dernière ligne doit être « Ready ».</p>
+    <p>2. Construisez « qui parle », ce qui prend quelques minutes :</p>
+    <div class="bloc"><pre><code id="cmd-qp-build">cd ~/qui-parle &amp;&amp; sudo docker build -t qui-parle . 2&gt;&amp;1 | tail -3</code></pre><button data-copie="cmd-qp-build">Copier la commande</button></div>
+    <p class="aide">La fin doit indiquer « Successfully tagged qui-parle:latest ».</p>
+    <p>3. Lancez-le :</p>
+    <div class="bloc"><pre><code id="cmd-qp-run">sudo docker run -d --name qui-parle --restart unless-stopped --network host --env-file ~/qui-parle/qui-parle.env -v ~/qui-parle/data:/data qui-parle &amp;&amp; sleep 15 &amp;&amp; sudo docker logs qui-parle</code></pre><button data-copie="cmd-qp-run">Copier la commande</button></div>
+    <p class="aide">Le journal doit indiquer « Voix chargees : aucune », c'est normal pour l'instant, puis « pret sur le port 10301 ». Les deux programmes redémarreront tout seuls avec la machine.</p>
+    <button class="principal" data-vers="qp-wyoming">« qui parle » est prêt</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Deux programmes rien que pour comprendre ce que vous marmonnez. Le progrès a un coût. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-wyoming" data-e="7" data-hors data-n="9">
+    <h2>Reliez « qui parle » à Home Assistant</h2>
+    <p>Il vous faut l'adresse de la seconde machine. Dans son terminal, tapez :</p>
+    <div class="bloc"><pre><code id="cmd-qp-ip">hostname -I | cut -d' ' -f1</code></pre><button data-copie="cmd-qp-ip">Copier la commande</button></div>
+    <p>Puis, dans Home Assistant :</p>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Wyoming Protocol</li></ol>
+    <div class="captures"><figure><figcaption>1. Cliquez sur « Ajouter un service »</figcaption><img src="img/qp-wyoming-page.png" alt="La page Wyoming Protocol, avec une flèche sur Ajouter un service" width="700" height="142"></figure><figure><figcaption>2. Hôte : l'adresse trouvée ci-dessus. Port : <code>10301</code>. Puis « Valider »</figcaption><img src="img/qp-wyoming-rempli.png" alt="La fenêtre Wyoming Protocol avec une adresse et le port 10301, et une flèche sur Valider" width="600" height="385"></figure><figure><figcaption>3. Home Assistant confirme : « Configuration créée pour qui-parle »</figcaption><img src="img/qp-wyoming-succes.png" alt="Le message Configuration créée pour qui-parle, avec une flèche sur Terminer" width="590" height="220"></figure></div>
+    <p class="aide">Si Wyoming Protocol n'est pas dans vos intégrations, ajoutez-le avec « Ajouter une intégration », en cherchant « wyoming ».</p>
+    <button class="principal" data-vers="qp-assistant">C'est relié</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Port 10301. Mémorisez-le, je ne le répéterai pas. Enfin si, je le répéterai. Avec mépris. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-assistant" data-e="7" data-hors data-n="10">
+    <h2>Réglez l'assistant GLaDOS</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>GLaDOS</li></ol>
+    <div class="captures"><figure><figcaption>Reconnaissance vocale : « qui-parle », en français, puis « Mettre à jour »</figcaption><img src="img/qp-assistant.png" alt="La fenêtre de l'assistant GLaDOS, avec des flèches sur qui-parle et sur Mettre à jour" width="590" height="698"></figure></div>
+    <p class="aide">L'agent de conversation reste celui de l'étape 3 : Claude conversation, ou Google AI Conversation avec Gemini.</p>
+    <button class="principal" data-vers="qp-consigne">C'est mis à jour</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Désormais, je saurai qui me pose des questions idiotes. Chacun aura son dossier. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-consigne" data-e="7" data-hors data-n="11">
+    <h2>Une personnalité par personne</h2>
+    <p>Cette consigne reprend celle de l'étape 3 et ajoute un caractère par prénom. Le premier prénom garde le sarcasme, les autres ont un ton poli et chaleureux.</p>
+    <div class="bloc"><pre style="max-height:230px;overflow:auto"><code id="cmd-qp-consigne" style="white-space:pre-wrap"></code></pre><button data-copie="cmd-qp-consigne">Copier la consigne</button></div>
+    <p>Collez-la à la place de l'ancienne, au même endroit qu'à l'étape 3 : la roue dentée de « Claude conversation » (ou les réglages de Gemini), champ <strong>Instructions</strong>. Puis <strong>Valider</strong>.</p>
+    <p class="aide">Vous pouvez réécrire le texte de chaque prénom à votre goût, entre deux lignes <code>{% … %}</code>. Gardez ces lignes telles quelles : ce sont elles qui choisissent la personnalité.</p>
+    <button class="principal" data-vers="qp-voix">La consigne est collée</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Être aimable avec certains. Je vais essayer. Personne n'a dit que j'allais réussir. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-voix" data-e="7" data-hors data-n="12">
+    <h2>Enregistrez les voix</h2>
+    <p>« qui parle » garde chaque phrase qu'on dit à GLaDOS. Pour créer l'empreinte d'une personne, on range ses phrases dans son dossier. Faites-le pour chaque personne, l'une après l'autre.</p>
+    <div class="champs">
+      <label for="qp-qui">Personne à enregistrer</label>
+      <select id="qp-qui"></select>
+    </div>
+    <p>1. Videz les anciennes phrases, sur la seconde machine :</p>
+    <div class="bloc"><pre><code id="cmd-qp-vider">sudo rm -f ~/qui-parle/data/enregistrements/*.wav</code></pre><button data-copie="cmd-qp-vider">Copier la commande</button></div>
+    <p>2. La personne ouvre <strong>Assist</strong> et dit au moins <strong>6 phrases différentes</strong> d'au moins 2 secondes, en appuyant sur le micro avant chacune. Par exemple :</p>
+    <ol class="liste"><li>Peux-tu allumer la lumière du salon, s'il te plaît ?</li><li>J'aimerais savoir quel temps il fera demain matin.</li><li>Est-ce que la porte du garage est bien fermée ?</li><li>Mets un peu de musique douce dans la cuisine.</li><li>Combien de temps faut-il pour cuire des pâtes ?</li><li>Je vais me coucher, éteins tout dans la maison.</li></ol>
+    <p>3. Rangez ses phrases dans son dossier :</p>
+    <div class="bloc"><pre><code id="cmd-qp-ranger"></code></pre><button data-copie="cmd-qp-ranger">Copier la commande</button></div>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <div><strong>Une seule voix à la fois</strong>
+        <ul><li>Pendant les 6 phrases, personne d'autre ne parle : ni la télé, ni un autre assistant vocal.</li><li>Parlez à la place habituelle, à la distance où vous parlerez à GLaDOS ensuite.</li><li>Vous pouvez ajouter des phrases plus tard : l'empreinte s'améliore avec le nombre.</li></ul></div>
+    </div>
+    <button class="principal" data-vers="qp-test">Les voix sont rangées</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Six phrases chacun. Je vais enfin pouvoir mettre une voix sur chaque reproche. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-test" data-e="7" data-hors data-n="13">
+    <h2>Vérifiez qu'elle vous reconnaît</h2>
+    <ol class="liste"><li>Fermez la fenêtre Assist et rouvrez-la.</li><li>Appuyez sur le micro et dites une phrase longue, par exemple : « Est-ce que tu peux me dire qui est en train de te parler en ce moment ? »</li><li>Regardez ce que le programme a compris :</li></ol>
+    <div class="bloc"><pre><code id="cmd-qp-logs">sudo docker logs --tail 3 qui-parle</code></pre><button data-copie="cmd-qp-logs">Copier la commande</button></div>
+    <p class="aide">On doit y lire les voix chargées, par exemple « Voix chargees : Papa (6), Maman (6) », puis le prénom trouvé avec son score, par exemple <code>-&gt; Papa {'Papa': 0.64, 'Maman': 0.21}</code>. Le score doit dépasser 0,50.</p>
+    <p><strong>Le bon prénom apparaît, et GLaDOS prend la bonne personnalité ?</strong></p>
+    <div class="choix">
+      <button data-vers="qui-fin">Oui<small>Elle sait à qui elle parle</small></button>
+      <button data-vers="qp-aide">Non<small>Mauvais prénom, erreur, ou rien ne change</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je vous reconnais. Croyez bien que ce n'est pas un compliment. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-aide" data-e="7" data-hors data-n="13">
+    <h2>Ce que dit le journal</h2>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
+      <div><strong>Les cas les plus courants</strong>
+        <ul><li><strong>Le prénom par défaut, avec <code>{}</code></strong> : la phrase faisait moins d'une seconde, ou aucune voix n'est rangée. Parlez plus longtemps, ou revoyez l'écran précédent.</li><li><strong>Le prénom par défaut, avec des scores sous 0,50</strong> : la voix ressemble trop peu à l'empreinte. Ajoutez des phrases dites à la place habituelle.</li><li><strong>« HA_URL ou HA_TOKEN manquant »</strong> ou <strong>« Home Assistant HTTP 401 »</strong> : l'adresse ou le jeton sont faux dans <code>qui-parle.env</code>. Corrigez-les, puis redémarrez avec <code>sudo docker restart qui-parle</code>.</li><li><strong>« HTTP 404 »</strong> : la liste ne s'appelle pas exactement « Qui parle », ou un prénom ne correspond pas à ses options.</li><li><strong>Le bon prénom, mais toujours la même personnalité</strong> : la consigne n'a pas été collée, ou un prénom y est écrit autrement que dans la liste.</li></ul></div>
+    </div>
+    <p class="aide">Si Home Assistant ne trouve pas « qui parle » au moment de l'ajouter, vérifiez l'adresse de la seconde machine, et qu'aucun pare-feu ne bloque le port 10301.</p>
+    <button class="principal" data-vers="qp-test">Réessayer</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Un journal détaillé de vos échecs. J'en garde une copie, pour les soirées. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qui-fin" data-e="7" data-fin data-n="15">
     <h2>Étape 7 terminée</h2>
     <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS sait qui lui parle</strong>Elle reconnaît chaque voix enregistrée et s'adresse à chacun par son prénom. Le guide est terminé : votre GLaDOS est complète.</div></div>
     <div class="pied"><button class="principal" data-vers="accueil">Revenir à l'accueil</button></div>
@@ -1236,7 +1427,61 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     return true;
   }
 
+  var qp = {p: []};
+  function qpRanger(){
+    var n = ecran("qp-qui").value || qp.p[0] || "Papa";
+    ecran("cmd-qp-ranger").textContent = "sudo mkdir -p ~/qui-parle/data/voix/" + n + " && sudo mv ~/qui-parle/data/enregistrements/*.wav ~/qui-parle/data/voix/" + n + "/ && sudo ls ~/qui-parle/data/voix/" + n;
+  }
+  function qp_(b){
+    function err(i, t){ var e = ecran(i); e.textContent = t; e.hidden = !t; return !t; }
+    var brut = ecran("qp-p").value.split(","), pr = [], ok = true;
+    brut.forEach(function(x){ x = x.trim(); if(x && pr.indexOf(x) < 0) pr.push(x); });
+    var bad = pr.filter(function(x){ return !/^[\p{L}\p{N}_-]+$/u.test(x); });
+    ok = err("qpe-p", !pr.length ? "Écrivez au moins un prénom" : (bad.length ? "Sans espace ni apostrophe : " + bad.join(", ") : "")) && ok;
+    var ha = ecran("qp-ha").value.trim().replace(/\/+$/, "");
+    ok = err("qpe-ha", /^https?:\/\/[^\s\/]+$/.test(ha) ? "" : "Écrivez l'adresse complète, par exemple http://192.168.1.50:8123") && ok;
+    if(!ok) return false;
+    qp.p = pr;
+    var ol = ecran("qp-options"); ol.innerHTML = "";
+    pr.forEach(function(x){ var li = document.createElement("li"); li.textContent = x; ol.appendChild(li); });
+    ecran("cmd-qp-env").textContent = [
+      "# --- A REMPLIR (ne jamais partager ce fichier) ---",
+      "HA_URL=" + ha,
+      "HA_TOKEN=COLLEZ_LE_JETON_ICI",
+      "# Cle API ElevenLabs (facultatif) : laissez vide pour utiliser Whisper",
+      "ELEVENLABS_API_KEY=",
+      "",
+      "# --- Reglages ---",
+      "PERSONNES=" + pr.join(","),
+      "HA_ENTITY=input_select.qui_parle",
+      "LANGUAGE=fr",
+      "FALLBACK_HOST=127.0.0.1",
+      "FALLBACK_PORT=10300",
+      "THRESHOLD=0.50",
+      "MARGIN=0.05"].join("\n");
+    var c = ecran("cmd-perso").textContent, i1 = c.indexOf("\n\n"), tete = c.slice(0, i1), reste = c.slice(i1 + 2);
+    var i2 = reste.indexOf("\n\nRègles :"), perso = reste.slice(0, i2), regles = reste.slice(i2 + 2);
+    var t = c;
+    if(pr.length > 1){
+      t = tete + "\n\n{% set qui = states('input_select.qui_parle') %}\n";
+      pr.slice(1).forEach(function(x, k){
+        t += (k ? "{% elif" : "{% if") + " qui == '" + x + "' %}\n" +
+          "PERSONNALITÉ ACTUELLE : tu parles à " + x + ".\n" +
+          "- Ton poli, chaleureux et serviable, comme une assistante attentionnée et efficace.\n" +
+          "- Aucun sarcasme, aucune moquerie, aucune pique.\n" +
+          "- Une petite touche de gentillesse ou d'humour léger est permise, jamais à ses dépens.\n";
+      });
+      t += "{% else %}\nPERSONNALITÉ ACTUELLE : tu parles à " + pr[0] + " (personnalité par défaut).\n" + perso + "\n{% endif %}\n\n" + regles;
+    }
+    ecran("cmd-qp-consigne").textContent = t;
+    var sel = ecran("qp-qui"); sel.innerHTML = "";
+    pr.forEach(function(x){ var o = document.createElement("option"); o.value = o.textContent = x; sel.appendChild(o); });
+    qpRanger();
+    return true;
+  }
+
   document.addEventListener("change", function(ev){
+    if(ev.target.id === "qp-qui") qpRanger();
     if(ev.target.id === "f-ex"){ var c = ecran("f-cons"); c.value = ev.target.value; if(!ev.target.value) c.focus(); }
   });
   function finies(){ try{ return +localStorage.getItem("glados-etapes-finies") || 0; }catch(err){ return 0; } }
@@ -1316,6 +1561,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     }
     if(b.dataset.gen && !generer()) return;
     if(b.dataset.auto && !auto_(b)) return;
+    if(b.dataset.qp && !qp_(b)) return;
     if(b.dataset.rep) rep[b.dataset.rep] = b.dataset.val;
     if(b.dataset.raz){ rep = {}; pile = []; montrer("accueil", true); return; }
     if(b.dataset.vers) montrer(b.dataset.vers);
