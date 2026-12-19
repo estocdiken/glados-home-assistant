@@ -21,12 +21,13 @@ Le guide vous accompagne écran par écran, de la vérification du matériel jus
 Pour ce tuto, je me suis servi de :
 
 - la voix française de GLaDOS pour Piper, créée par TazzerMAN : [piper-voice-glados-fr](https://github.com/TazzerMAN/piper-voice-glados-fr) (licence MIT) ;
-- la vidéo qui m'a servi de point de départ : [voir la vidéo sur YouTube](https://www.youtube.com/watch?v=qeDvR1QU5XM).
+- la vidéo qui m'a servi de point de départ : [voir la vidéo sur YouTube](https://www.youtube.com/watch?v=qeDvR1QU5XM) ;
+- l'outil de reconnaissance des voix de l'étape 7, créé par Witold Greń : [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id).
 
-Les fichiers de la voix ne sont pas copiés dans ce dépôt : le guide renvoie vers le projet de son auteur.
+Ni les fichiers de la voix ni le code de ces outils ne sont copiés dans ce dépôt : le guide renvoie vers les projets de leurs auteurs.
 
-Projet de fan, sans lien avec Valve. GLaDOS et Portal sont des marques de Valve Corporation.
+Projet personnel, sans lien avec Valve. GLaDOS et Portal sont des marques de Valve Corporation.
 
 ## Licence
 
-À définir avant la publication.
+Ce guide est sous licence [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.fr) : vous pouvez le partager et l'adapter en citant l'auteur, mais pas pour un usage commercial. Détails dans le fichier [LICENSE](LICENSE).

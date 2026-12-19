@@ -1,0 +1,17 @@
+Tuto : La voix de GLaDOS dans Home Assistant
+Copyright (c) 2026 estocdiken
+
+Ce guide (textes, captures d'écran et code de la page) est mis à disposition
+selon les termes de la licence Creative Commons Attribution - Pas d'Utilisation
+Commerciale 4.0 International (CC BY-NC 4.0).
+
+Vous pouvez le partager et l'adapter, à condition de citer l'auteur, d'indiquer
+si des modifications ont été faites, et de ne pas en faire un usage commercial.
+
+Texte complet de la licence :
+https://creativecommons.org/licenses/by-nc/4.0/legalcode.fr
+
+Ne sont pas couverts par cette licence : la voix de GLaDOS pour Piper
+(TazzerMAN, licence MIT), l'outil Assist Speaker ID (Witold Greń) et Home
+Assistant, qui gardent leurs propres licences. GLaDOS et Portal sont des
+marques de Valve Corporation ; ce projet n'a aucun lien avec Valve.
