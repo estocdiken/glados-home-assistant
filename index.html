@@ -1111,7 +1111,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="encart">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
       <div><strong>Ce qu'il vous faut</strong>
-        <ul><li>Une <strong>seconde machine sous Linux</strong>, allumée en permanence, sur le même réseau : un Raspberry Pi 5 ou un vieux PC conviennent.</li><li>Savoir ouvrir un <strong>terminal</strong> sur cette machine (directement ou en SSH) et y copier des commandes.</li><li>Environ 45 minutes, et un endroit calme pour parler à voix haute.</li></ul></div>
+        <ul><li>Une <strong>seconde machine sous Linux</strong>, allumée en permanence, sur le même réseau : un Raspberry Pi 5 ou un vieux PC conviennent.</li><li>Environ 45 minutes, et un endroit calme pour parler à voix haute.</li></ul></div>
     </div>
     <div class="encart">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
@@ -1160,20 +1160,70 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       <div><strong>Le jeton est une clé de votre maison</strong>
         <ul><li>Il ne s'affiche <strong>qu'une fois</strong> : copiez-le tout de suite dans un fichier texte.</li><li>Ne le montrez à personne et n'en faites pas de capture d'écran.</li><li>En cas de doute, supprimez-le avec la corbeille et créez-en un autre.</li></ul></div>
     </div>
-    <button class="principal" data-vers="qp-docker">J'ai copié le jeton</button>
+    <button class="principal" data-vers="qp-terminal">J'ai copié le jeton</button>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une clé valable dix ans. Je compte bien vous survivre, mais c'est une bonne base. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qp-docker" data-e="7" data-hors data-n="6">
+  <section class="ecran" id="qp-terminal" data-e="7" data-hors data-n="6">
+    <h2>Ouvrez un terminal sur la seconde machine</h2>
+    <p>Toutes les commandes de la suite se tapent dans un terminal de la seconde machine. D'où allez-vous les taper ?</p>
+    <div class="choix">
+      <button data-vers="qp-term-local">Devant la machine<small>Elle a un écran et un clavier</small></button>
+      <button data-vers="qp-term-win">Depuis un PC Windows<small>Connexion à distance</small></button>
+      <button data-vers="qp-term-mac">Depuis un Mac ou un PC Linux<small>Connexion à distance</small></button>
+    </div>
+    <p class="aide">Votre Raspberry Pi n'est pas encore installé ? Suivez le <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html">guide officiel de Raspberry Pi</a> (en anglais) avec Raspberry Pi Imager. Dans ses réglages, activez SSH et notez le nom d'utilisateur et le mot de passe choisis.</p>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Un terminal. Un écran noir où l'on tape des choses incompréhensibles. Vous allez vous sentir chez vous. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-term-local" data-e="7" data-hors data-n="6">
+    <h2>Ouvrez le terminal de la machine</h2>
+    <p>Sur la seconde machine, appuyez sur <strong>Ctrl + Alt + T</strong>. Si rien ne s'ouvre, cherchez « Terminal » dans le menu des applications.</p>
+    <p class="aide">Pour coller une commande dans ce terminal : <strong>Ctrl + Maj + V</strong>.</p>
+    <button class="principal" data-vers="qp-docker">Le terminal est ouvert</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Trois touches à la fois. Je vous fais confiance, pour une fois. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-term-win" data-e="7" data-hors data-n="6">
+    <h2>Connectez-vous depuis Windows</h2>
+    <p>Sur votre PC Windows, faites un clic droit sur le menu Démarrer, choisissez <strong>Terminal</strong> ou <strong>Windows PowerShell</strong>, puis tapez, en remplaçant par le nom d'utilisateur et l'adresse de la seconde machine :</p>
+    <div class="bloc"><pre><code id="cmd-qp-ssh-w">ssh utilisateur@adresse</code></pre><button data-copie="cmd-qp-ssh-w">Copier la commande</button></div>
+    <p class="aide">Par exemple <code>ssh pi@192.168.1.20</code>.</p>
+    <p class="aide">Pas d'adresse ? Essayez le nom de la machine suivi de <code>.local</code>, par exemple <code>raspberrypi.local</code>. Sinon, cherchez-la dans la liste des appareils connectés de votre box internet.</p>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
+      <div><strong>À la première connexion</strong>
+        <ul><li>Le terminal demande <code>Are you sure you want to continue connecting</code> : tapez <code>yes</code>, puis Entrée.</li><li>Tapez le mot de passe de la machine. Rien ne s'affiche pendant la frappe : c'est normal.</li><li>Une fois connecté, la ligne du terminal commence par le nom de la machine. Toutes les commandes suivantes se tapent là.</li><li>Pour coller une commande : clic droit dans PowerShell, ou Ctrl + Maj + V dans les autres terminaux.</li></ul></div>
+    </div>
+    <button class="principal" data-vers="qp-docker">Je suis connecté</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous allez piloter une machine à distance. Elle aussi, elle va regretter. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-term-mac" data-e="7" data-hors data-n="6">
+    <h2>Connectez-vous depuis un Mac ou un PC Linux</h2>
+    <p>Ouvrez le <strong>Terminal</strong> (sur Mac : Applications, puis Utilitaires), puis tapez, en remplaçant par le nom d'utilisateur et l'adresse de la seconde machine :</p>
+    <div class="bloc"><pre><code id="cmd-qp-ssh-m">ssh utilisateur@adresse</code></pre><button data-copie="cmd-qp-ssh-m">Copier la commande</button></div>
+    <p class="aide">Par exemple <code>ssh pi@192.168.1.20</code>.</p>
+    <p class="aide">Pas d'adresse ? Essayez le nom de la machine suivi de <code>.local</code>, par exemple <code>raspberrypi.local</code>. Sinon, cherchez-la dans la liste des appareils connectés de votre box internet.</p>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
+      <div><strong>À la première connexion</strong>
+        <ul><li>Le terminal demande <code>Are you sure you want to continue connecting</code> : tapez <code>yes</code>, puis Entrée.</li><li>Tapez le mot de passe de la machine. Rien ne s'affiche pendant la frappe : c'est normal.</li><li>Une fois connecté, la ligne du terminal commence par le nom de la machine. Toutes les commandes suivantes se tapent là.</li><li>Pour coller une commande : clic droit dans PowerShell, ou Ctrl + Maj + V dans les autres terminaux.</li></ul></div>
+    </div>
+    <button class="principal" data-vers="qp-docker">Je suis connecté</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous allez piloter une machine à distance. Elle aussi, elle va regretter. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="qp-docker" data-e="7" data-hors data-n="7">
     <h2>Installez Docker sur la seconde machine</h2>
-    <p>Ouvrez un terminal <strong>sur la seconde machine</strong> et collez :</p>
+    <p>Dans le terminal de la seconde machine, collez :</p>
     <div class="bloc"><pre><code id="cmd-qp-docker">sudo apt update &amp;&amp; sudo apt install -y docker.io curl &amp;&amp; sudo systemctl enable --now docker &amp;&amp; sudo docker run --rm hello-world</code></pre><button data-copie="cmd-qp-docker">Copier la commande</button></div>
-    <p class="aide">Donnez le mot de passe de la machine quand il le demande. À la fin, le terminal doit afficher « Hello from Docker! ». Si Docker est déjà installé, la commande le dit simplement.</p>
+    <p class="aide">Cette commande convient à Raspberry Pi OS, Ubuntu et Debian. Donnez le mot de passe de la machine quand il le demande. À la fin, le terminal doit afficher « Hello from Docker! ». Si Docker est déjà installé, la commande le dit simplement.</p>
     <button class="principal" data-vers="qp-fichiers">J'ai « Hello from Docker! »</button>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Des conteneurs. Comme des boîtes, mais en plus abstrait. Vous allez adorer ne rien y comprendre. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qp-fichiers" data-e="7" data-hors data-n="7">
+  <section class="ecran" id="qp-fichiers" data-e="7" data-hors data-n="8">
     <h2>Récupérez le programme et vos réglages</h2>
     <p>1. Toujours sur la seconde machine, téléchargez le programme :</p>
     <div class="bloc"><pre><code id="cmd-qp-dl">mkdir -p ~/qui-parle &amp;&amp; cd ~/qui-parle &amp;&amp; curl -fsSLO https://raw.githubusercontent.com/estocdiken/glados-home-assistant/main/qui-parle/qui_parle.py &amp;&amp; curl -fsSLO https://raw.githubusercontent.com/estocdiken/glados-home-assistant/main/qui-parle/Dockerfile &amp;&amp; ls</code></pre><button data-copie="cmd-qp-dl">Copier la commande</button></div>
@@ -1188,7 +1238,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Nano. Un éditeur de texte aussi petit que votre patience. Ctrl + X pour fuir, comme d'habitude. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qp-lancer" data-e="7" data-hors data-n="8">
+  <section class="ecran" id="qp-lancer" data-e="7" data-hors data-n="9">
     <h2>Lancez Whisper et « qui parle »</h2>
     <p>1. Whisper, qui transforme la voix en texte. Le premier lancement télécharge son modèle, comptez une minute :</p>
     <div class="bloc"><pre><code id="cmd-qp-whisper">sudo docker run -d --name whisper --restart unless-stopped -p 10300:10300 -v whisper-data:/data rhasspy/wyoming-whisper --stt-library sherpa --language fr &amp;&amp; sleep 60 &amp;&amp; sudo docker logs --tail 3 whisper</code></pre><button data-copie="cmd-qp-whisper">Copier la commande</button></div>
@@ -1203,7 +1253,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Deux programmes rien que pour comprendre ce que vous marmonnez. Le progrès a un coût. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qp-wyoming" data-e="7" data-hors data-n="9">
+  <section class="ecran" id="qp-wyoming" data-e="7" data-hors data-n="10">
     <h2>Reliez « qui parle » à Home Assistant</h2>
     <p>Il vous faut l'adresse de la seconde machine. Dans son terminal, tapez :</p>
     <div class="bloc"><pre><code id="cmd-qp-ip">hostname -I | cut -d' ' -f1</code></pre><button data-copie="cmd-qp-ip">Copier la commande</button></div>
@@ -1215,7 +1265,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Port 10301. Mémorisez-le, je ne le répéterai pas. Enfin si, je le répéterai. Avec mépris. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qp-assistant" data-e="7" data-hors data-n="10">
+  <section class="ecran" id="qp-assistant" data-e="7" data-hors data-n="11">
     <h2>Réglez l'assistant GLaDOS</h2>
     <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>GLaDOS</li></ol>
     <div class="captures"><figure><figcaption>Reconnaissance vocale : « qui-parle », en français, puis « Mettre à jour »</figcaption><img src="img/qp-assistant.png" alt="La fenêtre de l'assistant GLaDOS, avec des flèches sur qui-parle et sur Mettre à jour" width="590" height="698"></figure></div>
@@ -1224,7 +1274,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Désormais, je saurai qui me pose des questions idiotes. Chacun aura son dossier. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qp-consigne" data-e="7" data-hors data-n="11">
+  <section class="ecran" id="qp-consigne" data-e="7" data-hors data-n="12">
     <h2>Une personnalité par personne</h2>
     <p>Cette consigne reprend celle de l'étape 3 et ajoute un caractère par prénom. Le premier prénom garde le sarcasme, les autres ont un ton poli et chaleureux.</p>
     <div class="bloc"><pre style="max-height:230px;overflow:auto"><code id="cmd-qp-consigne" style="white-space:pre-wrap"></code></pre><button data-copie="cmd-qp-consigne">Copier la consigne</button></div>
@@ -1234,7 +1284,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Être aimable avec certains. Je vais essayer. Personne n'a dit que j'allais réussir. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qp-voix" data-e="7" data-hors data-n="12">
+  <section class="ecran" id="qp-voix" data-e="7" data-hors data-n="13">
     <h2>Enregistrez les voix</h2>
     <p>« qui parle » garde chaque phrase qu'on dit à GLaDOS. Pour créer l'empreinte d'une personne, on range ses phrases dans son dossier. Faites-le pour chaque personne, l'une après l'autre.</p>
     <div class="champs">
@@ -1256,7 +1306,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Six phrases chacun. Je vais enfin pouvoir mettre une voix sur chaque reproche. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qp-test" data-e="7" data-hors data-n="13">
+  <section class="ecran" id="qp-test" data-e="7" data-hors data-n="14">
     <h2>Vérifiez qu'elle vous reconnaît</h2>
     <ol class="liste"><li>Fermez la fenêtre Assist et rouvrez-la.</li><li>Appuyez sur le micro et dites une phrase longue, par exemple : « Est-ce que tu peux me dire qui est en train de te parler en ce moment ? »</li><li>Regardez ce que le programme a compris :</li></ol>
     <div class="bloc"><pre><code id="cmd-qp-logs">sudo docker logs --tail 3 qui-parle</code></pre><button data-copie="cmd-qp-logs">Copier la commande</button></div>
@@ -1269,7 +1319,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je vous reconnais. Croyez bien que ce n'est pas un compliment. »</span></p></div>
   </section>
 
-  <section class="ecran" id="qp-aide" data-e="7" data-hors data-n="13">
+  <section class="ecran" id="qp-aide" data-e="7" data-hors data-n="14">
     <h2>Ce que dit le journal</h2>
     <div class="encart">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
