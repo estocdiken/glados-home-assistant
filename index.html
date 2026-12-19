@@ -120,6 +120,7 @@ main{width:100%;max-width:640px}
 .liste{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;max-width:56ch}
 .encart{display:flex;gap:14px;align-items:flex-start;background:var(--fond);border:1px solid var(--trait);border-radius:8px;padding:14px 16px;max-width:60ch}
 .encart svg{flex:none;color:var(--repere);margin-top:2px}
+.encart svg.alerte{color:var(--stop)}
 .encart ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
 .encart[hidden]{display:none}
 .encart ul.besoins,.besoins{list-style:none;padding:0;margin:8px 0 0}
@@ -152,7 +153,7 @@ details p{margin-top:10px}
 .oeil::after{content:"";width:14px;height:14px;border-radius:50%;background:#f2b90d;box-shadow:0 0 9px #f2b90d}
 .pique p{position:relative;font-style:italic;font-size:16px;background:var(--fond);border:1px solid var(--trait);border-radius:14px;padding:10px 16px}
 .pique p::before{content:"";position:absolute;left:-6px;top:14px;width:10px;height:10px;background:var(--fond);border-left:1px solid var(--trait);border-bottom:1px solid var(--trait);transform:rotate(45deg)}
-.pique b{display:block;font:700 13px var(--titre);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--glados);margin-bottom:2px}
+.pique b{display:block;font:700 13px var(--titre);font-style:normal;letter-spacing:.04em;color:var(--glados);margin-bottom:2px}
 </style>
 <main>
 
@@ -384,7 +385,7 @@ ls -lh /share/piper</code></pre><button data-copie="cmd-voix">Copier les lignes<
     <div class="captures"><figure><figcaption>1. Cliquez sur « Obtenir une clé API »</figcaption><img src="img/cerveau-console.png" alt="Le haut de la console, avec une flèche sur Obtenir une clé API" width="479" height="75"></figure><figure><figcaption>2. Choisissez « Ailleurs »</figcaption><img src="img/cerveau-ailleurs.png" alt="La fenêtre Se connecter à la Claude API, avec une flèche sur Ailleurs" width="527" height="483"></figure><figure><figcaption>3. Donnez un nom à la clé, puis ouvrez la liste « Expire » et choisissez « Jamais »</figcaption><img src="img/cerveau-expire.png" alt="La liste Expire ouverte, avec une flèche sur Jamais" width="527" height="540"></figure></div>
     <p><strong>Pourquoi « Jamais ».</strong> Par défaut, la clé expire au bout de 30 jours : GLaDOS deviendrait muette le mois prochain, sans prévenir.</p>
     <div class="encart">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <svg class="alerte" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>Le risque à connaître</strong>
         <ul><li>Une clé sans date de fin marche tant que vous ne la supprimez pas, même entre de mauvaises mains.</li><li>C'est un mot de passe : ne la montrez à personne, sur aucune capture d'écran.</li><li>Au moindre doute, supprimez-la sur le site d'Anthropic et créez-en une autre.</li></ul></div>
     </div>
@@ -499,14 +500,14 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <h2>Un message d'erreur s'affiche</h2>
     <p><strong>Avec Claude :</strong></p>
     <div class="encart">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <svg class="alerte" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>Deux choses à vérifier sur le site d'Anthropic</strong>
         <ul><li>Il reste du crédit sur votre compte.</li><li>La clé n'a pas été supprimée.</li></ul></div>
     </div>
     <p><a href="https://platform.claude.com/dashboard" target="_blank" rel="noopener">Ouvrir platform.claude.com</a></p>
     <p class="aide">Si vous devez créer une nouvelle clé, collez-la ici : Paramètres, Appareils et services, Anthropic, les trois points de la ligne « Claude » tout en haut, puis « Reconfigurer ».</p>
     <div class="encart">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <svg class="alerte" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>Avec Gemini</strong>
         <ul><li><strong>503</strong> ou <strong>high demand</strong> : Google est surchargé. Réessayez dans une minute.</li><li><strong>SAFETY</strong> : un filtre a coupé la réponse. Vérifiez les deux réglages de l'écran « Donnez-lui son caractère et assouplissez ses filtres ».</li><li>Limite du jour atteinte : attendez le lendemain.</li></ul></div>
     </div>
@@ -521,7 +522,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <p class="aide">L'écran d'accueil annonce une clé créée pour vous, mais elle n'apparaît pas toujours dans la liste : créez-en une vous-même, comme ci-dessus.</p>
     <p>La case obligatoire des conditions dit que vous êtes développeur : c'est la formule de Google pour toute personne qui prend une clé.</p>
     <div class="encart">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <svg class="alerte" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>Ce qu'il faut savoir sur la formule gratuite</strong>
         <ul><li>Le nombre de réponses par jour est limité, et Google ne garantit pas ce chiffre.</li><li>Aux heures chargées, Google refuse parfois de répondre (erreur 503) : il suffit de réessayer.</li><li>Google peut se servir de ce que vous envoyez pour améliorer ses modèles.</li><li>Comme toute clé, c'est un mot de passe : ne la montrez à personne.</li></ul></div>
     </div>
@@ -641,7 +642,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="captures"><figure><figcaption>1. En bas du menu de gauche, cliquez sur « MCP et API »</figcaption><img src="img/parler-menu.png" alt="Le bas du menu de gauche, avec une flèche sur MCP et API" width="245" height="242"></figure><figure><figcaption>2. Ouvrez l'onglet « Clés API »</figcaption><img src="img/parler-onglet.png" alt="Les onglets de la page MCP et API, avec une flèche sur Clés API" width="748" height="150"></figure><figure><figcaption>3. À droite, cliquez sur « Créer une clé »</figcaption><img src="img/parler-creer.png" alt="Le bouton Créer une clé, à droite de la page" width="576" height="80"></figure><figure><figcaption>4. Donnez un nom, puis mettez « Text to Speech » et « Transcription » sur « Accès »</figcaption><img src="img/parler-droits-1.png" alt="La fenêtre de création : nom, expiration sur Jamais, Text to Speech et Transcription sur Accès" width="400" height="453"></figure><figure><figcaption>5. Plus bas, mettez « Voix » sur « Lire »</figcaption><img src="img/parler-droits-2.png" alt="La ligne Voix réglée sur Lire" width="400" height="123"></figure><figure><figcaption>6. Plus bas encore, mettez « Modèles » sur « Accès »</figcaption><img src="img/parler-droits-3.png" alt="La ligne Modèles réglée sur Accès" width="400" height="83"></figure></div>
     <p>Laissez tout le reste tel quel, puis cliquez sur <strong>Créer une clé</strong> et copiez-la. Elle n'apparaît qu'une seule fois.</p>
     <div class="encart">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <svg class="alerte" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>Le risque à connaître</strong>
         <ul><li>C'est un mot de passe : ne montrez cette clé à personne, sur aucune capture d'écran.</li><li>Au moindre doute, supprimez-la sur le site d'ElevenLabs et créez-en une autre.</li></ul></div>
     </div>
@@ -805,7 +806,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
   <section class="ecran" id="annonce-aide-silence" data-e="5" data-hors data-n="5">
     <h2>Aucun son</h2>
     <div class="encart">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <svg class="alerte" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>Trois causes possibles</strong>
         <ul><li>L'identifiant de l'enceinte est mal écrit. Home Assistant ne le signale pas : il n'y a aucun message d'erreur, juste du silence.</li><li>Vous êtes en dehors des heures que vous avez réglées. Pour tester, activez « Urgent » dans la fenêtre de lancement.</li><li>L'enceinte est éteinte ou sur une autre source.</li></ul></div>
     </div>
@@ -948,7 +949,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
         <ul class="besoins"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg><span><strong>Whisper</strong> (étape 4), même si vous utilisez ElevenLabs</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Un <strong>compte GitHub</strong> gratuit</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9h4L12 4.5v15L6.5 15h-4z"/><path d="M16 9l6 6"/><path d="M22 9l-6 6"/></svg><span>Un endroit <strong>calme</strong></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 4.5 4"/></svg><span>Facultatif : une deuxième personne, pour tester deux voix</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10"/><path d="M10 2.5h4"/><path d="M12 2.5V6"/><path d="M18.5 6.5l1.3-1.3"/></svg><span>30 min</span></li></ul></div>
     </div>
     <div class="encart">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <svg class="alerte" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>Un outil de la communauté</strong>
         <ul><li>Cette étape utilise <strong>Assist Speaker ID</strong>, un projet récent fait par un particulier. Il n'est ni vérifié ni pris en charge par Home Assistant.</li><li>Tout reste chez vous : les voix ne partent pas sur Internet.</li></ul></div>
     </div>
@@ -1004,7 +1005,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <p>Cette autorisation ne donne qu'un accès en <strong>lecture</strong> aux informations publiques. Vous pouvez la retirer quand vous voulez dans les réglages de GitHub.</p>
     <div class="captures"><figure><figcaption>1. Ouvrez le lien affiché et tapez le code que montre Home Assistant</figcaption><img src="img/qui-code.png" alt="La fenêtre Connect GitHub avec le lien github.com/login/device" width="600" height="290"></figure><figure><figcaption>2. Sur GitHub, cliquez sur « Authorize hacs »</figcaption><img src="img/qui-authorize.png" alt="La page d'autorisation de GitHub, avec une flèche sur Authorize hacs" width="496" height="160"></figure><figure><figcaption>3. GitHub confirme la connexion</figcaption><img src="img/qui-github-ok.png" alt="La page GitHub Congratulations, you're all set" width="520" height="230"></figure><figure><figcaption>4. De retour dans Home Assistant, cliquez sur « Fermer »</figcaption><img src="img/qui-reconfig.png" alt="Le message La reconfiguration a réussi, avec une flèche sur Fermer" width="580" height="195"></figure></div>
     <div class="encart">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <svg class="alerte" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>Deux pièges sur GitHub</strong>
         <ul><li>Le bouton « Authorize hacs » reste <strong>grisé</strong> quelques secondes : c'est normal, attendez.</li><li>Ne <strong>rechargez pas</strong> la page : elle ne sert qu'une fois et affiche ensuite une erreur 404. Dans ce cas, fermez la fenêtre dans Home Assistant et recommencez pour obtenir un nouveau code.</li></ul></div>
     </div>
@@ -1059,7 +1060,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <p>Ouvrez ensuite <strong>Assist</strong>, avec GLaDOS. Pour chaque phrase, appuyez sur le micro, lisez-la, et attendez « Enregistré » avant la suivante :</p>
     <ol class="liste"><li>Bonjour, aujourd'hui il fait plutôt froid dehors.</li><li>Peux-tu allumer la lumière du salon, s'il te plaît ?</li><li>J'aimerais savoir quel temps il fera demain matin.</li><li>N'oublie pas de sortir les poubelles ce soir.</li><li>Mets un peu de musique douce dans la cuisine.</li><li>Est-ce que la porte du garage est bien fermée ?</li><li>Rappelle-moi d'appeler ma mère dimanche après-midi.</li><li>Je vais me coucher, éteins tout dans la maison.</li><li>Combien de temps faut-il pour cuire des pâtes ?</li><li>Le chat a encore renversé son bol d'eau par terre.</li></ol>
     <div class="encart">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <svg class="alerte" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>Pour une bonne empreinte</strong>
         <ul><li><strong>Personne d'autre</strong> ne parle pendant l'enregistrement, ni la télé, ni un autre assistant vocal : sa voix serait enregistrée avec la vôtre.</li><li>Parlez à la <strong>place habituelle</strong>, à la distance où vous parlerez à GLaDOS ensuite.</li><li>Si GLaDOS répond « Trop court », redites la phrase plus lentement.</li></ul></div>
     </div>
@@ -1118,7 +1119,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
         <ul class="besoins"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8"/><path d="M12 16v4"/></svg><span>Une <strong>seconde machine sous Linux</strong>, toujours allumée, sur le même réseau (Raspberry Pi 5, vieux PC…)</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10"/><path d="M10 2.5h4"/><path d="M12 2.5V6"/><path d="M18.5 6.5l1.3-1.3"/></svg><span>45 min</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9h4L12 4.5v15L6.5 15h-4z"/><path d="M16 9l6 6"/><path d="M22 9l-6 6"/></svg><span>Un endroit <strong>calme</strong></span></li></ul></div>
     </div>
     <div class="encart">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <svg class="alerte" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>À savoir</strong>
         <ul><li>Ce programme a été écrit pour ce guide et testé chez l'auteur. Il n'est pas maintenu par Home Assistant.</li><li>Les voix restent chez vous. Seule la transcription peut partir chez ElevenLabs, et seulement si vous lui donnez une clé.</li></ul></div>
     </div>
@@ -1160,7 +1161,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <p>Le jeton permet au programme de modifier la liste « Qui parle ». Cliquez sur votre nom, en bas à gauche, puis sur l'onglet <strong>Sécurité</strong>.</p>
     <div class="captures"><figure><figcaption>1. Tout en bas, dans « Jetons d'accès longue durée », cliquez sur « Créer un jeton »</figcaption><img src="img/qp-jetons.png" alt="La rubrique Jetons d'accès longue durée, avec une flèche sur Créer un jeton" width="700" height="260"></figure><figure><figcaption>2. Donnez-lui un nom, par exemple « qui-parle », puis « Créer un jeton »</figcaption><img src="img/qp-jeton-nom.png" alt="La fenêtre Créer un jeton avec un nom, et une flèche sur Créer un jeton" width="602" height="270"></figure><figure><figcaption>3. Le jeton apparaît dans la liste</figcaption><img src="img/qp-jetons-liste.png" alt="La liste des jetons avec le nouveau jeton" width="700" height="284"></figure></div>
     <div class="encart">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <svg class="alerte" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>Le jeton est une clé de votre maison</strong>
         <ul><li>Il ne s'affiche <strong>qu'une fois</strong> : copiez-le tout de suite dans un fichier texte.</li><li>Ne le montrez à personne et n'en faites pas de capture d'écran.</li><li>En cas de doute, supprimez-le avec la corbeille et créez-en un autre.</li></ul></div>
     </div>
@@ -1302,7 +1303,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <p>3. Rangez ses phrases dans son dossier :</p>
     <div class="bloc"><pre><code id="cmd-qp-ranger"></code></pre><button data-copie="cmd-qp-ranger">Copier la commande</button></div>
     <div class="encart">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
+      <svg class="alerte" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>
       <div><strong>Une seule voix à la fois</strong>
         <ul><li>Pendant les 6 phrases, personne d'autre ne parle : ni la télé, ni un autre assistant vocal.</li><li>Parlez à la place habituelle, à la distance où vous parlerez à GLaDOS ensuite.</li><li>Vous pouvez ajouter des phrases plus tard : l'empreinte s'améliore avec le nombre.</li></ul></div>
     </div>
