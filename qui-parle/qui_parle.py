@@ -12,6 +12,9 @@ Puis on met a jour l'entree input_select.qui_parle dans Home Assistant AVANT
 de renvoyer le texte, pour que GLaDOS reponde avec la bonne personnalite.
 En cas de doute : la personne par defaut (DEFAULT_SPEAKER).
 
+Facultatif (reglage VOIX) : un second serveur Wyoming, de synthese vocale,
+repond avec une voix Piper differente selon la personne qui parle.
+
 Copyright (c) 2026 estocdiken - licence MIT (voir LICENSE-CODE).
 """
 
@@ -31,8 +34,9 @@ from wyoming.asr import Transcribe, Transcript
 from wyoming.audio import AudioChunk, AudioStart, AudioStop
 from wyoming.client import AsyncTcpClient
 from wyoming.event import Event
-from wyoming.info import AsrModel, AsrProgram, Attribution, Describe, Info
+from wyoming.info import AsrModel, AsrProgram, Attribution, Describe, Info, TtsProgram, TtsVoice
 from wyoming.server import AsyncEventHandler, AsyncServer
+from wyoming.tts import Synthesize, SynthesizeVoice
 
 # ---------------------------------------------------------------- Reglages
 PORT = int(os.getenv("PORT", "10301"))
@@ -59,11 +63,40 @@ THRESHOLD = float(os.getenv("THRESHOLD", "0.50"))  # score minimum pour accepter
 MARGIN = float(os.getenv("MARGIN", "0.05"))        # ecart minimum avec le 2e
 MIN_SECONDS = float(os.getenv("MIN_SECONDS", "1.0"))
 
+# Voix par personne (facultatif) : "Prenom=voix[@locuteur][*aigu], ..."
+# ex. "Papa=fr_FR-glados-medium, Maman=fr_FR-siwis-medium, Enfant=fr_FR-upmc-medium@jessica*1.15"
+VOIX_BRUT = os.getenv("VOIX", "").strip()
+TTS_PORT = int(os.getenv("TTS_PORT", "10302"))
+PIPER_HOST = os.getenv("PIPER_HOST", "127.0.0.1")
+PIPER_PORT = int(os.getenv("PIPER_PORT", "10200"))
+
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
     format="%(asctime)s %(levelname)s %(message)s",
 )
 log = logging.getLogger("qui-parle")
+
+
+def lire_voix(brut: str) -> dict[str, tuple[str, str | None, float]]:
+    """Transforme le reglage VOIX en {prenom: (voix, locuteur, facteur)}."""
+    voix = {}
+    for morceau in brut.split(","):
+        if "=" not in morceau:
+            continue
+        nom, reste = (x.strip() for x in morceau.split("=", 1))
+        facteur = 1.0
+        if "*" in reste:
+            reste, f = reste.split("*", 1)
+            facteur = float(f)
+        locuteur = None
+        if "@" in reste:
+            reste, locuteur = reste.split("@", 1)
+        voix[nom] = (reste.strip(), locuteur.strip() if locuteur else None, facteur)
+    return voix
+
+
+VOIX = lire_voix(VOIX_BRUT)
+DERNIER = {"qui": None}  # derniere personne reconnue par ce programme
 
 
 # ---------------------------------------------------------------- Empreintes
@@ -285,6 +318,7 @@ class Handler(AsyncEventHandler):
         (speaker, scores), text = await asyncio.gather(
             who(), transcribe(self.session, raw, rate, width, channels)
         )
+        DERNIER["qui"] = speaker
         # Qui parle est mis a jour AVANT de rendre le texte a Home Assistant
         try:
             await set_speaker_in_ha(self.session, speaker)
@@ -304,6 +338,60 @@ class Handler(AsyncEventHandler):
         except Exception as err:
             log.warning("Sauvegarde de l'enregistrement impossible : %s", err)
         return text
+
+
+# ---------------------------------------------------------------- Voix par personne
+async def speaker_now(session) -> str:
+    """Lit la liste Qui parle dans Home Assistant (valeur la plus fiable)."""
+    if HA_URL and HA_TOKEN:
+        try:
+            async with session.get(
+                f"{HA_URL}/api/states/{HA_ENTITY}",
+                headers={"Authorization": f"Bearer {HA_TOKEN}"},
+                timeout=aiohttp.ClientTimeout(total=3),
+            ) as resp:
+                if resp.status == 200:
+                    return (await resp.json()).get("state") or DEFAULT_SPEAKER
+        except Exception as err:
+            log.warning("Lecture de Qui parle impossible : %s", err)
+    return DERNIER["qui"] or DEFAULT_SPEAKER
+
+
+class TtsHandler(AsyncEventHandler):
+    def __init__(self, info: Info, session, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.info = info
+        self.session = session
+
+    async def handle_event(self, event: Event) -> bool:
+        if Describe.is_type(event.type):
+            await self.write_event(self.info.event())
+            return True
+        if not Synthesize.is_type(event.type):
+            return True
+        text = Synthesize.from_event(event).text
+        qui = await speaker_now(self.session)
+        voix, locuteur, facteur = VOIX.get(qui) or VOIX.get(DEFAULT_SPEAKER) or next(iter(VOIX.values()))
+        t0 = time.monotonic()
+        async with AsyncTcpClient(PIPER_HOST, PIPER_PORT) as client:
+            await client.write_event(
+                Synthesize(text=text, voice=SynthesizeVoice(name=voix, speaker=locuteur)).event()
+            )
+            while True:
+                ev = await asyncio.wait_for(client.read_event(), timeout=60)
+                if ev is None:
+                    raise RuntimeError("Piper a coupe la connexion")
+                if AudioStart.is_type(ev.type):
+                    a = AudioStart.from_event(ev)
+                    ev = AudioStart(rate=int(a.rate * facteur), width=a.width, channels=a.channels).event()
+                elif AudioChunk.is_type(ev.type):
+                    c = AudioChunk.from_event(ev)
+                    ev = AudioChunk(rate=int(c.rate * facteur), width=c.width, channels=c.channels, audio=c.audio).event()
+                await self.write_event(ev)
+                if AudioStop.is_type(ev.type):
+                    break
+        log.info("Voix %s pour %s en %.2fs | %s", voix + (f"@{locuteur}" if locuteur else ""), qui, time.monotonic() - t0, text)
+        return False
 
 
 async def main() -> None:
@@ -340,7 +428,37 @@ async def main() -> None:
     async with aiohttp.ClientSession() as session:
         server = AsyncServer.from_uri(f"tcp://0.0.0.0:{PORT}")
         log.info("Qui parle ? pret sur le port %s", PORT)
-        await server.run(partial(Handler, info, speaker_id, session))
+        taches = [server.run(partial(Handler, info, speaker_id, session))]
+        if VOIX:
+            tts_info = Info(
+                tts=[
+                    TtsProgram(
+                        name="qui-parle-voix",
+                        description="Une voix differente selon la personne qui parle",
+                        attribution=attribution,
+                        installed=True,
+                        version="1.0",
+                        voices=[
+                            TtsVoice(
+                                name="selon-qui-parle",
+                                description="Voix choisie selon la personne qui parle",
+                                attribution=attribution,
+                                installed=True,
+                                version="1.0",
+                                languages=[LANGUAGE],
+                            )
+                        ],
+                    )
+                ]
+            )
+            tts_server = AsyncServer.from_uri(f"tcp://0.0.0.0:{TTS_PORT}")
+            log.info(
+                "Voix par personne pretes sur le port %s : %s",
+                TTS_PORT,
+                ", ".join(f"{p} -> {v[0]}" + (f"@{v[1]}" if v[1] else "") + (f" x{v[2]}" if v[2] != 1 else "") for p, v in VOIX.items()),
+            )
+            taches.append(tts_server.run(partial(TtsHandler, tts_info, session)))
+        await asyncio.gather(*taches)
 
 
 if __name__ == "__main__":
