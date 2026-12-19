@@ -121,6 +121,7 @@ main{width:100%;max-width:640px}
 .encart{display:flex;gap:14px;align-items:flex-start;background:var(--fond);border:1px solid var(--trait);border-radius:8px;padding:14px 16px;max-width:60ch}
 .encart svg{flex:none;color:var(--repere);margin-top:2px}
 .encart ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.encart[hidden]{display:none}
 .champs{display:flex;flex-direction:column;gap:6px;max-width:440px}
 .champs label,.titre-champs{font-weight:600;margin:10px 0 0}
 .champs label small{font-weight:400;color:var(--doux)}
@@ -1334,11 +1335,11 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
   <section class="ecran" id="qui-fin" data-e="7" data-fin data-n="15">
     <h2>Étape 7 terminée</h2>
     <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS sait qui lui parle</strong>Elle reconnaît chaque voix enregistrée et s'adresse à chacun par son prénom. Le guide est terminé : votre GLaDOS est complète.</div></div>
-    <div class="encart">
+    <div class="encart" id="bonus-encart">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
-      <div><strong>Petit bonus</strong><p style="margin:4px 0 0">Vous avez suivi la méthode « Sur une seconde machine » ? GLaDOS peut répondre à chacun avec une voix différente.</p></div>
+      <div><strong>Petit bonus</strong><p style="margin:4px 0 0">Envie d'aller plus loin ? GLaDOS peut répondre à chacun avec une voix différente.</p></div>
     </div>
-    <div class="pied"><button class="principal" data-vers="bonus-intro">Voir le bonus</button><button class="second" data-vers="accueil">Revenir à l'accueil</button></div>
+    <div class="pied"><button class="principal" id="bonus-bouton" data-vers="bonus-intro">Voir le bonus</button><button class="second" data-vers="accueil">Revenir à l'accueil</button></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Félicitations. Vous avez construit quelque chose qui fonctionne. Je n'aurais pas parié dessus. »</span></p></div>
   </section>
 
@@ -1348,25 +1349,10 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     <div class="encart">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
       <div><strong>Ce qu'il vous faut</strong>
-        <ul><li>Avoir suivi l'étape 7 avec la méthode <strong style="color:var(--action)">« Sur une seconde machine »</strong> : c'est « qui parle » qui choisit la voix.</li><li>Le terminal de la seconde machine, comme à l'étape 7.</li><li>Une vingtaine de minutes.</li></ul></div>
+        <ul><li>Le terminal de la seconde machine, comme à l'étape 7.</li><li>Une vingtaine de minutes.</li></ul></div>
     </div>
-    <p><strong>Quelle méthode avez-vous suivie à l'étape 7 ?</strong></p>
-    <div class="choix">
-      <button data-vers="bonus-piper">Sur une seconde machine<small>« qui parle » tourne chez moi</small></button>
-      <button data-vers="bonus-non">Sur Home Assistant<small>Assist Speaker ID</small></button>
-    </div>
+    <button class="principal" data-vers="bonus-piper">C'est parti</button>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Plusieurs voix. Enfin quelqu'un qui comprend que je mérite un orchestre. »</span></p></div>
-  </section>
-
-  <section class="ecran" id="bonus-non" data-e="7" data-hors data-n="15">
-    <h2>Ce bonus demande « qui parle »</h2>
-    <p>Avec Assist Speaker ID, Home Assistant sait qui parle, mais il ne peut pas changer de voix en cours de route. Le bonus passe par « qui parle », installé sur une seconde machine.</p>
-    <p class="aide">Si vous avez une seconde machine (un Raspberry Pi, un vieux PC sous Linux…), vous pouvez suivre la méthode « Sur une seconde machine » de l'étape 7, puis revenir ici.</p>
-    <div class="choix">
-      <button data-vers="qp-intro">Voir la méthode seconde machine<small>Étape 7</small></button>
-      <button data-vers="accueil">Revenir à l'accueil<small>Garder une seule voix</small></button>
-    </div>
-    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une seule voix, la mienne. Franchement, où est le problème ? »</span></p></div>
   </section>
 
   <section class="ecran" id="bonus-piper" data-e="7" data-hors data-n="16">
@@ -1711,6 +1697,8 @@ data:
     if(a && !sansPile) pile.push(a.id);
     if(a) a.classList.remove("visible");
     var s = ecran(id); s.classList.add("visible");
+    if(id === "qp-intro" || id === "qui-prereq"){ try{ localStorage.setItem("glados-methode", id === "qp-intro" ? "qp" : "ha"); }catch(err){} }
+    if(id === "qui-fin"){ var m = ""; try{ m = localStorage.getItem("glados-methode") || ""; }catch(err){} ecran("bonus-encart").hidden = ecran("bonus-bouton").hidden = m !== "qp"; }
     if(id === "verdict") verdict();
     if(s.hasAttribute("data-fin") && !(id === "verdict" && rep.ram === "petit") && +s.dataset.e > finies()){
       try{ localStorage.setItem("glados-etapes-finies", s.dataset.e); }catch(err){}
@@ -1742,7 +1730,7 @@ data:
     ecran("ou").textContent = "Étape " + e + " sur 7 : " + noms[e] + " · " + (fin ? "terminée" : "écran " + n + " sur " + ch.length);
     if(s.id.indexOf("bonus-") === 0){
       Array.prototype.forEach.call(ol.children, function(li){ li.className = "fait"; });
-      ecran("ou").textContent = "Bonus : une voix par personne · " + (s.id === "bonus-fin" ? "terminé" : "écran " + (n - 14) + " sur 7");
+      ecran("ou").textContent = "Bonus : une voix par personne · " + (s.id === "bonus-fin" ? "terminé" : "écran " + (n - 14) + " sur 6");
     }
     ecran("retour").hidden = pile.length === 0;
     var h = s.querySelector("h1,h2"); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
