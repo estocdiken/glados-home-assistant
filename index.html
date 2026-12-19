@@ -1692,11 +1692,27 @@ data:
     });
   }
 
+  var parcours = {};
+  try{ parcours = JSON.parse(localStorage.getItem("glados-parcours")) || {}; }catch(err){ parcours = {}; }
+  function cleFil(s){ return s.id.indexOf("bonus-") === 0 ? "b" : s.dataset.e; }
+  function filVu(s){
+    var l = (parcours[cleFil(s)] || []).map(function(x){ return x && ecran(x) ? x : ""; });
+    return l;
+  }
+  function noterFil(s){
+    if(!s.dataset.e) return;
+    var cle = cleFil(s), i = (cle === "b" ? +s.dataset.n - 14 : +s.dataset.n) - 1, l = filVu(s);
+    if(i < 0) return;
+    if(l[i] !== s.id){ l = l.slice(0, i); while(l.length < i) l.push(""); l.push(s.id); }
+    parcours[cle] = l;
+    try{ localStorage.setItem("glados-parcours", JSON.stringify(parcours)); }catch(err){}
+  }
   function montrer(id, sansPile){
     var a = actuel();
     if(a && !sansPile) pile.push(a.id);
     if(a) a.classList.remove("visible");
     var s = ecran(id); s.classList.add("visible");
+    noterFil(s);
     if(id === "qp-intro" || id === "qui-prereq"){ try{ localStorage.setItem("glados-methode", id === "qp-intro" ? "qp" : "ha"); }catch(err){} }
     if(id === "qui-fin"){ var m = ""; try{ m = localStorage.getItem("glados-methode") || ""; }catch(err){} ecran("bonus-encart").hidden = ecran("bonus-bouton").hidden = m !== "qp"; }
     if(id === "verdict") verdict();
@@ -1720,16 +1736,17 @@ data:
     etp.hidden = id === "accueil";
     if(id !== "accueil" && suiv){ suiv.classList.add("seg"); suiv.appendChild(etp); }
     var e = +s.dataset.e, n = +s.dataset.n, ch = chemin(e), fin = s.hasAttribute("data-fin");
+    var cle = cleFil(s), vu = filVu(s), tot = cle === "b" ? 7 : Math.max(ch.length, n), pos = cle === "b" ? n - 14 : n;
     var ol = ecran("etapes"); ol.innerHTML = "";
-    ch.forEach(function(cid, i){
+    for(var i = 0; i < tot; i++){
       var li = document.createElement("li"), b = document.createElement("button");
-      li.className = fin ? "fait" : (i + 1 < n ? "fait" : (i + 1 === n ? "ici" : ""));
-      b.dataset.cible = cid; b.title = "Revenir à cet écran"; b.setAttribute("aria-label", "Écran " + (i + 1));
+      var cid = vu[i] || (cle !== "b" && (fin || i + 1 < pos) ? ch[i] : "");
+      li.className = i + 1 === pos ? "ici" : (cid ? "fait" : "");
+      b.dataset.cible = cid || ""; b.title = i + 1 < pos ? "Revenir à cet écran" : "Aller à cet écran déjà vu"; b.setAttribute("aria-label", "Écran " + (i + 1));
       li.appendChild(b); ol.appendChild(li);
-    });
+    }
     ecran("ou").textContent = "Étape " + e + " sur 7 : " + noms[e] + " · " + (fin ? "terminée" : "écran " + n + " sur " + ch.length);
-    if(s.id.indexOf("bonus-") === 0){
-      Array.prototype.forEach.call(ol.children, function(li){ li.className = "fait"; });
+    if(cle === "b"){
       ecran("ou").textContent = "Bonus : une voix par personne · " + (s.id === "bonus-fin" ? "terminé" : "écran " + (n - 14) + " sur 6");
     }
     ecran("retour").hidden = pile.length === 0;
@@ -1741,9 +1758,10 @@ data:
     var b = ev.target.closest("button"); if(!b || b.disabled) return;
     if(b.dataset.cible){
       if(!b.parentNode.classList.contains("fait")) return;
-      var e = actuel().dataset.e, ch = chemin(e), k = ch.indexOf(b.dataset.cible);
-      pile = pile.filter(function(x){ return ecran(x).dataset.e !== e; }).concat(ch.slice(0, k));
-      montrer(ch[k], true); return;
+      var e = actuel().dataset.e, liste = Array.prototype.map.call(ecran("etapes").querySelectorAll("button"), function(x){ return x.dataset.cible; });
+      var k = liste.indexOf(b.dataset.cible);
+      pile = pile.filter(function(x){ return ecran(x).dataset.e !== e; }).concat(liste.slice(0, k).filter(Boolean));
+      montrer(b.dataset.cible, true); return;
     }
     if(b.id === "retour"){ if(pile.length) montrer(pile.pop(), true); return; }
     if(b.dataset.copie){
