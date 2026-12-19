@@ -23,7 +23,7 @@ Le guide vous accompagne écran par écran, de la vérification du matériel jus
 Pour ce tuto, je me suis servi de :
 
 - la voix française de GLaDOS pour Piper, créée par TazzerMAN : [piper-voice-glados-fr](https://github.com/TazzerMAN/piper-voice-glados-fr) (licence MIT) ;
-- la vidéo qui m'a servi de point de départ : [voir la vidéo sur YouTube](https://www.youtube.com/watch?v=qeDvR1QU5XM) ;
+- la vidéo qui m'a servi de point de départ : [« J'ai installé GLaDOS dans ma maison 🤖 et elle me déteste déjà ! [Home Assistant] »](https://www.youtube.com/watch?v=qeDvR1QU5XM) (GuiPoM - G. testé !) ;
 - l'outil de reconnaissance des voix de l'étape 7, créé par Witold Greń : [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id).
 
 Ni les fichiers de la voix ni le code de ces outils ne sont copiés dans ce dépôt : le guide renvoie vers les projets de leurs auteurs.
