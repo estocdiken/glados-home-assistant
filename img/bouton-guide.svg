@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="56" viewBox="0 0 340 56" role="img" aria-label="Ouvrir le guide pas à pas">
+  <rect x="0" y="0" width="340" height="56" rx="10" fill="#d9600a"/>
+  <path d="M28 18 L44 28 L28 38 Z" fill="#ffffff"/>
+  <text x="56" y="35" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Ouvrir le guide pas à pas</text>
+</svg>

@@ -2,7 +2,9 @@
 
 Un assistant vocal sarcastique pour la maison, en français, avec la voix de GLaDOS.
 
-## [Ouvrir le guide pas à pas](https://estocdiken.github.io/glados-home-assistant/)
+<a href="https://estocdiken.github.io/glados-home-assistant/"><img src="img/bouton-guide.svg" alt="Ouvrir le guide pas à pas" width="340" height="56"></a>
+
+🔗 Lien direct : https://estocdiken.github.io/glados-home-assistant/
 
 Le guide vous accompagne écran par écran, de la vérification du matériel jusqu'à l'assistant qui reconnaît qui parle. Il s'ouvre dans le navigateur, sans rien installer.
 
