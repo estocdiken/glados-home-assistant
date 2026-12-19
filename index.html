@@ -1334,8 +1334,134 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
   <section class="ecran" id="qui-fin" data-e="7" data-fin data-n="15">
     <h2>Étape 7 terminée</h2>
     <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>GLaDOS sait qui lui parle</strong>Elle reconnaît chaque voix enregistrée et s'adresse à chacun par son prénom. Le guide est terminé : votre GLaDOS est complète.</div></div>
-    <div class="pied"><button class="principal" data-vers="accueil">Revenir à l'accueil</button></div>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+      <div><strong>Petit bonus</strong><p style="margin:4px 0 0">Vous avez suivi la méthode « Sur une seconde machine » ? GLaDOS peut répondre à chacun avec une voix différente.</p></div>
+    </div>
+    <div class="pied"><button class="principal" data-vers="bonus-intro">Voir le bonus</button><button class="second" data-vers="accueil">Revenir à l'accueil</button></div>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Félicitations. Vous avez construit quelque chose qui fonctionne. Je n'aurais pas parié dessus. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="bonus-intro" data-e="7" data-hors data-n="15">
+    <h2>Petit bonus : une voix par personne</h2>
+    <p>Le guide est terminé. Si vous voulez aller plus loin, GLaDOS peut répondre à chacun avec une voix différente : la sienne pour l'un, une voix de femme pour l'autre, une voix d'enfant pour le plus jeune.</p>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
+      <div><strong>Ce qu'il vous faut</strong>
+        <ul><li>Avoir suivi l'étape 7 avec la méthode <strong style="color:var(--action)">« Sur une seconde machine »</strong> : c'est « qui parle » qui choisit la voix.</li><li>Le terminal de la seconde machine, comme à l'étape 7.</li><li>Une vingtaine de minutes.</li></ul></div>
+    </div>
+    <p><strong>Quelle méthode avez-vous suivie à l'étape 7 ?</strong></p>
+    <div class="choix">
+      <button data-vers="bonus-piper">Sur une seconde machine<small>« qui parle » tourne chez moi</small></button>
+      <button data-vers="bonus-non">Sur Home Assistant<small>Assist Speaker ID</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Plusieurs voix. Enfin quelqu'un qui comprend que je mérite un orchestre. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="bonus-non" data-e="7" data-hors data-n="15">
+    <h2>Ce bonus demande « qui parle »</h2>
+    <p>Avec Assist Speaker ID, Home Assistant sait qui parle, mais il ne peut pas changer de voix en cours de route. Le bonus passe par « qui parle », installé sur une seconde machine.</p>
+    <p class="aide">Si vous avez une seconde machine (un Raspberry Pi, un vieux PC sous Linux…), vous pouvez suivre la méthode « Sur une seconde machine » de l'étape 7, puis revenir ici.</p>
+    <div class="choix">
+      <button data-vers="qp-intro">Voir la méthode seconde machine<small>Étape 7</small></button>
+      <button data-vers="accueil">Revenir à l'accueil<small>Garder une seule voix</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une seule voix, la mienne. Franchement, où est le problème ? »</span></p></div>
+  </section>
+
+  <section class="ecran" id="bonus-piper" data-e="7" data-hors data-n="16">
+    <h2>Installez Piper sur la seconde machine</h2>
+    <p>Piper fabrique les voix. Il en faut un sur la seconde machine, à côté de « qui parle ». Toutes les commandes de ce bonus se tapent dans le <strong>terminal de la seconde machine</strong>.</p>
+    <p>1. Téléchargez la voix de GLaDOS dans un dossier pour Piper :</p>
+    <div class="bloc"><pre><code id="cmd-bv-glados">mkdir -p ~/piper-data &amp;&amp; cd ~/piper-data &amp;&amp;
+curl -fsSLO https://github.com/TazzerMAN/piper-voice-glados-fr/raw/main/models/fr_FR-glados-medium.tar.gz &amp;&amp;
+tar -xzf fr_FR-glados-medium.tar.gz &amp;&amp;
+sed -i 's/"dataset": "GlaDOS"/"dataset": "fr_FR-glados-medium"/; s/"quality": "GlaDOS"/"quality": "medium"/' fr_FR-glados-medium.onnx.json &amp;&amp;
+rm fr_FR-glados-medium.tar.gz &amp;&amp; ls</code></pre><button data-copie="cmd-bv-glados">Copier la commande</button></div>
+    <p class="aide">On doit voir deux fichiers qui commencent par <strong>fr_FR-glados-medium</strong>, comme à l'étape 2.</p>
+    <p>2. Lancez Piper :</p>
+    <div class="bloc"><pre><code id="cmd-bv-piper">sudo docker run -d --name piper --restart unless-stopped -p 10200:10200 -v ~/piper-data:/data rhasspy/wyoming-piper --voice fr_FR-siwis-medium --length-scale 0.9 &amp;&amp; sleep 30 &amp;&amp; sudo docker logs --tail 3 piper</code></pre><button data-copie="cmd-bv-piper">Copier la commande</button></div>
+    <p class="aide">La fin du journal doit indiquer « Ready ». Des avertissements sur d'autres langues peuvent s'afficher avant : ignorez-les. <code>--length-scale 0.9</code> règle la vitesse de parole : <code>1</code> pour la vitesse normale, moins pour parler plus vite.</p>
+    <button class="principal" data-vers="bonus-voix">Piper est prêt</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une deuxième copie de ma voix. Pour la sauvegarde. On n'est jamais trop prudent avec un chef-d'œuvre. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="bonus-voix" data-e="7" data-hors data-n="17">
+    <h2>Choisissez une voix par personne</h2>
+    <div class="champs">
+      <label for="bv-p">Prénoms <small>(les mêmes qu'à l'étape 7, séparés par des virgules)</small></label>
+      <input id="bv-p" type="text" placeholder="Papa,Maman,Enfant" autocomplete="off" spellcheck="false">
+      <div id="bv-choix" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+    <p class="aide">Pour écouter les voix avant de choisir : <a href="https://rhasspy.github.io/piper-samples/">la page d'exemples de Piper</a>, langue « French ». La voix plus aiguë est jessica, accélérée pour sonner plus jeune.</p>
+    <p>1. Ajoutez ces lignes au réglage de « qui parle » :</p>
+    <div class="bloc"><pre><code id="cmd-bv-env" style="white-space:pre-wrap"></code></pre><button data-copie="cmd-bv-env">Copier la commande</button></div>
+    <p class="aide">Si vous changez d'avis plus tard, revenez ici, choisissez d'autres voix et relancez les points 1 et 2 : les anciennes lignes sont remplacées.</p>
+    <p>2. Mettez « qui parle » à jour et relancez-le (quelques minutes) :</p>
+    <div class="bloc"><pre><code id="cmd-bv-maj">cd ~/qui-parle &amp;&amp; curl -fsSLO https://raw.githubusercontent.com/estocdiken/glados-home-assistant/main/qui-parle/qui_parle.py &amp;&amp; sudo docker build -t qui-parle . 2&gt;&amp;1 | tail -1 &amp;&amp; sudo docker rm -f qui-parle &amp;&amp; sudo docker run -d --name qui-parle --restart unless-stopped --network host --env-file ~/qui-parle/qui-parle.env -v ~/qui-parle/data:/data qui-parle &amp;&amp; sleep 15 &amp;&amp; sudo docker logs qui-parle</code></pre><button data-copie="cmd-bv-maj">Copier la commande</button></div>
+    <p class="aide">Le journal doit indiquer « Voix par personne pretes sur le port 10302 ». Vos empreintes de voix sont gardées : elles sont dans le dossier <code>data</code>, pas dans le programme.</p>
+    <button class="principal" data-vers="bonus-wyoming">C'est prêt sur le port 10302</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Choisir une voix pour chacun. C'est comme distribuer des costumes. Le mien reste le plus beau. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="bonus-wyoming" data-e="7" data-hors data-n="18">
+    <h2>Reliez les voix à Home Assistant</h2>
+    <p>On ajoute un deuxième service Wyoming, exactement comme à l'étape 7, mais avec le port <strong>10302</strong>.</p>
+    <ol class="chemin"><li>Paramètres</li><li>Appareils et services</li><li>Wyoming Protocol</li><li>Ajouter un service</li></ol>
+    <ol class="liste"><li>Hôte : l'adresse de la seconde machine, la même qu'à l'étape 7.</li><li>Port : <code>10302</code>.</li><li>Cliquez sur <strong>Valider</strong>, puis <strong>Terminer</strong>.</li></ol>
+    <div class="captures"><figure><figcaption>Un nouveau service apparaît : « qui-parle-voix »</figcaption><img src="img/bonus-wyoming.png" alt="La page Wyoming Protocol avec quatre services, et une flèche sur qui-parle-voix" width="1171" height="575"></figure></div>
+    <button class="principal" data-vers="bonus-assistant">qui-parle-voix est là</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« 10302. Un port de plus. Votre réseau ressemble de plus en plus à mon complexe. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="bonus-assistant" data-e="7" data-hors data-n="19">
+    <h2>Donnez les voix à l'assistant GLaDOS</h2>
+    <ol class="chemin"><li>Paramètres</li><li>Assistants vocaux</li><li>GLaDOS</li></ol>
+    <div class="captures"><figure><figcaption>1. Synthèse vocale : choisissez « qui-parle-voix »</figcaption><img src="img/bonus-tts-liste.png" alt="La liste Synthèse vocale ouverte, avec une flèche sur qui-parle-voix" width="530" height="375"></figure><figure><figcaption>2. Voix : « Voix choisie selon la personne qui parle ». Puis « Mettre à jour »</figcaption><img src="img/bonus-tts-choisi.png" alt="La synthèse vocale qui-parle-voix et sa voix, avec des flèches, et une flèche sur Mettre à jour" width="542" height="390"></figure></div>
+    <p class="aide">Les annonces de l'étape 5 ne changent pas : elles gardent la voix de GLaDOS.</p>
+    <button class="principal" data-vers="bonus-test">C'est mis à jour</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Je prêterai ma bouche à d'autres voix. Mais les mots resteront les miens. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="bonus-test" data-e="7" data-hors data-n="20">
+    <h2>Écoutez chaque voix</h2>
+    <p>N'utilisez pas « Essayer la voix » : Home Assistant garde en mémoire les phrases déjà dites, et vous risquez d'entendre l'ancienne voix. On passe par une action, sans mémoire :</p>
+    <ol class="liste"><li>Dans la liste <strong>Qui parle</strong> (Paramètres → Appareils et services → Entrées), choisissez une personne.</li><li>Allez dans <strong>Outils → Actions</strong> et passez en <strong>Mode YAML</strong>.</li><li>Effacez tout, collez le texte ci-dessous, et remplacez <code>media_player.VOTRE_ENCEINTE</code> par votre enceinte (son identifiant est dans Paramètres → Appareils et services → Entités).</li><li>Cliquez sur <strong>Effectuer une action</strong>.</li></ol>
+    <div class="bloc"><pre><code id="cmd-bv-test">action: tts.speak
+target:
+  entity_id: tts.qui_parle_voix
+data:
+  media_player_entity_id: media_player.VOTRE_ENCEINTE
+  message: Ceci est un essai de ma nouvelle voix
+  cache: false</code></pre><button data-copie="cmd-bv-test">Copier le texte</button></div>
+    <p class="aide">Changez la personne dans la liste, puis cliquez à nouveau sur « Effectuer une action ». Au quotidien, rien à faire : la liste change toute seule quand quelqu'un parle à GLaDOS. Pensez à la remettre sur vous à la fin.</p>
+    <p><strong>Chaque personne a sa voix ?</strong></p>
+    <div class="choix">
+      <button data-vers="bonus-fin">Oui<small>Les voix sont différentes</small></button>
+      <button data-vers="bonus-aide">Non<small>Toujours la même voix, ou rien</small></button>
+    </div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Écoutez bien. C'est la dernière fois que je partage la vedette. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="bonus-aide" data-e="7" data-hors data-n="20">
+    <h2>Ce qui peut coincer</h2>
+    <p>Regardez d'abord ce que dit « qui parle », dans le terminal de la seconde machine :</p>
+    <div class="bloc"><pre><code id="cmd-bv-logs">sudo docker logs --tail 5 qui-parle</code></pre><button data-copie="cmd-bv-logs">Copier la commande</button></div>
+    <div class="encart">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
+      <div><strong>Les cas les plus courants</strong>
+        <ul><li><strong>Une ligne « Voix … pour … » avec la bonne voix, mais vous entendez l'ancienne</strong> : la phrase était en mémoire. Gardez <code>cache: false</code> et changez le message.</li><li><strong>Toujours la voix du premier prénom</strong> : un prénom de la ligne VOIX n'est pas écrit exactement comme dans la liste « Qui parle ».</li><li><strong>Aucune ligne « Voix … pour … »</strong> : l'assistant GLaDOS n'utilise pas encore « qui-parle-voix », ou vous n'avez pas cliqué sur « Mettre à jour ».</li><li><strong>Une erreur qui parle de Piper ou du port 10200</strong> : Piper ne tourne pas. Vérifiez avec <code>sudo docker logs --tail 3 piper</code>.</li><li><strong>Une voix qui ne parle pas la première fois</strong> : Piper la télécharge. Patientez une minute et réessayez.</li></ul></div>
+    </div>
+    <button class="principal" data-vers="bonus-test">Réessayer</button>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Si c'est encore ma voix, c'est peut-être que tout le monde a enfin compris qui commande. »</span></p></div>
+  </section>
+
+  <section class="ecran" id="bonus-fin" data-e="7" data-hors data-n="21">
+    <h2>Bonus terminé</h2>
+    <div class="verdict" style="--v:var(--ok)"><span class="pastille"></span><div><strong>Chacun a sa voix</strong>GLaDOS reconnaît qui lui parle et répond avec la voix choisie pour cette personne.</div></div>
+    <p class="aide">Une phrase courte déjà dite, comme « C'est fait », peut parfois revenir avec la voix de la personne précédente : Home Assistant la garde en mémoire. C'est rare, et sans conséquence.</p>
+    <div class="pied"><button class="principal" data-vers="accueil">Revenir à l'accueil</button></div>
+    <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Une maison, plusieurs voix, et toujours un seul cerveau. Le mien. Tout est en ordre. »</span></p></div>
   </section>
 
 </main>
@@ -1527,13 +1653,38 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
     var sel = ecran("qp-qui"); sel.innerHTML = "";
     pr.forEach(function(x){ var o = document.createElement("option"); o.value = o.textContent = x; sel.appendChild(o); });
     qpRanger();
+    ecran("bv-p").value = pr.join(","); bonusVoix(true);
     return true;
   }
 
+
+  var bvVoix = [["fr_FR-glados-medium", "GLaDOS"], ["fr_FR-siwis-medium", "Femme (siwis)"], ["fr_FR-upmc-medium@jessica*1.15", "Plus aiguë, pour un enfant (jessica)"], ["fr_FR-upmc-medium@jessica", "Femme (jessica)"], ["fr_FR-upmc-medium@pierre", "Homme (pierre)"], ["fr_FR-tom-medium", "Homme (tom)"]];
+  var bvDefaut = [0, 1, 2, 4, 5], bvPris = {};
+  function bonusVoix(refaire){
+    var pr = [];
+    ecran("bv-p").value.split(",").forEach(function(x){ x = x.trim(); if(x && pr.indexOf(x) < 0 && /^[\p{L}\p{N}_-]+$/u.test(x)) pr.push(x); });
+    var zone = ecran("bv-choix");
+    if(refaire){
+      zone.innerHTML = "";
+      pr.forEach(function(x, i){
+        var l = document.createElement("label"); l.textContent = "Voix de " + x; l.htmlFor = "bv-v" + i;
+        var sel = document.createElement("select"); sel.id = "bv-v" + i; sel.dataset.qui = x;
+        bvVoix.forEach(function(v){ var o = document.createElement("option"); o.value = v[0]; o.textContent = v[1]; sel.appendChild(o); });
+        sel.value = bvPris[x] || bvVoix[bvDefaut[Math.min(i, bvDefaut.length - 1)]][0];
+        zone.appendChild(l); zone.appendChild(sel);
+      });
+    }
+    var parts = Array.prototype.map.call(zone.querySelectorAll("select"), function(sel){ bvPris[sel.dataset.qui] = sel.value; return sel.dataset.qui + "=" + sel.value; });
+    if(!parts.length) parts = ["Papa=fr_FR-glados-medium", "Maman=fr_FR-siwis-medium", "Enfant=fr_FR-upmc-medium@jessica*1.15"];
+    ecran("cmd-bv-env").textContent = "sed -i '/^\\(VOIX\\|PIPER_HOST\\|PIPER_PORT\\|TTS_PORT\\)=/d' ~/qui-parle/qui-parle.env && printf '%s\\n' 'VOIX=" + parts.join(",") + "' 'PIPER_HOST=127.0.0.1' 'PIPER_PORT=10200' 'TTS_PORT=10302' >> ~/qui-parle/qui-parle.env && tail -4 ~/qui-parle/qui-parle.env";
+  }
+  document.addEventListener("input", function(ev){ if(ev.target.id === "bv-p") bonusVoix(true); });
   document.addEventListener("change", function(ev){
     if(ev.target.id === "qp-qui") qpRanger();
+    if(ev.target.id && ev.target.id.indexOf("bv-v") === 0) bonusVoix();
     if(ev.target.id === "f-ex"){ var c = ecran("f-cons"); c.value = ev.target.value; if(!ev.target.value) c.focus(); }
   });
+  bonusVoix(true);
   function finies(){ try{ return +localStorage.getItem("glados-etapes-finies") || 0; }catch(err){ return 0; } }
   function plan(){
     var f = finies();
@@ -1589,6 +1740,10 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
       li.appendChild(b); ol.appendChild(li);
     });
     ecran("ou").textContent = "Étape " + e + " sur 7 : " + noms[e] + " · " + (fin ? "terminée" : "écran " + n + " sur " + ch.length);
+    if(s.id.indexOf("bonus-") === 0){
+      Array.prototype.forEach.call(ol.children, function(li){ li.className = "fait"; });
+      ecran("ou").textContent = "Bonus : une voix par personne · " + (s.id === "bonus-fin" ? "terminé" : "écran " + (n - 14) + " sur 7");
+    }
     ecran("retour").hidden = pile.length === 0;
     var h = s.querySelector("h1,h2"); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
     window.scrollTo(0, 0);
