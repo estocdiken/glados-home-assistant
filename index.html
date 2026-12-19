@@ -126,6 +126,8 @@ main{width:100%;max-width:640px}
 .encart ul.besoins,.besoins{list-style:none;padding:0;margin:8px 0 0}
 .besoins li{display:flex;gap:10px;align-items:center;margin:7px 0}
 .besoins svg{flex:none;width:22px;height:22px;color:var(--repere)}
+.duree{display:flex;gap:8px;align-items:center;color:var(--doux);font-weight:600;margin:-6px 0 12px}
+.duree svg{color:var(--repere)}
 .champs{display:flex;flex-direction:column;gap:6px;max-width:440px}
 .champs label,.titre-champs{font-weight:600;margin:10px 0 0}
 .champs label small{font-weight:400;color:var(--doux)}
@@ -168,6 +170,7 @@ details p{margin-top:10px}
 
   <section class="ecran" id="ha" data-e="1" data-n="2">
     <h2>Home Assistant est déjà installé chez vous ?</h2>
+    <p class="duree"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10"/><path d="M10 2.5h4"/><path d="M12 2.5V6"/><path d="M18.5 6.5l1.3-1.3"/></svg>3 min</p>
     <p class="aide">Il doit s'ouvrir dans votre navigateur et vous devez pouvoir vous y connecter.</p>
     <div class="choix">
       <button data-vers="memoire-ou">Oui<small>Il fonctionne déjà</small></button>
@@ -251,7 +254,8 @@ details p{margin-top:10px}
 
   <section class="ecran" id="voix-intro" data-e="2" data-n="1">
     <h2>Étape 2 : la voix</h2>
-    <p>À la fin de cette étape, Home Assistant dira une phrase avec la voix de GLaDOS (comptez 15 minutes).</p>
+    <p class="duree"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10"/><path d="M10 2.5h4"/><path d="M12 2.5V6"/><path d="M18.5 6.5l1.3-1.3"/></svg>15 min</p>
+    <p>À la fin de cette étape, Home Assistant dira une phrase avec la voix de GLaDOS.</p>
     <ol class="liste"><li>Installer Piper, l'application qui fait parler Home Assistant.</li><li>Lui ajouter la voix française de GLaDOS.</li><li>L'écouter.</li></ol>
     <button class="principal" data-vers="piper-question">C'est parti</button>
     <div class="pique"><span class="oeil" aria-hidden="true"></span><p><b>GLaDOS</b><span>« Vous allez enfin m'entendre. Profitez-en, vous regretterez vite le silence. »</span></p></div>
@@ -356,6 +360,7 @@ ls -lh /share/piper</code></pre><button data-copie="cmd-voix">Copier les lignes<
 
   <section class="ecran" id="cerveau-intro" data-e="3" data-n="1">
     <h2>Donnez un cerveau à GLaDOS</h2>
+    <p class="duree"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10"/><path d="M10 2.5h4"/><path d="M12 2.5V6"/><path d="M18.5 6.5l1.3-1.3"/></svg>20 min</p>
     <p>Pour l'instant, GLaDOS lit ce qu'on lui donne. Ici, vous la reliez à une intelligence artificielle pour qu'elle vous réponde.</p>
     <div class="encart">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
@@ -570,6 +575,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
 
   <section class="ecran" id="parler-intro" data-e="4" data-n="1">
     <h2>Donnez des oreilles à GLaDOS</h2>
+    <p class="duree"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10"/><path d="M10 2.5h4"/><path d="M12 2.5V6"/><path d="M18.5 6.5l1.3-1.3"/></svg>20 min</p>
     <p>GLaDOS répond par écrit. Pour lui parler, il lui faut un programme qui transforme votre voix en texte.</p>
     <div class="encart">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
@@ -836,6 +842,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
 
   <section class="ecran" id="auto-intro" data-e="6" data-n="1">
     <h2>Laissez la maison donner les consignes</h2>
+    <p class="duree"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10"/><path d="M10 2.5h4"/><path d="M12 2.5V6"/><path d="M18.5 6.5l1.3-1.3"/></svg>10 min par annonce</p>
     <p>Avec une automatisation, GLaDOS annonce d'elle-même ce qui se passe : une porte restée ouverte, une machine qui a fini, un congélateur trop chaud.</p>
     <p><strong>Voulez-vous créer des annonces automatiques ?</strong></p>
     <div class="choix">
@@ -927,6 +934,7 @@ Prononciation (ta réponse est lue par une synthèse vocale française qui prono
 
   <section class="ecran" id="qui-intro" data-e="7" data-n="1">
     <h2>Apprenez à GLaDOS à reconnaître qui parle</h2>
+    <p class="duree"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10"/><path d="M10 2.5h4"/><path d="M12 2.5V6"/><path d="M18.5 6.5l1.3-1.3"/></svg>30 à 45 min</p>
     <p>Pour l'instant, GLaDOS répond à tout le monde de la même façon. Ici, vous lui apprenez vos voix : elle saura qui lui parle.</p>
     <div class="encart">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.3 1.3L12 9"/><path d="M14 10.5h2"/><path d="M8.5 15l1.3 1.3L12 14"/><path d="M14 15.5h2"/></svg>
