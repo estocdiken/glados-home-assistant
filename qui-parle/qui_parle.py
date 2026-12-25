@@ -62,6 +62,10 @@ INBOX_MAX = int(os.getenv("INBOX_MAX", "200"))
 THRESHOLD = float(os.getenv("THRESHOLD", "0.50"))  # score minimum pour accepter
 MARGIN = float(os.getenv("MARGIN", "0.05"))        # ecart minimum avec le 2e
 MIN_SECONDS = float(os.getenv("MIN_SECONDS", "1.0"))
+# Ajoute la personne reconnue au debut du texte, ex. "[Homme] quelle heure est-il ?".
+# Utile car Home Assistant fige la consigne de l'agent pendant une conversation :
+# le repere, lui, accompagne chaque message.
+REPERE_PERSONNE = os.getenv("REPERE_PERSONNE", "0").strip().lower() in ("1", "true", "oui", "yes")
 
 # Voix par personne (facultatif) : "Prenom=voix[@locuteur][*aigu], ..."
 # ex. "Papa=fr_FR-glados-medium, Maman=fr_FR-siwis-medium, Enfant=fr_FR-upmc-medium@jessica*1.15"
@@ -337,6 +341,8 @@ class Handler(AsyncEventHandler):
             save_to_inbox(to_wav_bytes(raw, rate, width, channels), speaker, text)
         except Exception as err:
             log.warning("Sauvegarde de l'enregistrement impossible : %s", err)
+        if REPERE_PERSONNE and text:
+            return f"[{speaker}] {text}"
         return text
 
 
